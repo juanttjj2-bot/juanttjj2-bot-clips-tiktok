@@ -1,0 +1,55 @@
+name: 2 - Hacer clips
+
+on:
+  workflow_dispatch:
+    inputs:
+      archivo:
+        description: Archivo JSON con los clips (por ejemplo clips/abc123.json)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Instalar herramientas y fuente
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U "yt-dlp[default]" faster-whisper
+          mkdir -p fuentes
+          curl -sSfL -o fuentes/Montserrat-ExtraBold.ttf \
+            https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-ExtraBold.ttf
+
+      - name: Cookies de YouTube (opcional)
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then printf '%s\n' "$YT_COOKIES" > cookies.txt; echo "Usando cookies"; fi
+
+      - name: Cortar, poner en vertical y subtitular
+        env:
+          ARCHIVO: ${{ inputs.archivo }}
+        run: python scripts/hacer_clips.py "$ARCHIVO" salida
+
+      - name: Publicar los clips como release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVO: ${{ inputs.archivo }}
+        run: |
+          NOMBRE=$(basename "$ARCHIVO" .json)
+          TAG="clips-$NOMBRE-${{ github.run_number }}"
+          gh release create "$TAG" salida/* --title "Clips $NOMBRE (#${{ github.run_number }})" \
+            --notes "Clips hechos a partir de $ARCHIVO"

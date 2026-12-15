@@ -1,0 +1,81 @@
+name: 1 - Transcribir en vivo
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Enlace del video o en vivo de YouTube
+        required: true
+      modelo:
+        description: Modelo de Whisper (base es más rápido, small más preciso)
+        default: small
+      idioma:
+        description: Idioma del video
+        default: es
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transcribir-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transcribir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U "yt-dlp[default]" faster-whisper
+
+      - name: Cookies de YouTube (opcional)
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then printf '%s\n' "$YT_COOKIES" > cookies.txt; echo "Usando cookies"; fi
+
+      - name: Descargar audio
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          COOKIES=""; [ -f cookies.txt ] && COOKIES="--cookies cookies.txt"
+          ID=$(yt-dlp $COOKIES --print id --skip-download "$URL" | head -1)
+          TITULO=$(yt-dlp $COOKIES --print title --skip-download "$URL" | head -1)
+          echo "ID=$ID" >> "$GITHUB_ENV"
+          printf 'TITULO=%s\n' "$TITULO" >> "$GITHUB_ENV"
+          yt-dlp $COOKIES -f "ba/b" -x --audio-format mp3 --audio-quality 5 -o "audio.%(ext)s" "$URL"
+          ls -la audio.*
+
+      - name: Transcribir
+        env:
+          URL: ${{ inputs.url }}
+          MODELO: ${{ inputs.modelo }}
+          IDIOMA: ${{ inputs.idioma }}
+        run: |
+          mkdir -p transcripciones
+          {
+            echo "# Título: $TITULO"
+            echo "# URL: $URL"
+          } > "transcripciones/$ID.txt"
+          python scripts/transcribir.py audio.mp3 /tmp/t.txt "$MODELO" "$IDIOMA"
+          cat /tmp/t.txt >> "transcripciones/$ID.txt"
+
+      - name: Guardar transcripción en el repositorio
+        run: |
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+          git add transcripciones/
+          git commit -m "Transcripción de $ID"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
