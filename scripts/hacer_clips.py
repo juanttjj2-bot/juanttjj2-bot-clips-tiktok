@@ -38,6 +38,8 @@ def ass_tiempo(s: float) -> str:
 
 
 def limpiar(texto: str) -> str:
+    # La fuente no tiene emojis (saldrían como cuadros), así que se quitan.
+    texto = "".join(c for c in texto if ord(c) < 0x2600 and not 0xFE00 <= ord(c) <= 0xFE0F)
     return texto.replace("{", "").replace("}", "").replace("\\", "").strip()
 
 
