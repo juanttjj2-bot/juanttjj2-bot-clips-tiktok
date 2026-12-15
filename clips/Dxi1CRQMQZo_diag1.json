@@ -1,0 +1,7 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {"inicio": "523:15:00", "fin": "523:15:30", "gancho": "PRUEBA", "nombre": "prueba_audio"}
+  ]
+}
