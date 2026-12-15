@@ -1,0 +1,18 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "516:17:44",
+      "fin": "516:18:36",
+      "gancho": "PIDIÓ INMUNIDAD A CAMBIO DE UN BESO",
+      "nombre": "inmunidad_por_un_beso"
+    },
+    {
+      "inicio": "516:16:00",
+      "fin": "516:16:47",
+      "gancho": "ES MÍO: SE PUSO CELOSA DELANTE DE TODOS",
+      "nombre": "es_mio_celosa"
+    }
+  ]
+}
