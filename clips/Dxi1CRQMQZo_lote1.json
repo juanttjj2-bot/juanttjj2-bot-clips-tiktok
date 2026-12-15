@@ -1,0 +1,30 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "515:46:24",
+      "fin": "515:47:24",
+      "gancho": "SÍ O NO: ¿ESTUVISTE ENAMORADO DE SALMA? 👀",
+      "nombre": "enamorado_de_salma"
+    },
+    {
+      "inicio": "515:47:54",
+      "fin": "515:48:40",
+      "gancho": "SU EX DIJO QUE LE MANDABA TE AMO A OTRA 😳",
+      "nombre": "te_amo_a_otra"
+    },
+    {
+      "inicio": "515:43:29",
+      "fin": "515:44:25",
+      "gancho": "LE RUEGA A LA CÁMARA QUE NO LO DELATE 😂",
+      "nombre": "camarita_no_digas_nada"
+    },
+    {
+      "inicio": "515:51:55",
+      "fin": "515:53:08",
+      "gancho": "SU EX LE DIJO RATA… Y ASÍ RESPONDIÓ 🤐",
+      "nombre": "su_ex_le_dijo_rata"
+    }
+  ]
+}
