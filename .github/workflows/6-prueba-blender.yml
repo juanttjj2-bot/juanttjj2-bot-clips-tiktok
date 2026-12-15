@@ -1,0 +1,39 @@
+name: 6 - Prueba luz Blender
+# Prueba el modo de luz real (Blender, trazado de rayos) en 3 cuadros y mide el tiempo por cuadro.
+on:
+  push:
+    paths: ['.github/workflows/6-prueba-blender.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  SKILL: .claude/skills/sen-yapardin-blender-shorts-25d-cartoon
+  ESCENA: animaciones/segundo-antes-gas/scene.js
+  TIEMPOS: "7.0,14.5,25.5"
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Blender y three.js
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          printf '#!/bin/sh\nexec /usr/bin/google-chrome --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader "$@"\n' > "$RUNNER_TEMP/chrome.sh"
+          chmod +x "$RUNNER_TEMP/chrome.sh"
+          sh "$SKILL/setup.sh" 2>&1 | tail -15
+      - name: Render con luz de Blender
+        run: |
+          export CHROME="$RUNNER_TEMP/chrome.sh"
+          nproc; INICIO=$(date +%s)
+          python3 "$SKILL/run.py" cartoon "$PWD/$ESCENA" --blender --stills "$TIEMPOS" 2>&1 | tail -40
+          echo "SEGUNDOS_TOTAL=$(( $(date +%s) - INICIO ))"
+          mkdir -p salida; find "$(dirname "$ESCENA")/out" -newer "$ESCENA" -name '*.png' -exec cp {} salida/ \; ; ls -la salida
+      - name: Publicar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ls salida/*.png >/dev/null 2>&1 && gh release create "prueba-blender-${{ github.run_number }}" salida/*.png --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Prueba Blender ${{ github.run_number }}" --notes "Prueba de luz Blender" || echo "sin imagenes"
