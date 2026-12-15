@@ -142,7 +142,7 @@ function wrong(s) {                                                  // toma MAL
   fireLight.position.set(PAN[0], PAN[1] + 0.4 + 0.6 * Math.min(1, eruption), PAN[2]); fireLight.intensity = 1.5 * level + 7 * Math.min(1, eruption) * (eruption > 1.3 ? Math.max(0, 1 - (eruption - 1.3)) : 1);
   // el vaso: en la isla, en la mano, lanzado
   const grab = smooth(at(s, 1.6, 2.0)), lift = smooth(at(s, 2.0, 2.5)), toss = ease(at(s, 2.55, 2.72));
-  const gp = lerp3(lerp3(lerp3(GLASS_REST, [-0.42, 1.05, 0.5], grab), [-0.2, 1.38, 0.55], lift), [-0.05, 1.28, 0.42], toss);
+  const gp = lerp3(lerp3(lerp3(GLASS_REST, [-0.52, 1.05, 0.45], grab), [-0.56, 1.16, 0.48], lift), [0.0, 1.14, 0.5], toss);
   glass.position.set(...gp); glass.rotation.set(0, 0, -1.9 * toss); glassWater.position.set(...gp); glassWater.rotation.copy(glass.rotation);
   glassWater.visible = s < 2.7;
   DROPS.forEach(d => { const u = (s - d.at) / 0.24; d.m.visible = u > 0 && u < 1; if (d.m.visible) d.m.position.set(...waterArc(u).map((x, i) => x + d.j[i])); });
