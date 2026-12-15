@@ -1,0 +1,33 @@
+name: 5 - Bajar referencias
+# Baja los Shorts de referencia (lista en referencias/urls.txt) con su info, para analizarlos.
+on:
+  push:
+    paths: ['referencias/urls.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar videos
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          pip install -q -U "yt-dlp[default]"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          COOKIES=""; if [ -n "$YT_COOKIES" ]; then printf '%s\n' "$YT_COOKIES" > cookies.txt; COOKIES="--cookies cookies.txt"; fi
+          mkdir -p salida
+          yt-dlp $COOKIES -f "bv*[height<=720]+ba/b[height<=720]/b" --merge-output-format mp4 \
+            --write-info-json -o "salida/%(id)s.%(ext)s" -a referencias/urls.txt || true
+          for j in salida/*.info.json; do
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d.get(k) for k in ['id','title','channel','view_count','like_count','comment_count','upload_date','duration','description','tags','channel_follower_count']}, ensure_ascii=False))" "$j"
+          done > salida/resumen.jsonl
+          rm -f salida/*.info.json
+          ls -la salida
+          test -n "$(ls salida/*.mp4 2>/dev/null)"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "referencias-${{ github.run_number }}" salida/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Referencias ${{ github.run_number }}" --notes "Shorts de referencia"
