@@ -8,7 +8,7 @@ on:
         required: true
       minutos:
         description: Minutos por tramo
-        default: "20"
+        default: "15"
       modelo:
         description: Modelo de Whisper
         default: small
@@ -38,6 +38,9 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -U "yt-dlp[default]" faster-whisper
+          mkdir -p fuentes
+          curl -sSfL -o fuentes/Montserrat-ExtraBold.ttf \
+            https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-ExtraBold.ttf
 
       - name: Cookies de YouTube (opcional)
         env:
@@ -51,6 +54,7 @@ jobs:
           MINUTOS: ${{ inputs.minutos }}
           MODELO: ${{ inputs.modelo }}
           IDIOMA: ${{ inputs.idioma }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "clips-bot"
           git config user.email "clips-bot@users.noreply.github.com"
