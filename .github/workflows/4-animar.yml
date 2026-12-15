@@ -151,6 +151,14 @@ jobs:
               -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart salida/con-voz.mp4
             mv salida/con-voz.mp4 "salida/$NOMBRE.mp4"
           fi
+          SFX="$(dirname "$ESCENA")/sfx.wav"
+          if [ -n "$VOZ" ] && [ -f "$SFX" ]; then
+            echo "Mezclando efectos: $SFX"
+            ffmpeg -y -loglevel error -i "salida/$NOMBRE.mp4" -i "$SFX" -filter_complex \
+              "[1:a]aresample=48000,volume=0.55[s];[0:a]asplit[v][vk];[s][vk]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[sd];[v][sd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
+              -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart salida/con-sfx.mp4
+            mv salida/con-sfx.mp4 "salida/$NOMBRE.mp4"
+          fi
           ffmpeg -y -loglevel error -i "salida/$NOMBRE.mp4" -vf "fps=2,scale=480:-1,tile=5x6:padding=4:margin=8:color=white" \
             -frames:v 1 "salida/$NOMBRE-hoja.png"
           echo "NOMBRE=$NOMBRE" >> "$GITHUB_ENV"
