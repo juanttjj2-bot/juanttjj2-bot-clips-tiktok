@@ -1,0 +1,18 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "516:23:59",
+      "fin": "516:25:04",
+      "gancho": "SE GANÓ UNA CADENA DE ORO Y LE DICEN QUE ES FALSA",
+      "nombre": "cadena_de_oro_falsa"
+    },
+    {
+      "inicio": "516:33:42",
+      "fin": "516:34:31",
+      "gancho": "TE VENDISTE POR UN SUPER CHAT",
+      "nombre": "vendido_por_un_super_chat"
+    }
+  ]
+}
