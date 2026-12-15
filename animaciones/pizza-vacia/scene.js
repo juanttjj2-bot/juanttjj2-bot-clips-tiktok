@@ -112,7 +112,7 @@ for (const [i, dx] of DOORS.entries()) {
   box(0.12, 0.2, 0.1, M.dark, [lx, 1.85, WZ + 0.14], 0.02);
   add(new THREE.SphereGeometry(0.06, 14, 10), M.bulb, [lx, 1.8, WZ + 0.22], [0, 0, 0], false);
   const lamp = new THREE.PointLight('#ffc477', 1.8, 4.5, 1.8); lamp.position.set(lx, 1.8, WZ + 0.45); scene.add(lamp);
-  const spill = new THREE.PointLight('#ffb35c', i ? 1.0 : 1.6, 3.5, 1.6); spill.position.set(dx, 1.4, WZ + 0.1); scene.add(spill);
+  const spill = new THREE.PointLight('#ffb35c', i ? 1.0 : 1.6, 3.5, 1.6); spill.position.set(dx, 1.4, WZ - 0.3);   // desde dentro: sin mancha en la puerta cerrada scene.add(spill);
 }
 add(new THREE.PlaneGeometry(0.75, 0.42), M.mat, [0, 0.006, WZ + 0.75], [-Math.PI / 2, 0, 0], false);   // el felpudo
 
@@ -135,7 +135,7 @@ box(BS, 0.05, BS, M.card, [BX, 0.035, BZ], 0.004);
 add(new THREE.PlaneGeometry(BS - 0.03, BS - 0.03), M.empty, [BX, 0.062, BZ], [-Math.PI / 2, 0, 0], false);
 const lidPivot = new THREE.Group(); lidPivot.position.set(BX, 0.065, BZ + BS / 2); scene.add(lidPivot);
 const lid = box(BS, 0.012, BS, M.card, [0, 0, 0], 0.003); lidPivot.add(lid); lid.position.set(0, 0.006, -BS / 2);
-const lidTop = add(new THREE.PlaneGeometry(BS - 0.02, BS - 0.02), M.lid, [0, 0, 0], [-Math.PI / 2, 0, 0], false); lidPivot.add(lidTop); lidTop.position.set(0, 0.0125, -BS / 2);
+const lidTop = add(new THREE.PlaneGeometry(BS - 0.02, BS - 0.02), M.lid, [0, 0, 0], [-Math.PI / 2, 0, Math.PI], false); lidPivot.add(lidTop); lidTop.position.set(0, 0.0125, -BS / 2);
 const lidEdge = (a, side) => new THREE.Vector3(side * 0.14, 0.006 + BS * Math.sin(a), -BS * Math.cos(a)).add(lidPivot.position).toArray();
 
 // ---------- luz: noche azul, acentos cálidos ----------
@@ -207,7 +207,7 @@ const air = L.dust(30, [-1, 0.4, WZ + 0.2], [3, 2.2, WZ + 0.9], '#ffd9a0', 0.02,
 // ---------- el Short: seis planos de 1.6 a 1.8 s ----------
 const LID_OPEN = 1.95;
 L.play({
-  seconds: 10,
+  seconds: 10, fade: 0,                                                    // cortes secos: sin dobles fantasma
   captions: [[0.1, 0.9, '¡Llegó'], [0.9, 1.75, 'mi pizza!'], [2.35, 3.35, '¿VACÍA?'], [3.5, 4.9, '¿Quién fue?'],
              [5.2, 6.6, 'Oye, vecino…'], [6.9, 8.3, 'Yo no fui.'], [8.6, 10, 'Estaba buenísima.']],
   shots: [
