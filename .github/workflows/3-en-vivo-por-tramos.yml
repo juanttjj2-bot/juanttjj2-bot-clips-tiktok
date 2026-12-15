@@ -1,0 +1,57 @@
+name: 3 - En vivo por tramos
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Enlace del en vivo de YouTube (mientras está transmitiendo)
+        required: true
+      minutos:
+        description: Minutos por tramo
+        default: "20"
+      modelo:
+        description: Modelo de Whisper
+        default: small
+      idioma:
+        description: Idioma
+        default: es
+
+permissions:
+  contents: write
+
+jobs:
+  en-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U "yt-dlp[default]" faster-whisper
+
+      - name: Cookies de YouTube (opcional)
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then printf '%s\n' "$YT_COOKIES" > cookies.txt; echo "Usando cookies"; fi
+
+      - name: Grabar y transcribir por tramos
+        env:
+          URL: ${{ inputs.url }}
+          MINUTOS: ${{ inputs.minutos }}
+          MODELO: ${{ inputs.modelo }}
+          IDIOMA: ${{ inputs.idioma }}
+        run: |
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+          python scripts/en_vivo.py "$URL" "$MINUTOS" "$MODELO" "$IDIOMA"

@@ -97,7 +97,7 @@ def correr(cmd: list[str]) -> None:
 def descargar_tramo(url: str, inicio: str, fin: str, destino: str) -> None:
     cmd = [
         "yt-dlp", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
-        "--download-sections", f"*{inicio}-{fin}", "--force-keyframes-at-cuts",
+        "--download-sections", f"*{inicio}-{fin}", "--force-keyframes-at-cuts", "--live-from-start",
         "--merge-output-format", "mp4", "-o", destino, url,
     ]
     if os.path.exists("cookies.txt"):
