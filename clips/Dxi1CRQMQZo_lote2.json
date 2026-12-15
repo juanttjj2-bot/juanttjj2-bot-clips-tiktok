@@ -1,0 +1,24 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "515:55:46",
+      "fin": "515:56:17",
+      "gancho": "AL FIN CONFESÓ LO QUE PLANEABA CON SALMA",
+      "nombre": "confeso_lo_de_salma"
+    },
+    {
+      "inicio": "515:53:57",
+      "fin": "515:54:49",
+      "gancho": "¿POR QUÉ LLORÓ CUANDO SALMA SE FUE?",
+      "nombre": "por_que_lloro_por_salma"
+    },
+    {
+      "inicio": "516:06:43",
+      "fin": "516:07:20",
+      "gancho": "22 DÍAS ADENTRO Y RECIÉN SE DIO CUENTA DE ESTO",
+      "nombre": "estamos_en_un_reality"
+    }
+  ]
+}
