@@ -110,7 +110,7 @@ for (let i = 0; i < 40; i++) { const x = (rnd() * 2 - 1) * 36, z = -20 - rnd() *
 // 1944 — Normandía
 const PT = {x: 2, z: 6.5}, paintTank = spr('tanque-inflable', PT.x, PT.z, 2.0, {shadow: 0.75}), cans = spr('pinceles-pintura', PT.x - 1.5, PT.z + 1.5, 0.45, {shadow: 0.8});
 const brush = spr('pincel', 0, 0, 0.32, {mid: true, y: 0});
-const INF = [[-9, 6.2], [-5.8, 6.6], [-2.6, 6.2]].map(([x, z], i) => ({x, z, s: spr('tanque-desinflado', x, z, 1.45, {shadow: 0.75}), pump: spr('bomba-inflar', x + 1.9, z + 1.0, 0.72, {shadow: 0.9}), t0: 11.3 + i * 0.45}));
+const INF = [[-9, 6.2], [-5.8, 6.6], [-2.6, 6.2]].map(([x, z], i) => ({x, z, s: spr('tanque-desinflado', x, z, 1.45, {shadow: 0.75}), pump: spr('bomba-inflar', x + 1.9, z + 1.15, 0.72, {shadow: 0.9}), t0: 11.3 + i * 0.45}));
 const SPK = {x: 9, z: 7.4}, spkTruck = spr('camion-altavoces', SPK.x, SPK.z, 2.9, {shadow: 0.7}), horn = spr('altavoz-grande', SPK.x + 2.2, SPK.z + 0.6, 1.5, {shadow: 0.6});
 const RAD = {x: 13, z: 4.6}, tent = spr('tienda-campana', RAD.x, RAD.z, 1.9, {shadow: 0.7}), crate = spr('caja-madera', RAD.x - 0.4, RAD.z + 1.2, 0.5, {shadow: 0.8}), radio = spr('radio-campana', RAD.x - 0.4, RAD.z + 1.2, 0.5, {y: 0});
 const LT = {x: 3.2, z: 14.0}, liftTank = spr('tanque-inflable', LT.x, LT.z, 2.0, {shadow: 0.75});
@@ -298,7 +298,7 @@ function story(t) {
   if (t >= 19.44 && t < 25.3) {
     // los ciclistas
     cyc.forEach((p, i) => { const x = lerp(16 + i * 1.2, 7.6 + i * 1.0, smooth(at(t, 19.44, 21.2))), z = ROAD(x) - 0.25 + 0.5 * i, moving = t < 21.2;
-      show(bikes[i], true); moveTo(bikes[i], x, z); put(p, x, z, Hs(x, z) + 0.42);
+      show(bikes[i], true); moveTo(bikes[i], x, z); put(p, x, z - 0.08, Hs(x, z) + 0.42);
       pose(p, {face: t > 22.0 ? 'shock' : 'smirk', walk: moving ? t * 10 + i : undefined, lean: moving ? -6 : -3, tilt: t > 22.0 ? 6 * (i ? 1 : -1) : 0}, [i ? 'gorra' : 'boinaN']); });
     // los cuatro soldados
     const ty = Hs(LT.x, LT.z) + 1.05 * lift + 0.15;
@@ -306,7 +306,7 @@ function story(t) {
       pose(p, {face: t > 23.94 ? 'happy' : lift > 0 ? 'smirk' : 'happy', reach: lift > 0.05 ? [x + 0.08, ty + 0.05, LT.z] : undefined, reachL: lift > 0.05 ? [x - 0.12, ty + 0.05, LT.z] : undefined,
         blink: i === 1 && t > 24.4 && t < 24.6, tilt: t > 23.94 ? 4 * Math.sin(t * 6 + i) : 0}, helm); }); }
   if (t >= 33.6 && t < 38.48) { put(art2, -3.6, 1.4); pose(art2, {face: t < 34.9 ? 'smirk' : 'happy', tilt: t < 34.9 ? 5 : 0, blink: t > 37.3 && t < 37.42}, helm); }
-  if (t >= 40.3 && t < 43.18) BOATS.forEach((b, i) => { const p = SOL[i]; put(p, b.s.position.x + 0.1, b.s.position.z + 0.15, b.s.position.y + 0.12); pose(p, {face: 'smirk', lean: -4}, helm); });
+  if (t >= 40.3 && t < 43.18) BOATS.forEach((b, i) => { const p = SOL[i]; const dx = b.s.position.x - camera.position.x, dz = b.s.position.z - camera.position.z, dl = Math.hypot(dx, dz); put(p, b.s.position.x + dx / dl * 0.12, b.s.position.z + dz / dl * 0.12, b.s.position.y - 0.02); pose(p, {face: 'smirk', lean: -4}, helm); });
   if (t >= 43.18 && t < 45.0) [...SOL, art3].forEach((p, i) => { const x = 25.5 + i * 0.95, z = 2.0 + (i % 2) * 0.5; put(p, x, z);
     pose(p, {face: 'happy', wave: 30 + 14 * Math.sin(t * 9 + i), bob: 12 * Math.abs(Math.sin(t * 8 + i))}, i === 4 ? ['gorra'] : helm); });
   if (t >= 45.0) { put(SOL[0], BOX.x + 0.85, BOX.z + 0.35); pose(SOL[0], {face: t > 47.6 ? 'smirk' : 'happy', reach: t < 47.55 ? [BOX.x + 0.2, Hs(BOX.x, BOX.z) + 0.6, BOX.z] : undefined, blink: t > 48.3 && t < 48.42}, helm); }
@@ -338,15 +338,15 @@ L.play({
   seconds: 49.6, fade: 0, captions: CAPS,
   shots: [
     // gancho: un pintor retoca un tanque en la niebla del amanecer
-    shot(0, 3.2, 'hook', k => arc([PT.x - 0.5, Hs(PT.x, PT.z) + 0.95, PT.z + 0.6], 2.4 - 0.4 * k, -0.9 + 0.7 * smooth(k), Hs(PT.x, PT.z) + 0.85), () => faceOf(painter), {start: 0.95, creep: 0.08}),
+    shot(0, 3.2, 'hook', look(G(PT.x - 1.5, PT.z + 3.6, 1.0), G(PT.x - 1.15, PT.z + 2.7, 0.95), G(PT.x - 0.75, PT.z + 0.9, 0.95)), () => faceOf(painter), {start: 0.95, creep: 0.12}),
     // diseñadores y actores: vuelta alrededor del grupo
-    shot(3.2, 5.2, 'hook', k => arc([PT.x + 0.2, Hs(PT.x, PT.z) + 0.95, PT.z + 1.4], 3.0, 0.1 + 1.2 * smooth(k), Hs(PT.x, PT.z) + 1.05), () => faceOf(art2), {start: 0.95, creep: 0.06}),
+    shot(3.2, 5.2, 'hook', look(G(PT.x - 0.2, PT.z + 4.6, 1.05), G(PT.x + 0.6, PT.z + 4.3, 1.0), G(PT.x + 0.2, PT.z + 1.5, 0.95), G(PT.x + 0.6, PT.z + 1.5, 0.95)), () => NOW < 4.2 ? faceOf(art3) : faceOf(art2), {start: 0.95, creep: 0.08}),
     // «armados con tanques de goma»: un dedo y el tanque rebota
     shot(5.2, 7.86, 'hook', look(G(PT.x + 3.4, PT.z + 3.2, 0.7), G(PT.x + 3.0, PT.z + 2.8, 0.75), G(PT.x + 0.4, PT.z + 0.4, 0.95)), () => [PT.x + 0.6, 1, PT.z + 0.4], {start: 0.92, creep: 0.08, punches: [[6.7, 0.1, 0.25]]}),
     // 1944: el convoy llega a Europa (desde el aire)
     shot(7.86, 11.36, 'dia', look([3, 7.5, 21], [0, 5.5, 18.5], [-9, 0.6, 11.5], [-3, 0.6, 11.5]), () => [-6, 0, 11.5], {start: 0.92, creep: 0.04}, 24),
     // inflan los tanques: vuelta de 360°
-    shot(11.36, 14.56, 'dia', k => arc([-5.8, Hs(-5.8, 6.4) + 0.8, 6.4], 6.2, 0.2 + 2.2 * smooth(k), Hs(-5.8, 6.4) + 1.6 + 1.2 * k), () => [-5.8, 1, 6.4], {start: 0.92, creep: 0.05}, 14),
+    shot(11.36, 14.56, 'dia', look(G(-3.9, 11.0, 0.85), G(-5.6, 16.5, 5.5), G(-4.2, 7.0, 0.75), G(-5.8, 6.4, 0.5)), () => [-5.8, 1, 6.6], {start: 0.92, creep: 0.05}, 14),
     // de noche: altavoces con ruido de motores
     shot(14.56, 16.98, 'noche', look(G(SPK.x + 3.6, SPK.z + 4.5, 0.6), G(SPK.x + 2.8, SPK.z + 3.6, 0.9), G(SPK.x + 0.2, SPK.z, 1.9)), () => [SPK.x, 1.5, SPK.z], {start: 0.95, creep: 0.08}),
     // la radio falsa
@@ -361,7 +361,7 @@ L.play({
     // 1945: el Rin al amanecer, a ras del agua
     shot(25.3, 27.62, 'rio', look([-30, 1.3, -10.5], [-19, 1.6, -10], [-8, 0.8, -4.5], [-2, 1.0, -3]), () => [-8, 1, -4], {start: 0.92, creep: 0.05}, 18),
     // la grúa sube: su obra más grande
-    shot(27.62, 30.58, 'rio', look([-6, 2.2, -9.5], [4, 17, 14], [-4, 1.2, -3], [-3, 0, -2]), () => [-3, 0, -1], {start: 0.92, creep: 0.04}, 22),
+    shot(27.62, 30.58, 'rio', look([-4, 1.1, 8.0], [-2, 13, 17], [-4, 1.4, -1], [-3, 0, -2]), () => [-3, 0, -1], {start: 0.92, creep: 0.04}, 22),
     // el avión espía los descubre
     shot(30.58, 31.85, 'rio', look([3.5, 1.2, 1.0], [3.2, 1.3, 0.6], [-2, 4.6, -5], [3, 5.2, -5]), () => [0, 6, -5], {start: 0.95, creep: 0.05}),
     // los cañones apuntan allí
@@ -369,13 +369,13 @@ L.play({
     // ¿por qué lo hicieron?
     shot(33.6, 34.9, 'guerra', look(G(-3.0, 3.0, 1.1), G(-3.15, 2.75, 1.1), G(-3.6, 1.4, 1.0)), () => faceOf(art2), {start: 1.0, creep: 0.1}),
     // porque no existía: la grúa se aleja y todo se desinfla
-    shot(34.9, 38.48, 'guerra', look(G(-3.2, 2.7, 1.15), [2, 11, 13], G(-3.6, 1.4, 1.0), [-3, 0, -2]), () => NOW < 35.8 ? faceOf(art2) : [-3, 0, -2], {start: 0.95, creep: 0.04, punches: [[37.46, 0.08, 0.3]]}, 20),
+    shot(34.9, 38.48, 'guerra', look(G(-3.2, 2.7, 1.15), [-1.5, 6, 13], G(-3.6, 1.4, 1.0), [-3, 0, -2]), () => NOW < 35.8 ? faceOf(art2) : [-3, 0, -2], {start: 0.95, creep: 0.04, punches: [[37.46, 0.08, 0.3]]}, 20),
     // mientras vigilaban los globos…
     shot(38.48, 40.44, 'rio', look([2, 1.5, -10.5], [14, 1.7, -10], [12, 1.0, -6], [26, 1.0, -6]), () => [20, 1, -6], {start: 0.92, creep: 0.05}, 20),
     // …el ejército real cruzó el río lejos de ahí
-    shot(40.44, 43.18, 'rio', k => arc([28.5, 0.4, -9.5], 9.5, 2.3 - 0.9 * smooth(k), 3.4 - 0.8 * k), () => [28.5, 0, -10], {start: 0.92, creep: 0.06}, 18),
+    shot(40.44, 43.18, 'rio', look([36.2, 1.8, -11.8], [35.2, 1.5, -10.4], [29, 0.3, -8.6], [27.5, 0.3, -12.5]), () => [28.5, 0, -10], {start: 0.92, creep: 0.06}, 18),
     // salvaron miles de vidas
-    shot(43.18, 45.04, 'rio', k => arc([27.4, Hs(27.4, 2.2) + 0.9, 2.2], 4.2, -0.5 + 1.0 * smooth(k), Hs(27.4, 2.2) + 1.2), () => faceOf(SOL[1]), {start: 0.95, creep: 0.06}),
+    shot(43.18, 45.04, 'rio', look(G(27.6, 8.8, 1.4), G(27.5, 7.0, 1.2), G(27.4, 2.2, 0.95)), () => faceOf(SOL[1]), {start: 0.95, creep: 0.06}),
     // el Ejército Fantasma
     shot(45.04, 47.0, 'fantasma', look([-12, 2.8, 7.5], [-6, 2.6, 6.5], [-4, 1.0, -4], [-2, 1.0, -3]), () => [-5, 1, -3], {start: 0.92, creep: 0.05}, 16),
     // y fue secreto durante cincuenta años
