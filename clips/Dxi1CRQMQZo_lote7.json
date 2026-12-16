@@ -1,0 +1,24 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "534:12:41",
+      "fin": "534:14:02",
+      "gancho": "ASÍ QUEDÓ: QUIÉN TRAICIONÓ Y QUIÉN NO",
+      "nombre": "resultado_final_boton_traicion"
+    },
+    {
+      "inicio": "534:11:11",
+      "fin": "534:12:15",
+      "gancho": "NO TOCÓ EL BOTÓN POR SU PRIMERA NAVIDAD EN FAMILIA",
+      "nombre": "supremo_primera_navidad_en_familia"
+    },
+    {
+      "inicio": "534:17:28",
+      "fin": "534:18:10",
+      "gancho": "LO TOCÓ A PROPÓSITO: O NOS JODEMOS TODOS O GANAMOS TODOS",
+      "nombre": "lo_toco_a_proposito"
+    }
+  ]
+}
