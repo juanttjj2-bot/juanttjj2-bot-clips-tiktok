@@ -111,7 +111,7 @@ const clear = [[0, 0, 0]];
 const free = (x, z, r = 1.2) => Math.abs(x - pathOff(z)) > 1.7 + r * 0.3 && !(Math.abs(x) < 2.7 && Math.abs(z) < 7.5) && clear.every(([a, b, rr]) => Math.hypot(x - a, z - b) > rr + r);
 const place = (key, x, z, h, o = {}) => { clear.push([x, z, h * 0.35]); return spr(key, x, z, h, {shadow: 0.8, ...o}); };
 const hut = place('choza-paja', HUT.x, HUT.z, 2.3);
-place('casa-adobe-1', -6.6, 10.6, 2.8); place('casa-adobe-2', 4.9, 9.9, 2.4); place('casa-adobe-1', 8.6, 13.2, 2.6, {flip: true}); place('choza-paja', -9.2, 8.3, 2.2, {flip: true});
+place('casa-adobe-1', -6.6, 10.6, 2.8); place('casa-adobe-2', 6.9, 9.6, 2.4); place('casa-adobe-1', 8.6, 13.2, 2.6, {flip: true}); place('choza-paja', -9.2, 8.3, 2.2, {flip: true});
 place('choza-paja', 7.4, 7.1, 2.0); place('casa-adobe-2', -3.4, 14.6, 2.4, {flip: true}); place('templo-pequeno', 2.6, 16.6, 3.6);
 for (const [x, z, h] of [[-5.1, 12.9, 5.2], [-1.4, 17.4, 5.8], [5.7, 14.6, 5.5], [10.6, 9.6, 5.0], [-10.6, 12.1, 5.4], [12.2, 15.2, 5.8], [-7.9, 16.6, 6.0], [2.4, 12.4, 4.6], [-12.5, 6.5, 5.6], [13.5, 6.0, 5.2]])
   place('palmera', x, z, h, {shadow: 0.5, flip: rnd() < 0.5});
@@ -350,11 +350,11 @@ function story(t) {
   ALLP.forEach(hide);
   const w = work(), dl = dashLook(t);
   const working = (t < 4.15) || (t >= 9.6 && t < 28.1 && env !== 'mapa');
-  if (working && !(t >= 26.0 && t >= 27.3)) {
+  if (working) {
     put(dash, w.P.x, w.P.z, w.fy);
     if (t < BREAK + 0.05 || t < 25.1) { const hands = tools(t, w); effects(t, w);
       pose(dash, {hair: dl.hair, face: t > 17.5 && t < 19 ? 'angry' : t > 23 ? 'tired' : 'angry', ...hands, blink: (t * 0.7) % 1 < 0.04}, dl.kinds); }
-    else { const r = restTools(dash, t); pose(dash, {hair: dl.hair, face: t < 27.3 ? 'shock' : 'tired', reach: r, tilt: t > 27.3 ? -4 : 0}, dl.kinds); }
+    else { const r = restTools(dash, t); pose(dash, {hair: dl.hair, face: t < 27.3 ? 'shock' : 'down', reach: r, tilt: t > 27.3 ? -4 : 0}, dl.kinds); }
     show(basket, t > 9.6 && t < 25.1); moveTo(basket, w.P.x + 0.62, w.P.z + 0.45, w.fy - 0.01);
     if (env === 'noche') { show(lampS, true); moveTo(lampS, w.P.x - 0.75, w.P.z + 0.3, w.fy); flame.visible = true; const fl = 0.85 + 0.15 * Math.sin(t * 23) * Math.sin(t * 7.3);
       flame.position.set(w.P.x - 0.75, w.fy + 0.3, w.P.z + 0.3); flame.scale.setScalar(0.45 * fl); lamp.position.copy(flame.position); lamp.intensity = 1.6 * fl; }
@@ -437,7 +437,7 @@ L.play({
     // por detrás de los vecinos que se ríen; el foco salta a él
     shot(12.4, 14.7, 'dia', look([4.8, 1.7, 12.6], [4.5, 1.6, 12.1], [1.2, 1.1, 5.4]), () => NOW < 13.7 ? faceOf(vil[1]) : [W().P.x, W().fy + 1, W().P.z], {start: 0.95, creep: 0.08}, 10),
     // las caras: vuelta de 160° alrededor de las risas
-    shot(14.7, 17.5, 'pueblo', k => arc([2.65, 1.0, 8.75], 3.3, -0.9 + 2.8 * smooth(k), 1.15), () => faceOf(vil[1]), {start: 0.95, creep: 0.06}),
+    shot(14.7, 17.5, 'pueblo', k => arc([2.65, 1.0, 8.75], 3.3, -1.6 + 2.5 * smooth(k), 1.15), () => faceOf(vil[1]), {start: 0.95, creep: 0.06}),
     // él no contesta: su cara, de cerca
     shot(17.5, 19.0, 'dia', k => { const w = W(); camera.position.set(...near(w, 0.95 - 0.15 * k, 1.0, 1.15 - 0.2 * k)); camera.lookAt(...near(w, -0.05, 0.98, 0)); }, () => faceOf(dash), {start: 1.0, creep: 0.12}),
     // golpe tras golpe (macro)
