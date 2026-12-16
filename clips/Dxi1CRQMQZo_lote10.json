@@ -1,0 +1,18 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "534:55:54",
+      "fin": "534:57:35",
+      "gancho": "LAS ÚLTIMAS 48 HORAS DE MEDIA CASA",
+      "nombre": "ultimas_48_horas_media_casa"
+    },
+    {
+      "inicio": "535:04:35",
+      "fin": "535:05:17",
+      "gancho": "SI QUIEREN QUE ME VAYA VOTEN POR SUPREMO",
+      "nombre": "si_quieren_que_me_vaya"
+    }
+  ]
+}
