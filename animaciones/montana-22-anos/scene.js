@@ -249,7 +249,7 @@ function overlay(p, kind, col) {
 function pose(p, set, kinds) { L.face(p.m); L.act(p.m, set); kinds.forEach(k => k && overlay(p, ...k)); }
 const HAIR = t => t < 22.3 || (t >= 28.1 && t < 37.55) ? 0 : t < 23.7 ? smooth(at(t, 22.3, 23.7)) : 1;
 const hairCol = a => '#' + C('#15100c').lerp(C('#7c7670'), c01(a * 2)).lerp(C('#ecebe6'), c01(a * 2 - 1)).getHexString();
-const dashLook = t => { const a = HAIR(t), hc = hairCol(a); const fc = '#' + C(hc).multiplyScalar(0.84).getHexString(); return {hair: hc, kinds: [['gamcha'], ['must', fc], a > 0.55 ? ['beard', fc] : null]}; };
+const dashLook = t => { const a = HAIR(t), hc = hairCol(a); const fc = '#' + C(hc).multiplyScalar(0.84).getHexString(); return {hair: hc, kinds: [['gamcha'], ['must', fc]]}; };
 
 // ---------- el desenfoque y el trazo también ven los recortes ----------
 { const Rr = L.renderer, orig = Rr.render.bind(Rr); let edgeRT = null, wrote = false;
