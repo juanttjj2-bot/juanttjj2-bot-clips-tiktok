@@ -11,6 +11,11 @@ def put(t0, x, g=1.0, dur=None, fi=0.03, fo=0.25):
     if a: x[:a] *= np.linspace(0, 1, a)
     if b and len(x) > b: x[-b:] *= np.linspace(1, 0, b)
     i = int(t0 * SR); x = x[:max(0, N - i)]; out[i:i + len(x)] += x * g
+# los tiempos de abajo están en «tiempo de escena» (como scene.js); se pasan al tiempo real de la voz
+RT = [0, 4.26, 9.34, 11.34, 12.42, 16.48, 17.66, 18.96, 19.94, 20.78, 21.74, 23.34, 24.66, 26.14, 27.02, 27.72, 29.8, 31.02, 31.78, 33.9, 34.16, 35.48, 36.4, 38.44, 40.28, 41.34, 42.0]
+SC = [0, 4.15, 9.6, 11.4, 12.4, 17.5, 19.0, 19.9, 20.6, 21.6, 22.3, 23.8, 25.1, 26.0, 27.3, 28.1, 29.75, 30.75, 31.8, 34.85, 35.25, 36.3, 37.55, 38.87, 40.25, 41.3, 42.0]
+_put = put
+def put(t0, *a, **k): _put(max(0.0, float(np.interp(t0, SC, RT))), *a, **k)
 m = {k: load(f'musica-{k}.mp3') for k in ['misterio', 'esfuerzo-tabla', 'emotiva-final']}
 put(0.0, m['misterio'][:int(12.9 * SR)], 0.42, fo=0.8)
 put(12.3, m['esfuerzo-tabla'][:int(13.9 * SR)], 0.48, fi=0.4, fo=0.6)

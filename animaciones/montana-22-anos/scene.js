@@ -403,13 +403,19 @@ const W = () => work();
 const faceOf = p => [p.m.position.x, p.g + FIG(p.h) * 0.47, p.m.position.z];
 const near = (w, dx, dy, dz) => [w.P.x + dx, w.fy + dy, w.P.z + dz];
 
-const FR = [[0.0, 2.44, '¿Por qué un hombre golpeó una montaña con un martillo…'], [2.67, 3.83, 'durante veintidós años?'],
-  [4.15, 9.32, 'En 1960, en un pueblo pobre de la India, Dashrath tomó un martillo y un cincel,'], [9.62, 10.91, 'y empezó a picar la roca.'], [11.42, 11.83, 'Solo.'],
-  [12.49, 13.57, 'Los vecinos se reían:'], [13.82, 17.18, '«Está loco. Nadie puede romper una montaña».'], [17.62, 18.69, 'Él no contestaba.'], [19.0, 19.59, 'Golpe tras golpe.'],
-  [19.91, 20.41, 'Con sol,'], [20.73, 21.27, 'con lluvia,'], [21.77, 22.25, 'de noche.'], [22.3, 23.75, 'Su cabello se volvió blanco.'], [23.8, 25.05, 'Y en 1982,'],
-  [25.25, 26.52, 'la roca por fin se abrió.'], [27.26, 27.79, '¿Por qué lo hizo?'], [28.12, 30.68, 'Porque años antes, su esposa se cayó en esa montaña'],
-  [31.0, 33.7, 'y el médico quedaba a cincuenta y cinco kilómetros,'], [33.89, 34.87, 'rodeándola.'], [35.4, 36.25, 'No llegó a tiempo.'],
-  [36.3, 38.64, 'Él abrió el camino para que nadie más la perdiera así.'], [38.87, 39.94, 'Hoy ese camino lleva su nombre,'], [40.25, 41.83, 'y el médico queda a solo quince.']];
+// tiempos reales de la voz (transcripción palabra por palabra)
+const FR = [[0.0, 2.32, '¿Por qué un hombre golpeó una montaña con un martillo…'], [2.32, 3.68, 'durante veintidós años?'], [4.26, 9.3, 'En 1960, en un pueblo pobre de la India, Dashrath tomó un martillo y un cincel,'],
+  [9.34, 10.86, 'y empezó a picar la roca.'], [11.34, 11.72, 'Solo.'], [12.42, 13.52, 'Los vecinos se reían:'], [13.76, 15.94, '«Está loco. Nadie puede romper una montaña».'], [16.48, 17.14, 'Él no contestaba.'],
+  [17.66, 18.56, 'Golpe tras golpe.'], [18.96, 19.5, 'Con sol,'], [19.94, 20.38, 'con lluvia,'], [20.78, 21.12, 'de noche.'], [21.74, 22.9, 'Su cabello se volvió blanco.'], [23.34, 24.54, 'Y en 1982,'],
+  [24.66, 26.42, 'la roca por fin se abrió.'], [27.02, 27.66, '¿Por qué lo hizo?'], [27.72, 30.72, 'Porque años antes, su esposa se cayó en esa montaña'], [31.02, 33.0, 'y el médico quedaba a cincuenta y cinco kilómetros,'],
+  [33.08, 33.68, 'rodeándola.'], [34.16, 34.76, 'No llegó a tiempo.'], [35.48, 37.72, 'Él abrió el camino para que nadie más la perdiera así.'], [38.44, 39.86, 'Hoy ese camino lleva su nombre,'], [40.28, 41.62, 'y el médico queda a solo quince.']];
+// la historia está escrita en «tiempo de escena»; RT/SC la alinean con la voz real (cada momento clave cae en su palabra)
+const RT = [0, 4.26, 9.34, 11.34, 12.42, 16.48, 17.66, 18.96, 19.94, 20.78, 21.74, 23.34, 24.66, 26.14, 27.02, 27.72, 29.8, 31.02, 31.78, 33.9, 34.16, 35.48, 36.4, 38.44, 40.28, 41.34, 42.0];
+const SC = [0, 4.15, 9.6, 11.4, 12.4, 17.5, 19.0, 19.9, 20.6, 21.6, 22.3, 23.8, 25.1, 26.0, 27.3, 28.1, 29.75, 30.75, 31.8, 34.85, 35.25, 36.3, 37.55, 38.87, 40.25, 41.3, 42.0];
+const pw = (xs, ys) => t => { if (t <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (t <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (t - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[ys.length - 1]; };
+const toScene = pw(RT, SC), toReal = pw(SC, RT);
+function PLAY(o) { o.shots = o.shots.map(sh => { const f = sh.from, e = sh.to, z = {...sh.zoom}; if (z.punches) z.punches = z.punches.map(([t, a, d]) => [toReal(t), a, d]);
+  return {...sh, from: toReal(f), to: toReal(e), zoom: z, camera(t, k) { const s = toScene(t); sh.camera(s, (s - f) / (e - f)); }}; }); L.play(o); }
 const CAPS = [];
 for (const [a, b, text] of FR) { const chunks = []; let cur = '';
   for (const wd of text.split(' ')) { if (cur && (cur + ' ' + wd).length > 16) { chunks.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; } chunks.push(cur);
@@ -417,7 +423,7 @@ for (const [a, b, text] of FR) { const chunks = []; let cur = '';
   chunks.forEach(c => { const t1 = t0 + (b - a) * c.length / tot; CAPS.push([t0, Math.min(t1 + 0.12, 42.0), c]); t0 = t1; }); }
 const hitPunches = (a, b, amt) => HITS.filter(h => h >= a && h < b).map(h => [h, amt, 0.12]);
 
-L.play({
+PLAY({
   seconds: 42.0, fade: 0, captions: CAPS,
   shots: [
     // gancho: el cincel en la roca, un golpe en cámara lenta
@@ -475,6 +481,6 @@ L.play({
     // final: sube al cielo; hoy el médico queda a 15 km
     shot(40.25, 42.0, 'ocaso', k => { const c = smooth(k); camera.position.set(...mix([0.6, 1.4, 9.2], [8, 27, 22], c)); camera.lookAt(...mix([1.4, 0.9, 5.6], [0.5, 0, -4], c)); }, () => [0, 0, 0], {start: 0.92, creep: 0.03}, 24),
   ],
-  world(t) { NOW = t; },
+  world(t) {},
 });
 function k2(w) { return [w.P.x, w.fy + 1, w.P.z]; }
