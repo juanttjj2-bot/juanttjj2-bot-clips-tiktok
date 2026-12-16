@@ -1,0 +1,36 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "534:27:52",
+      "fin": "534:29:30",
+      "gancho": "11 VOTARON CONTRA ÉL Y LE DIERON EL PODER DE ELIMINAR",
+      "nombre": "le_dieron_el_poder_de_eliminar"
+    },
+    {
+      "inicio": "534:29:41",
+      "fin": "534:30:36",
+      "gancho": "ELIGIÓ ENFRENTARSE AL NÚMERO UNO DE LA CASA",
+      "nombre": "hector_contra_supremo"
+    },
+    {
+      "inicio": "534:34:47",
+      "fin": "534:35:53",
+      "gancho": "SIN MÍ ESTA CASA ES ABURRIDA",
+      "nombre": "sin_mi_esto_es_aburrido"
+    },
+    {
+      "inicio": "534:38:53",
+      "fin": "534:39:51",
+      "gancho": "LE DIJERON MASCOTA DE SUPREMO Y ASÍ RESPONDIÓ",
+      "nombre": "mascota_de_supremo"
+    },
+    {
+      "inicio": "534:25:23",
+      "fin": "534:26:35",
+      "gancho": "LE DIJERON EN LA CARA POR QUÉ LO QUIEREN FUERA",
+      "nombre": "en_la_cara_por_que_lo_quieren_fuera"
+    }
+  ]
+}
