@@ -326,7 +326,7 @@ const DN = t => Math.floor((t - B.anos) / 0.32) % 2 ? 'noche' : 'dia';
 const GC = [2, 0, 0];
 
 L.play({
-  seconds: B.end, fade: 0, captions: CAPS,
+  seconds: 61.4, fade: 0, captions: CAPS,
   shots: [
     // gancho: la guitarra de árboles vista desde el cielo, al atardecer
     shot(0, B.hook1, 'atardecer', k => { const y = lerp(50, 38, smooth(k)), th = lerp(0.0, 0.5, smooth(k)); top([GC[0] - 1.5 * k, 0, GC[2]], y, th); }, () => GC, {start: 0.95, creep: 0.06}, 34),
