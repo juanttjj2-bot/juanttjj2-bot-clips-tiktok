@@ -1,0 +1,24 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "534:54:00",
+      "fin": "534:55:31",
+      "gancho": "GIRO: EL GRUPO QUE PIERDA SE VA COMPLETO",
+      "nombre": "giro_se_va_el_grupo_completo"
+    },
+    {
+      "inicio": "534:47:27",
+      "fin": "534:48:15",
+      "gancho": "TÚ LE QUITASTE LA NOVIA: SALMA",
+      "nombre": "le_quitaste_la_novia_salma"
+    },
+    {
+      "inicio": "534:50:06",
+      "fin": "534:50:42",
+      "gancho": "SI QUIERES VACACIONAR VETE A PUNTA CANA",
+      "nombre": "vete_a_punta_cana"
+    }
+  ]
+}
