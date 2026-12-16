@@ -232,8 +232,9 @@ function put(p, x, z, y) { const g = y ?? Hs(x, z); p.m.position.set(x, g + FIG(
 function hide(p) { p.m.position.set(0, -40, 0); p.sh.position.set(0, -40, 0); p.on = false; }
 function overlay(p, kind, col) {
   const g = p.m.userData.canvas.getContext('2d'); g.save(); g.lineWidth = 11; g.strokeStyle = INK; g.lineJoin = 'round';
-  if (kind === 'must') { g.fillStyle = col; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(500 + s * 40, 812, 44, 15, s * 0.32, 0, 7); g.fill(); g.stroke(); } }
-  else if (kind === 'beard') { g.beginPath(); g.moveTo(405, 835); g.bezierCurveTo(420, 930, 580, 930, 595, 835); g.bezierCurveTo(560, 870, 440, 870, 405, 835); g.closePath(); g.fillStyle = col; g.fill(); g.stroke(); }
+  if (kind === 'must') { g.lineWidth = 8; g.fillStyle = col; g.beginPath(); g.moveTo(500, 850); g.bezierCurveTo(478, 840, 452, 842, 442, 860); g.bezierCurveTo(436, 872, 446, 878, 454, 870);
+    g.bezierCurveTo(468, 862, 486, 866, 500, 870); g.bezierCurveTo(514, 866, 532, 862, 546, 870); g.bezierCurveTo(554, 878, 564, 872, 558, 860); g.bezierCurveTo(548, 842, 522, 840, 500, 850); g.closePath(); g.fill(); g.stroke(); }
+  else if (kind === 'beard') { g.beginPath(); g.moveTo(420, 900); g.bezierCurveTo(430, 990, 570, 990, 580, 900); g.bezierCurveTo(550, 925, 450, 925, 420, 900); g.closePath(); g.fillStyle = col; g.fill(); g.stroke(); }
   else if (kind === 'gamcha') { g.beginPath(); g.moveTo(600, 945); g.lineTo(700, 960); g.lineTo(640, 1290); g.lineTo(560, 1270); g.closePath(); g.fillStyle = '#c8302c'; g.fill(); g.stroke();
     g.lineWidth = 9; g.strokeStyle = '#f4efe4'; for (let y = 1000; y < 1260; y += 52) { g.beginPath(); g.moveTo(600 - (y - 1000) * 0.15, y); g.lineTo(690 - (y - 1000) * 0.2, y + 14); g.stroke(); } }
   else if (kind === 'turban') { g.beginPath(); g.moveTo(262, 640); g.bezierCurveTo(240, 420, 760, 420, 738, 640); g.bezierCurveTo(600, 600, 400, 600, 262, 640); g.closePath(); g.fillStyle = col; g.fill(); g.stroke();
@@ -248,7 +249,7 @@ function overlay(p, kind, col) {
 function pose(p, set, kinds) { L.face(p.m); L.act(p.m, set); kinds.forEach(k => k && overlay(p, ...k)); }
 const HAIR = t => t < 22.3 || (t >= 28.1 && t < 37.55) ? 0 : t < 23.7 ? smooth(at(t, 22.3, 23.7)) : 1;
 const hairCol = a => '#' + C('#15100c').lerp(C('#7c7670'), c01(a * 2)).lerp(C('#ecebe6'), c01(a * 2 - 1)).getHexString();
-const dashLook = t => { const a = HAIR(t), hc = hairCol(a); return {hair: hc, kinds: [['gamcha'], ['must', hc], a > 0.55 ? ['beard', hc] : null]}; };
+const dashLook = t => { const a = HAIR(t), hc = hairCol(a); const fc = '#' + C(hc).multiplyScalar(0.84).getHexString(); return {hair: hc, kinds: [['gamcha'], ['must', fc], a > 0.55 ? ['beard', fc] : null]}; };
 
 // ---------- el desenfoque y el trazo también ven los recortes ----------
 { const Rr = L.renderer, orig = Rr.render.bind(Rr); let edgeRT = null, wrote = false;
