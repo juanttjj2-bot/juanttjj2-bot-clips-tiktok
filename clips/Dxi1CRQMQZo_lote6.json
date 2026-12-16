@@ -1,0 +1,24 @@
+{
+  "url": "https://www.youtube.com/watch?v=Dxi1CRQMQZo",
+  "formato": "fondo_borroso",
+  "clips": [
+    {
+      "inicio": "534:05:10",
+      "fin": "534:06:00",
+      "gancho": "SI SOLO UNO TOCABA EL BOTÓN GANABA 20 MIL PUNTOS",
+      "nombre": "reglas_boton_de_la_traicion"
+    },
+    {
+      "inicio": "534:00:35",
+      "fin": "534:01:58",
+      "gancho": "ES LA NÚMERO 15 Y AUN ASÍ NO TOCÓ EL BOTÓN",
+      "nombre": "valdiri_no_toco_el_boton"
+    },
+    {
+      "inicio": "534:08:52",
+      "fin": "534:10:35",
+      "gancho": "NO TOCÓ EL BOTÓN… PERO AL FINAL ROMPIÓ LA CAJA",
+      "nombre": "montesquieu_rompio_la_caja"
+    }
+  ]
+}
