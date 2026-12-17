@@ -43,6 +43,7 @@ def git_subir(ruta: str, mensaje: str) -> None:
         if subprocess.run(["git", "pull", "--rebase", "-q"]).returncode == 0 and \
                 subprocess.run(["git", "push", "-q"]).returncode == 0:
             return
+        subprocess.run(["git", "rebase", "--abort"], stderr=subprocess.DEVNULL)  # no quedar trabado en un conflicto
         time.sleep(5)
     print("No se pudo subir al repositorio", flush=True)
 
@@ -183,7 +184,8 @@ def main() -> None:
             transcritos.add(n)
             git_subir(salida_txt, f"Tramo {n + 1} del en vivo {vid}")
 
-        subprocess.run(["git", "pull", "--rebase", "-q"])
+        if subprocess.run(["git", "pull", "--rebase", "-q"]).returncode != 0:
+            subprocess.run(["git", "rebase", "--abort"], stderr=subprocess.DEVNULL)
         for config_path in sorted(glob.glob(f"clips/{vid}_*.json")):
             if config_path in lotes_terminados:
                 continue
