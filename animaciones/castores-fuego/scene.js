@@ -306,7 +306,7 @@ const CAPS = []; { let cur = [], end = B.end;
   flush(end); }
 
 L.play({
-  seconds: 42.0, fade: 0, captions: CAPS,
+  seconds: 39.8, fade: 0, captions: CAPS,
   shots: [
     // un ranchero deja que unos castores le inunden el rancho (el agua en las botas, un castor nada delante)
     shot(0, B.porque1, 'dia', look([H[0] - 0.6, 0.6, H[1] - 3.0], [H[0] - 0.45, 0.62, H[1] - 2.5], [H[0] - 0.1, 0.7, H[1]]), () => faceOf(P.gran), {start: 0.95, creep: 0.1}, 12),
