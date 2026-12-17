@@ -17849,3 +17849,6 @@
 
 ## Tramo 15 (567:53:00 a 568:08:00)
 [568:06:40-568:06:45] Nosotros esperamos al ladrón el 24 de diciembre.
+
+## Tramo 16 (568:08:00 a 568:23:00)
+[568:09:15-568:09:17] No, no, no, no, no, no.
