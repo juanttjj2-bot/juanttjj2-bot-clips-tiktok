@@ -17840,3 +17840,7 @@
 
 ## Tramo 12 (567:08:00 a 567:23:00)
 [567:08:02-567:08:03] ¡Urggh!
+
+## Tramo 13 (567:23:00 a 567:38:00)
+[567:24:47-567:24:55] Era mi última noche, pero me sale bien y no era la última.
+[567:24:56-567:24:58] Hicía la última por el intente.
