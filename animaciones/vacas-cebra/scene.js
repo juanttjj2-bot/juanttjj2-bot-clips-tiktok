@@ -114,6 +114,8 @@ const mk = (looks, h) => { const m = L.person({hat: false, apron: false, flour: 
 const P = {
   gran: {...mk({seed: 11, hair: '#3a2416', top: '#3a7ac0', topShade: '#2a5a90', face: 'smirk'}, 1.76), hairB: '#3a2416'},
   v1: mk({seed: 41, hair: '#1a120c', top: '#f4f4f4', topShade: '#c8d0d8', face: 'smirk'}, 1.7),
+  m1: {...mk({seed: 61, hair: '#3a2416', top: '#c8402e', topShade: '#9a2e20', face: 'happy'}, 1.74), wrap: '#e8a030'},
+  m2: {...mk({seed: 63, hair: '#1a1a1a', top: '#8a5ac0', topShade: '#6a3a9a', face: 'happy'}, 1.66), wrap: '#3a9a6a'},
   v2: {...mk({seed: 43, hair: '#5a3a20', top: '#eef2f4', topShade: '#c0ccd4', face: 'smirk'}, 1.64), wrap: '#3a9a6a'},
 };
 const PP = Object.values(P);
@@ -183,17 +185,22 @@ function story(t) {
   const hook = t < B.valen; HC.visible = ZEB.visible = hook; if (hook) { HC.position.y = 0.01 * Math.sin(t * 3); ZEB.position.y = 0.01 * Math.sin(t * 3 + 1); }
   // utilería
   BROCHA.visible = hook; BROCHA.position.set(HS.s1[0] + 0.42, 0.85 + 0.12 * Math.sin(t * 4), HS.s1[1] - 0.2); BROCHA.material.rotation = 0.5 * Math.sin(t * 4);
-  const prep = t >= B.probaron && t < B.rayaA; CUB1.visible = CUB2.visible = hook || prep;
+  const prep = t >= B.probaron && t < B.rayaA; CUB1.visible = CUB2.visible = hook || prep || t < B.valen;
   CUAD.visible = prep || t >= B.asi; CUAD.position.set(HS.s2[0] - 0.4, 0.85, HS.s2[1] - 0.2);
   PULV.visible = t >= B.pest && t < B.volvian; PULV.position.set(HS.farm[0] - 0.45, 0.95, HS.farm[1] - 0.4); PULV.material.rotation = -0.6;
   MISTP.pts.visible = PULV.visible; if (PULV.visible) MISTP.upd([HS.farm[0] - 0.8, 0.95, HS.farm[1] - 0.6], t);
   MOTES.pts.visible = CUR.env !== 'nublado'; { const cf = camera.position.clone().add(camera.getWorldDirection(V(0, 0, 0)).multiplyScalar(5)); MOTES.upd(cf, t); }
   // ---- personas ----
   PP.forEach(hide);
-  if (hook || (t >= B.q2 && t < B.creen) || t >= B.asi) { put(P.v1, HS.s1[0], HS.s1[1]); pose(P.v1, {face: t >= B.asi ? 'happy' : t < 4 ? 'smirk' : 'shock', tilt: 4, bob: 3 * Math.abs(Math.sin(t * 3)), blink: t > 4.9 && t < 5.02, reach: hook && t > 3 ? [0.9, 0.9, 3.4] : undefined}, []); }
-  if ((t >= B.probaron && t < B.rayaA) || t >= B.asi) { put(P.v2, HS.s2[0], HS.s2[1]); pose(P.v2, {face: t >= B.asi ? 'happy' : 'smirk', tilt: -5, bob: 2 * Math.abs(Math.sin(t * 2))}, []); }
-  if (t >= B.probaron && t < B.rayaA) { put(P.v1, HS.s1[0] - 0.4, HS.s1[1] - 1.0); pose(P.v1, {face: 'smirk', tilt: 4}, []); }
-  if ((t >= B.pest && t < B.volvian) || t >= B.asi) { put(P.gran, HS.farm[0] + (t >= B.asi ? -2.4 : 0), HS.farm[1] + (t >= B.asi ? 3.2 : 0)); pose(P.gran, {face: t >= B.asi ? 'happy' : 'tired', tilt: 3, bob: 3 * Math.abs(Math.sin(t * 3))}, ['sombrero']); }
+  const CUTS = [[7.46, B.moscas], [16.06, B.rayaA], [21.14, B.sinpintar], [24.6, B.cebras], [29.64, B.q2]];
+  const cut = CUTS.some(([a, b]) => t >= a && t < b), hookM = t >= 2.2 && t < B.q1, prepM = t >= B.probaron && t < B.rayaA, fin = t >= B.asi;
+  const mock = hookM || cut || prepM, showS1 = t < B.valen || cut || (t >= B.q2 && t < B.creen) || fin || prepM;
+  if (showS1) { put(P.v1, HS.s1[0], HS.s1[1]); pose(P.v1, {face: fin ? 'happy' : mock ? 'down' : t < 2.2 ? 'smirk' : 'shock', tilt: mock ? -6 : 4, bob: mock ? 0 : 3 * Math.abs(Math.sin(t * 3)), blink: t > 4.9 && t < 5.02, reach: t < B.q1 && t > 1 ? [0.9, 0.9, 3.4] : undefined}, []); }
+  if (mock || fin) { const lau = !fin, b1 = lau ? 12 * Math.abs(Math.sin(t * 9)) : 0, b2 = lau ? 10 * Math.abs(Math.sin(t * 9 + 1.3)) : 0;
+    put(P.m1, HS.s1[0] - 0.95, HS.s1[1] + 0.6); pose(P.m1, {face: lau ? 'happy' : 'shock', bob: b1, tilt: lau ? 7 : -3, reach: lau ? [HS.s1[0], 1.0, HS.s1[1]] : undefined}, ['panuelo']);
+    put(P.m2, HS.s1[0] + 1.0, HS.s1[1] + 0.5); pose(P.m2, {face: lau ? 'happy' : 'shock', bob: b2, tilt: lau ? -7 : 3, reach: lau ? [HS.s1[0], 1.0, HS.s1[1]] : undefined}, ['panuelo']); }
+  if (prepM || fin) { put(P.v2, HS.s2[0] + 0.5, HS.s2[1] - 0.6); pose(P.v2, {face: fin ? 'happy' : 'smirk', tilt: -5, bob: 2 * Math.abs(Math.sin(t * 2))}, []); }
+  if ((t >= B.pest && t < B.volvian) || fin) { put(P.gran, HS.farm[0] + (fin ? -3.6 : 0), HS.farm[1] + (fin ? 4.2 : 0)); pose(P.gran, {face: fin ? 'happy' : 'tired', tilt: 3, bob: 3 * Math.abs(Math.sin(t * 3))}, ['sombrero']); }
   views();
 }
 
@@ -213,48 +220,57 @@ const shot = (from, to, env, cam, focus, zoom = {start: 0.92, creep: 0.08}, sb =
 const faceOf = p => [p.m.position.x, FIG(p.h) * 0.47, p.m.position.z];
 const pc = id => penOf(id).cx;
 
-// gancho tipo dron: entra desde el aire, sobrevuela la granja y baja hasta enfocar al científico
-const droneCam = k => { const e = smooth(k), sw = 7 * Math.sin(Math.PI * k) * (1 - k); camera.position.set(lerp(15, -0.1, e) + sw, lerp(25, 1.5, Math.pow(e, 1.15)), lerp(30, 7.7, e)); const l = smooth(Math.min(1, k * 1.2));
-  camera.lookAt(lerp(0, HS.s1[0], l), lerp(0.5, 1.25, l), lerp(-3, HS.s1[1], l)); };
-const droneFocus = () => { const l = smooth(Math.min(1, at(NOW, 0, B.q1) * 1.2)); return [lerp(0, HS.s1[0], l), 0, lerp(-3, HS.s1[1], l)]; };
+// gancho tipo dron (corto): entra desde el aire y se abre en un plano de los tres personajes
+const SC = [-0.9, 1.45, 11.2];
+const droneCam = k => { const e = smooth(k), sw = 4 * Math.sin(Math.PI * k) * (1 - k); camera.position.set(lerp(8, SC[0], e) + sw, lerp(12, SC[1], Math.pow(e, 1.1)), lerp(16, SC[2], e)); const l = smooth(k);
+  camera.lookAt(lerp(0, HS.s1[0], l), lerp(1.0, 1.15, l), lerp(-2, HS.s1[1], l)); };
+const droneFocus = () => { const l = smooth(at(NOW, 0, 2.2)); return [lerp(0, HS.s1[0], l), 0, lerp(-2, HS.s1[1], l)]; };
+const cutaway = (a, b) => shot(a, b, 'dia', look([-0.9, 1.45, 11.0], [-0.9, 1.42, 10.2], [HS.s1[0], 1.1, HS.s1[1]]), () => [HS.s1[0], 1.0, HS.s1[1]], {start: 0.98, creep: 0.06}, 12);
 
 L.play({
   seconds: 36.9, fade: 0, captions: CAPS,
   shots: [
-    // en Japón unos científicos pintaron a sus vacas como cebras (dron)
-    shot(0, B.q1, 'amanecer', droneCam, droneFocus, {start: 0.95, creep: 0.05}, 40),
+    // dron: entra desde el aire (2 s)
+    shot(0, 2.2, 'amanecer', droneCam, droneFocus, {start: 0.97, creep: 0.03}, 40),
+    // los científicos pintaron a sus vacas como cebras mientras los vecinos se burlan del científico
+    shot(2.2, B.q1, 'amanecer', look(SC, [-0.9, 1.42, 9.9], [HS.s1[0], 1.1, HS.s1[1]]), () => [HS.s1[0], 1.0, HS.s1[1]], {start: 0.98, creep: 0.08}, 14),
     // ¿por qué lo hicieron?
     shot(B.q1, B.valen, 'amanecer', look([-1.0, 1.38, 6.5], [-1.0, 1.38, 6.1], [HS.s1[0], 1.32, HS.s1[1]]), () => faceOf(P.v1), {start: 1.0, creep: 0.12}, 10),
-    // estas vacas valen muchísimo dinero (vuelta alrededor del corral)
-    shot(B.valen, B.moscas, 'dia', k => arc([6, 0, -4.4, 0.8], 5.0, -0.7 + 1.4 * smooth(k), 1.5), () => [6, 0.5, -4.4], {start: 0.92, creep: 0.05}, 16),
+    // estas vacas valen muchísimo dinero
+    shot(B.valen, 7.46, 'dia', k => arc([6, 0, -4.4, 0.8], 5.0, -0.7 + 1.0 * smooth(k), 1.5), () => [6, 0.5, -4.4], {start: 0.92, creep: 0.05}, 16),
+    cutaway(7.46, B.moscas),
     // pero las moscas que pican las estresan todo el día
     shot(B.moscas, B.pest, 'dia', look([5.0, 0.95, -0.9], [5.5, 1.0, -1.3], [pc('C') - 1.15, 0.85, -4.0]), () => [pc('C') - 1.15, 0.6, -4.0], {start: 0.95, creep: 0.06}, 12),
     // los granjeros usaban pesticidas
     shot(B.pest, B.volvian, 'dia', look([7.2, 1.3, 2.9], [6.5, 1.35, 2.4], [4.0, 1.0, 0.3]), () => [HS.farm[0], 0.9, HS.farm[1]], {start: 0.95, creep: 0.06}, 14),
     // pero las moscas volvían
     shot(B.volvian, B.probaron, 'nublado', look([9.6, 1.0, -0.5], [7.4, 1.0, -1.7], [pc('C') + 0.2, 0.9, -4.2]), () => [pc('C'), 0.7, -4.3], {start: 0.95, creep: 0.06}, 14),
-    // los científicos probaron algo raro con seis vacas (vuelta alta a los tres corrales)
-    shot(B.probaron, B.rayaA, 'dia', k => arc([0, 0, -3.5, 0.4], 18, -0.6 + 1.2 * smooth(k), 9), () => [0, 0, -3.5], {start: 0.92, creep: 0.04}, 30),
+    // probaron algo raro con seis vacas (los vecinos se ríen, los científicos preparan la pintura)
+    shot(B.probaron, 16.06, 'dia', look([-1.0, 1.5, 11.6], [-1.0, 1.9, 12.8], [-0.9, 1.0, 3.6]), () => [-0.5, 0.8, 4.0], {start: 0.95, creep: 0.04}, 22),
+    cutaway(16.06, B.rayaA),
     // a unas, rayas blancas y negras
     shot(B.rayaA, B.rayaB, 'dia', k => arc([pc('A'), 0, -4.4, 0.8], 4.8, 0.7 - 1.3 * smooth(k), 1.3), () => [pc('A'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
     // a otras, solo rayas negras
     shot(B.rayaB, B.nada, 'dia', k => arc([pc('B'), 0, -4.4, 0.8], 4.8, -0.6 + 1.2 * smooth(k), 1.3), () => [pc('B'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
     // y a otras, no les pintaron nada
-    shot(B.nada, B.sinpintar, 'dia', look([pc('C') + 4.6, 1.0, 0.4], [pc('C') + 2.6, 0.95, -0.4], [pc('C'), 0.8, -4.3]), () => [pc('C'), 0.6, -4.3], {start: 0.95, creep: 0.05}, 14),
+    shot(B.nada, 21.14, 'dia', look([pc('C') + 4.6, 1.0, 0.4], [pc('C') + 2.6, 0.95, -0.4], [pc('C'), 0.8, -4.3]), () => [pc('C'), 0.6, -4.3], {start: 0.95, creep: 0.05}, 14),
+    cutaway(21.14, B.sinpintar),
     // las vacas sin pintar, llenas de moscas
     shot(B.sinpintar, B.negras, 'dia', k => arc([pc('C'), 0, -4.4, 0.8], 4.6, 0.8 - 1.2 * smooth(k), 1.2), () => [pc('C'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
     // las de rayas negras, también
-    shot(B.negras, B.cebras, 'dia', k => arc([pc('B'), 0, -4.4, 0.8], 4.4, 0.6 - 1.0 * smooth(k), 1.2), () => [pc('B'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
+    shot(B.negras, 24.6, 'dia', k => arc([pc('B'), 0, -4.4, 0.8], 4.4, 0.6 - 0.8 * smooth(k), 1.2), () => [pc('B'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
+    cutaway(24.6, B.cebras),
     // las de rayas blancas y negras tenían muchas menos moscas
     shot(B.cebras, B.sacud, 'dia', k => arc([pc('A'), 0, -4.4, 0.8], 4.4, -0.6 + 1.0 * smooth(k), 1.2), () => [pc('A'), 0.6, -4.4], {start: 0.95, creep: 0.05}, 14),
     // y se sacudían mucho menos la cabeza y la cola (barrido de un corral al otro)
-    shot(B.sacud, B.q2, 'dia', look([9.0, 1.0, -0.9], [-9.0, 1.0, -0.9], [6, 0.8, -4.2], [-6, 0.8, -4.2]), () => [0, 0.6, -4.3], {start: 0.95, creep: 0.04}, 24),
+    shot(B.sacud, 29.64, 'dia', look([9.0, 1.0, -0.9], [-9.0, 1.0, -0.9], [6, 0.8, -4.2], [-6, 0.8, -4.2]), () => [0, 0.6, -4.3], {start: 0.95, creep: 0.04}, 24),
+    cutaway(29.64, B.q2),
     // ¿por qué funcionó?
     shot(B.q2, B.creen, 'dia', look([-1.0, 1.38, 6.5], [-1.0, 1.38, 6.1], [HS.s1[0], 1.32, HS.s1[1]]), () => faceOf(P.v1), {start: 1.0, creep: 0.12}, 10),
     // los científicos creen que esas rayas confunden a las moscas (plano macro)
     shot(B.creen, B.asi, 'dia', look([pc('A') - 2.2, 0.95, -2.2], [pc('A') - 1.9, 0.95, -2.6], [COWS[0].position.x, 0.85, COWS[0].position.z]), () => [COWS[0].position.x, 0.8, COWS[0].position.z], {start: 0.95, creep: 0.06}, 10),
-    // así podrían proteger al ganado sin pesticidas (el dron sube y se aleja)
-    shot(B.asi, B.end, 'atardecer', look([-0.6, 1.4, 7.0], [5, 14, 17], [-0.5, 1.2, 3.6], [0, 0.3, -3]), () => [0, 0, 2], {start: 0.95, creep: 0.04}, 34),
+    // así podrían proteger al ganado sin pesticidas: ahora los vecinos se quedan boquiabiertos
+    shot(B.asi, B.end, 'atardecer', look([-0.9, 1.45, 10.4], [4, 11, 19], [HS.s1[0], 1.1, HS.s1[1]], [0, 0.3, -3]), () => [HS.s1[0], 0.8, HS.s1[1]], {start: 0.95, creep: 0.04}, 34),
   ],
   world(t) {},
 });
