@@ -292,7 +292,7 @@ L.play({
     macro(B.mundial, B.q2, 'atardecer', 1.1, 1.15, 0.9),
     closeH(B.q2, B.porque, 'atardecer', 0, 0.2),
     shot(B.porque, B.tam, 'atardecer', look([ZN.S[0] - 4.2, 1.5, ZN.S[1] + 6.0], [ZN.S[0] + 4.2, 1.7, ZN.S[1] + 5.4], [ZN.S[0] - 1.0, 1.15, ZN.S[1]], [ZN.S[0] + 1.0, 1.15, ZN.S[1]]), () => [ZN.S[0], 0.9, ZN.S[1]], {start: 0.97, creep: 0.04}, 30),
-    shot(B.tam, B.end, 'atardecer', look([ZN.S[0] - 0.5, 1.45, ZN.S[1] + 6.4], [ZN.S[0] + 4, 12, ZN.S[1] + 17], [ZN.S[0] + 0.5, 1.1, ZN.S[1]], [ZN.S[0], 1.5, -4]), () => [ZN.S[0], 0.9, ZN.S[1]], {start: 0.95, creep: 0.04}, 40),
+    shot(B.tam, B.end, 'atardecer', look([ZN.S[0] - 0.5, 1.45, ZN.S[1] + 6.4], [ZN.S[0] + 3, 7.5, ZN.S[1] + 8.2], [ZN.S[0] + 0.5, 1.1, ZN.S[1]], [ZN.S[0] + 0.3, 0.3, ZN.S[1] - 1.5]), () => [ZN.S[0], 0.9, ZN.S[1]], {start: 0.95, creep: 0.04}, 40),
   ],
   world(t) {},
 });
