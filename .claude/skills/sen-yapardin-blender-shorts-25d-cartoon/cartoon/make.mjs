@@ -79,7 +79,7 @@ if (process.platform === 'darwin') flags.splice(1, 0, '--use-angle=metal');
 const browser = spawn(chrome, flags, {stdio: 'ignore'});
 const stop = async code => { browser.kill(); server.close(); await new Promise(r => setTimeout(r, 300)); await rm(profile, {recursive: true, force: true}).catch(() => {}); process.exit(code); };
 let target;
-for (let i = 0; i < 100 && !target; i++) {
+for (let i = 0; i < 600 && !target; i++) {
   await new Promise(r => setTimeout(r, 200));
   try {
     const port = readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim();

@@ -71,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         parte: ${{ fromJSON(needs.plan.outputs.partes) }}
     steps:
