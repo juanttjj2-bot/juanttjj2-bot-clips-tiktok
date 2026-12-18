@@ -1,0 +1,179 @@
+name: 4 - Animar (render en paralelo)
+
+# Dibuja una escena animada (animaciones/<nombre>/scene.js) repartiendo los fotogramas entre muchas máquinas a la vez,
+# junta el MP4 y lo publica como release. Se lanza solo al subir un scene.js nuevo o cambiado, o a mano desde Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      escena:
+        description: Archivo de la escena (por ejemplo animaciones/segundo-antes-01-pastel/scene.js)
+        required: true
+  push:
+    paths:
+      - "animaciones/**/scene.js"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: animar-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PARTES: "20"                       # máquinas en paralelo
+  SKILL: .claude/skills/sen-yapardin-blender-shorts-25d-cartoon
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      escena: ${{ steps.plan.outputs.escena }}
+      cuadros: ${{ steps.plan.outputs.cuadros }}
+      fps: ${{ steps.plan.outputs.fps }}
+      partes: ${{ steps.plan.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: plan
+        name: Elegir la escena y contar los fotogramas
+        env:
+          ESCENA: ${{ inputs.escena }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          python3 - <<'EOF'
+          import json, math, os, re, subprocess
+          escena = os.environ.get("ESCENA", "").strip()
+          if not escena:
+              antes = os.environ.get("ANTES", "")
+              if not antes or set(antes) == {"0"}:
+                  antes = "HEAD~1"
+              cambios = subprocess.run(["git", "diff", "--name-only", antes, "HEAD"], capture_output=True, text=True).stdout.split()
+              escenas = [c for c in cambios if re.fullmatch(r"animaciones/[^/]+/scene\.js", c) and os.path.exists(c)]
+              escena = escenas[-1] if escenas else ""
+          if not escena or not os.path.exists(escena):
+              raise SystemExit(f"No hay escena que dibujar ({escena!r})")
+          texto = open(escena, encoding="utf-8").read()
+          juego = texto[texto.index("L.play("):]
+          segundos = float(re.search(r"seconds:\s*([\d.]+)", juego).group(1))
+          fps = int(m.group(1)) if (m := re.search(r"\bfps:\s*(\d+)", juego)) else 30
+          cuadros = round(segundos * fps)
+          partes = min(int(os.environ["PARTES"]), max(1, cuadros // 2))
+          print(f"Escena {escena}: {segundos} s a {fps} fps = {cuadros} fotogramas en {partes} partes")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"escena={escena}\ncuadros={cuadros}\nfps={fps}\npartes={json.dumps(list(range(partes)))}\n")
+          EOF
+
+  dibujar:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.plan.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Preparar three.js y Chrome sin tarjeta gráfica
+        run: |
+          npm ci --prefix "$SKILL/web" --no-audit --no-fund --loglevel error
+          printf '#!/bin/sh\nexec /usr/bin/google-chrome --no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader "$@"\n' > "$RUNNER_TEMP/chrome.sh"
+          chmod +x "$RUNNER_TEMP/chrome.sh"
+
+      - name: Dibujar mi parte de los fotogramas
+        env:
+          ESCENA: ${{ needs.plan.outputs.escena }}
+          CUADROS: ${{ needs.plan.outputs.cuadros }}
+          FPS: ${{ needs.plan.outputs.fps }}
+          PARTE: ${{ matrix.parte }}
+          TOTAL: ${{ strategy.job-total }}
+        run: |
+          export CHROME="$RUNNER_TEMP/chrome.sh"
+          # fotogramas intercalados (0, 20, 40… para la parte 0): cada máquina recibe planos fáciles y difíciles
+          TIEMPOS=$(python3 -c "import os; n,p,t,f=int(os.environ['CUADROS']),int(os.environ['PARTE']),int(os.environ['TOTAL']),int(os.environ['FPS']); print(','.join(f'{c/f:.5f}' for c in range(p,n,t)))")
+          mkdir -p tramo
+          node "$SKILL/cartoon/make.mjs" "$ESCENA" tramo/c.png --at "$TIEMPOS"
+          python3 - <<'EOF'
+          import os, re
+          fps = int(os.environ["FPS"])
+          for nombre in os.listdir("tramo"):
+              m = re.fullmatch(r"c-([\d.]+)s\.png", nombre)
+              if m:
+                  os.rename(f"tramo/{nombre}", f"tramo/{round(float(m.group(1)) * fps):04d}.png")
+          EOF
+          ls tramo | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuadros-${{ matrix.parte }}
+          path: tramo/*.png
+          retention-days: 1
+          compression-level: 0
+
+  juntar:
+    needs: [plan, dibujar]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: animaciones
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cuadros-*
+          path: cuadros
+          merge-multiple: true
+
+      - name: Unir los fotogramas en el video
+        env:
+          CUADROS: ${{ needs.plan.outputs.cuadros }}
+          FPS: ${{ needs.plan.outputs.fps }}
+          ESCENA: ${{ needs.plan.outputs.escena }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          HAY=$(ls cuadros/*.png | wc -l)
+          if [ "$HAY" -ne "$CUADROS" ]; then echo "Faltan fotogramas: hay $HAY de $CUADROS"; exit 1; fi
+          NOMBRE=$(basename "$(dirname "$ESCENA")")
+          mkdir -p salida
+          ffmpeg -y -loglevel error -framerate "$FPS" -i cuadros/%04d.png -c:v libx264 -crf 16 -preset slow \
+            -pix_fmt yuv420p -movflags +faststart "salida/$NOMBRE.mp4"
+          VOZ=$(ls "$(dirname "$ESCENA")"/voz.* 2>/dev/null | head -n1 || true)
+          if [ -n "$VOZ" ]; then
+            echo "Mezclando voz: $VOZ"
+            ffmpeg -y -loglevel error -i "salida/$NOMBRE.mp4" -i "$VOZ" \
+              -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad" -map 0:v -map 1:a \
+              -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart salida/con-voz.mp4
+            mv salida/con-voz.mp4 "salida/$NOMBRE.mp4"
+          fi
+          SFX="$(dirname "$ESCENA")/sfx.wav"
+          if [ -n "$VOZ" ] && [ -f "$SFX" ]; then
+            echo "Mezclando efectos: $SFX"
+            ffmpeg -y -loglevel error -i "salida/$NOMBRE.mp4" -i "$SFX" -filter_complex \
+              "[1:a]aresample=48000,volume=0.55[s];[0:a]asplit[v][vk];[s][vk]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[sd];[v][sd]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
+              -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart salida/con-sfx.mp4
+            mv salida/con-sfx.mp4 "salida/$NOMBRE.mp4"
+          fi
+          ffmpeg -y -loglevel error -i "salida/$NOMBRE.mp4" -vf "fps=2,scale=480:-1,tile=5x6:padding=4:margin=8:color=white" \
+            -frames:v 1 "salida/$NOMBRE-hoja.png"
+          echo "NOMBRE=$NOMBRE" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: salida/*
+
+      - name: Publicar el video como release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESCENA: ${{ needs.plan.outputs.escena }}
+        run: |
+          TAG="animacion-$NOMBRE-${{ github.run_number }}"
+          gh release create "$TAG" salida/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Animación $NOMBRE (#${{ github.run_number }})" \
+            --notes "Dibujada en paralelo a partir de $ESCENA (rama ${GITHUB_REF_NAME})."
