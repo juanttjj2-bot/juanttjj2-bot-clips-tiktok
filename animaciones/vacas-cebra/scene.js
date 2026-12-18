@@ -64,7 +64,7 @@ PENS.forEach(p => { for (let x = p.x0; x <= p.x1 + 0.1; x += 1.7) { spr('cerca-m
 // edificios y objetos
 veh('establo', 0, -12.5, 4.8, 0); veh('granero-japones', -15, -9, 4.6, 0.3); veh('camioneta', 11, 6.2, 1.5, -Math.PI / 2); veh('tractor', -11, 5, 1.9, Math.PI / 2 + 0.4);
 spr('pila-heno', 14, -3.5, 2.1); spr('fardo-heno', 12.2, -1.0, 0.7); spr('fardo-heno', 13.2, 0.0, 0.7, {flip: true}); spr('bebedero', 0, -1.4, 0.55); spr('mapa-japon', -5.0, 8.6, 1.6);
-[[-5, 1.5], [6, 1.5], [-12, 8.5], [12, 8.5]].forEach(([x, z]) => spr('farol-papel', x, z, 1.4, {glow: true}));
+[[-5, 1.5], [9.8, 1.8], [-12, 8.5], [12, 8.5]].forEach(([x, z]) => spr('farol-papel', x, z, 1.4, {glow: true}));
 [[-18, 2], [17, -6], [-19, -12], [20, 3], [-9, -17], [9, -18]].forEach(([x, z]) => spr('arbol-cerezo', x, z, 4.6 + rnd()));
 for (let i = 0; i < 18; i++) spr('pino-japones', -40 + i * 4.6 + rnd() * 2, -26 - rnd() * 6, 5 + rnd() * 2.4, {flip: rnd() < 0.5});
 for (let i = 0; i < 60; i++) { const x = -26 + rnd() * 52, z = -22 + rnd() * 38; if (Math.abs(x) < 15.5 && z > -8 && z < 10.4) continue; spr('arbusto-verde', x, z, 0.6 + rnd() * 0.6, {flip: rnd() < 0.5}); }
