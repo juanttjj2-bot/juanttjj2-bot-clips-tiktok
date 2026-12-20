@@ -292,7 +292,7 @@ const DRONE = k => { const e = smooth(Math.min(1, k * 1.15)), ee = Math.pow(e, 0
   camera.lookAt(lerp(1, 0.02, e), lerp(0, 1.0, e), lerp(18, 0, e)); };
 
 L.play({
-  seconds: B.end, fade: 0, captions: CAPS,
+  seconds: 46.1, fade: 0, captions: CAPS,
   shots: [
     shot(0, B.q1, 'atardecer', DRONE, () => [0, 1, 0], {start: 0.97, creep: 0.03}, 40),
     FACE(B.q1, B.sale, 'atardecer', 'ram', {d: 1.6}),
