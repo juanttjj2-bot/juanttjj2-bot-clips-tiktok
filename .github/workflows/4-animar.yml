@@ -141,7 +141,10 @@ jobs:
           if [ "$HAY" -ne "$CUADROS" ]; then echo "Faltan fotogramas: hay $HAY de $CUADROS"; exit 1; fi
           NOMBRE=$(basename "$(dirname "$ESCENA")")
           mkdir -p salida
-          ffmpeg -y -loglevel error -framerate "$FPS" -i cuadros/%04d.png -c:v libx264 -crf 16 -preset slow \
+          # corrección de color opcional (guía LuisPa: brillo mediano ~.57, sombras violeta-azul, saturación alta)
+          GRADE="$(dirname "$ESCENA")/grade.txt"; VF="null"
+          if [ -f "$GRADE" ]; then VF="$(tr -d '\n' < "$GRADE")"; echo "Color: $VF"; fi
+          ffmpeg -y -loglevel error -framerate "$FPS" -i cuadros/%04d.png -vf "$VF" -c:v libx264 -crf 16 -preset slow \
             -pix_fmt yuv420p -movflags +faststart "salida/$NOMBRE.mp4"
           VOZ=$(ls "$(dirname "$ESCENA")"/voz.* 2>/dev/null | head -n1 || true)
           if [ -n "$VOZ" ]; then
