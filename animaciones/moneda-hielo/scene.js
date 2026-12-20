@@ -63,7 +63,7 @@ plane('suelo-acera', 4, 40, -0.6, 3.2, 0.011, 2.4); plane('suelo-calle', 4, 40, 
 // la cocina (zona COC) delante de la casa de Ramiro
 veh('casa-familia', COC[0], -8.6, 5.4, 0.0);
 const NEV = veh('nevera-congelador', COC[0] + 1.95, COC[1] - 1.8, 2.05, 0.0);
-spr('mesa-comedor', COC[0] - 2.5, COC[1] - 2.0, 1.0); spr('silla', COC[0] - 3.6, COC[1] - 1.8, 1.05); spr('silla', COC[0] - 1.4, COC[1] - 2.2, 1.05, {flip: true});
+spr('mesa-comedor', COC[0] - 2.5, COC[1] - 2.0, 1.0); spr('silla', COC[0] - 3.6, COC[1] - 1.8, 1.05); spr('silla', COC[0] - 2.5, COC[1] - 3.3, 1.05, {flip: true});
 spr('planta-maceta', COC[0] - 4.1, COC[1] - 3.0, 1.6); spr('planta-maceta', COC[0] + 3.6, COC[1] - 2.8, 1.4, {flip: true});
 const PARR = spr('parrilla-carne', COC[0] + 3.3, COC[1] - 0.6, 1.35);
 // la calle (zona CAL): la casa vecina, postes y el auto familiar
@@ -227,7 +227,8 @@ const shot = (from, to, env, cam, focus, zoom = {start: 0.92, creep: 0.08}, sb =
 const faceOf = p => [p.m.position.x, FIG(p.h) * 0.47, p.m.position.z];
 
 // burlas que no están en la narración (huecos de la voz)
-CAPS.push([B.g1 + 0.05, B.g1 + 2.6, '¡Papá, qué vergüenza! ¡Jajaja!'], [B.g2 + 0.05, B.g2 + 1.6, '¡Jajaja!'], [B.g2 + 1.6, B.g2 + 4.0, '¿Y eso para qué sirve, genio?']);
+CAPS.push([B.g1 + 0.05, B.g1 + 0.8, '¡Papá,'], [B.g1 + 0.8, B.g1 + 1.8, 'qué vergüenza!'], [B.g1 + 1.8, B.g1 + 3.0, '¡Jajaja!'],
+  [B.g2 + 0.05, B.g2 + 1.4, '¡Jajaja!'], [B.g2 + 1.4, B.g2 + 2.6, '¿Y eso para qué'], [B.g2 + 2.6, B.g2 + 4.1, 'sirve, genio?']);
 CAPS.sort((a, b) => a[0] - b[0]);
 
 const DRONE = k => { const e = smooth(k), sw = 3 * Math.sin(Math.PI * k) * (1 - k); camera.position.set(lerp(12, COC[0] - 0.2, e) + sw, lerp(13, 1.45, Math.pow(e, 1.1)), lerp(20, COC[1] + 6.6, e));
