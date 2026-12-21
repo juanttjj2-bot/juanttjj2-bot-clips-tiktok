@@ -184,8 +184,8 @@ function ruler(t, k) {
 // subtítulos: palabras dichas en blanco (o en su color), las que faltan en gris; la recién dicha da un saltito
 function captions(t) {
   const caps = J.caps; let ci = -1; for (let i = 0; i < caps.length; i++) if (t >= WD[caps[i][0]][1] - 0.06) ci = i; if (ci < 0) return;
-  const ws = caps[ci].map(i => WD[i]); let fs = 70; g.font = `900 ${fs}px Mont`; const sp = g.measureText(' ').width;
-  let tw = ws.reduce((s, w) => s + g.measureText(w[0]).width, 0) + sp * (ws.length - 1); if (tw > W - 120) { fs = fs * (W - 120) / tw; g.font = `900 ${fs}px Mont`; tw = W - 120; }
+  const ws = caps[ci].map(i => WD[i]); let fs = 70; g.font = `900 ${fs}px Mont`; let sp = g.measureText(' ').width * 1.15;
+  let tw = ws.reduce((s, w) => s + g.measureText(w[0]).width, 0) + sp * (ws.length - 1); if (tw > W - 120) { const r = (W - 120) / tw; fs *= r; sp *= r; g.font = `900 ${fs}px Mont`; tw = W - 120; }
   let x = (W - tw) / 2; const y = 235; g.textBaseline = 'middle'; g.textAlign = 'left';
   for (const [w, a, b, col] of ws) { const ww = g.measureText(w).width, said = t >= a, pop = said ? 1 + 0.14 * Math.max(0, 1 - (t - a) / 0.14) : 1;
     g.save(); g.translate(x + ww / 2, y); g.scale(pop, pop); g.lineJoin = 'round';
