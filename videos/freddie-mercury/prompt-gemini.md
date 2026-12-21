@@ -30,7 +30,7 @@ Otros personajes (mismo estilo):
 - ejecutivo.png (ejecutivo de disquera con traje, niega con la mano)
 - locutor.png (locutor de radio alegre con audífonos)
 - actor-oscar.png (actor joven con el look de Freddie de los 80 —bigote, camiseta blanca de tirantes— que sostiene una estatuilla dorada)
-- shakira.png (cantante con pelo rubio largo y ondulado, ropa de baile; será silueta)
+- chespirito.png (señor bajito y flaco de traje, pelo negro con entradas, años 70; será silueta)
 Objetos:
 - escudo-queen.png (escudo real dibujado a mano, con un fénix arriba, sin letras)
 - maleta.png (maleta vieja de cuero)
@@ -69,7 +69,7 @@ El 23 de noviembre le cuentas al mundo que estás enfermo. Al día siguiente mue
 Meses después, Wembley se llena otra vez en tu honor, para luchar contra el sida.
 En 2018 se estrena una película sobre tu vida, y el actor que te interpreta gana el Óscar.
 El niño del que se burlaban por sus dientes terminó siendo una de las voces más grandes de la historia. Esta es su historia.
-El próximo video será sobre Shakira.
+El próximo video será sobre Chespirito.
 
 D) MÚSICA:
 - musica-fondo.wav (instrumental de rock de estadio de los 70-80, con piano, guitarra eléctrica y palmas, SIN voz, 3 minutos, volumen parejo)
