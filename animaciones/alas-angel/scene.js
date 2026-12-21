@@ -214,7 +214,7 @@ function hud(t) {
 }
 
 L.play({
-  seconds: B.end, fade: 0.22, captions: [],
+  seconds: 15, fade: 0.22, captions: [],
   shots: [
     shot(0, S3, 'dia', DRON, {start: 0.97, creep: 0.03}),
     shot(S3, S4, 'dia', LAT, {start: 1.0, creep: 0.08}),
