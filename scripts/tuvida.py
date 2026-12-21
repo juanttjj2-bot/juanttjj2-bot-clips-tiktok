@@ -1,0 +1,553 @@
+"""Motor 2D para el formato «Tu vida si fueras…».
+
+Uso: python scripts/tuvida.py CARPETA_VIDEO CARPETA_RECURSOS SALIDA.mp4 [--frames t1,t2,...]
+
+CARPETA_VIDEO tiene escenas.py (lista ESCENAS), texto.txt y palabras.json.
+CARPETA_RECURSOS tiene los PNG (croma verde #00FF00) y los WAV de Gemini.
+Con --frames solo guarda fotogramas de prueba en PNG (t en segundos).
+"""
+import difflib
+import json
+import math
+import os
+import random
+import re
+import runpy
+import subprocess
+import sys
+import unicodedata
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+FONT = "/usr/share/fonts/opentype/montserrat/Montserrat-Black.otf"
+if not os.path.exists(FONT):
+    FONT = os.path.join(os.path.dirname(__file__), "..", "recursos", "fuentes", "Montserrat-Black.otf")
+GAP = 0.5          # silencio extra tras el gancho (para la moneda)
+SUB_Y = 1290       # centro vertical de los subtítulos
+PIE_Y = 1730       # línea de los pies de los personajes
+AMARILLO = (255, 214, 10)
+
+_fonts = {}
+
+
+def fuente(px):
+    if px not in _fonts:
+        _fonts[px] = ImageFont.truetype(FONT, px)
+    return _fonts[px]
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9ñ]", "", s)
+
+
+def ease_out(x):
+    x = min(max(x, 0.0), 1.0)
+    return 1 - (1 - x) ** 3
+
+
+def ease_back(x):
+    x = min(max(x, 0.0), 1.0)
+    c1 = 1.70158
+    c3 = c1 + 1
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def ease_inout(x):
+    x = min(max(x, 0.0), 1.0)
+    return 0.5 - 0.5 * math.cos(math.pi * x)
+
+
+# ---------------------------------------------------------------- recursos
+class Recursos:
+    def __init__(self, carpeta):
+        self.dir = carpeta
+        self.cache = {}
+
+    def fondo(self, nombre):
+        k = ("bg", nombre)
+        if k not in self.cache:
+            im = Image.open(os.path.join(self.dir, nombre + ".png")).convert("RGB")
+            if im.size != (W, H):
+                r = max(W / im.width, H / im.height)
+                im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+                x, y = (im.width - W) // 2, (im.height - H) // 2
+                im = im.crop((x, y, x + W, y + H))
+            self.cache[k] = im
+        return self.cache[k]
+
+    def sprite(self, nombre):
+        """PNG con croma verde -> RGBA recortado."""
+        k = ("sp", nombre)
+        if k not in self.cache:
+            a = np.asarray(Image.open(os.path.join(self.dir, nombre + ".png")).convert("RGB")).astype(np.int16)
+            r, g, b = a[..., 0], a[..., 1], a[..., 2]
+            d = g - np.maximum(r, b)
+            alpha = np.clip((90 - d) / 60.0, 0, 1)
+            g2 = np.where(d > 0, np.maximum(r, b), g)  # quita el borde verde
+            rgba = np.dstack([r, g2, b, (alpha * 255)]).astype(np.uint8)
+            im = Image.fromarray(rgba, "RGBA")
+            im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
+            self.cache[k] = im
+        return self.cache[k]
+
+    def escalado(self, nombre, alto, sil=False):
+        k = ("sc", nombre, alto, sil)
+        if k not in self.cache:
+            im = self.sprite(nombre)
+            r = alto / im.height
+            im = im.resize((max(1, round(im.width * r)), alto), Image.LANCZOS)
+            if sil:
+                negro = Image.new("RGBA", im.size, (22, 22, 34, 255))
+                negro.putalpha(im.getchannel("A"))
+                im = negro
+            self.cache[k] = im
+        return self.cache[k]
+
+
+# ---------------------------------------------------------------- carteles
+def caja_texto(texto, px, fg, bg, borde, pad=(38, 22), radio=22, grosor=7):
+    f = fuente(px)
+    lineas = texto.split("\n")
+    tam = [f.getbbox(l) for l in lineas]
+    anchos = [b[2] - b[0] for b in tam]
+    alto_l = px * 1.08
+    w = max(anchos) + pad[0] * 2
+    h = int(alto_l * len(lineas)) + pad[1] * 2
+    im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10 + 6, 10 + 8, 10 + w + 6, 10 + h + 8), radio, fill=(0, 0, 0, 70))  # sombra
+    d.rounded_rectangle((10, 10, 10 + w, 10 + h), radio, fill=bg, outline=borde, width=grosor)
+    for i, l in enumerate(lineas):
+        y = 10 + pad[1] + i * alto_l - f.getbbox(l)[1] + (alto_l - (tam[i][3] - tam[i][1])) / 2
+        d.text((10 + (w - anchos[i]) / 2 - tam[i][0], y), l, font=f, fill=fg)
+    return im
+
+
+def cartel(estilo, texto):
+    if estilo == "ano":
+        im = caja_texto(texto, 110, (214, 64, 44), (253, 238, 214), (214, 64, 44))
+        return im.rotate(4, expand=True, resample=Image.BICUBIC)
+    if estilo == "cartel":
+        im = caja_texto(texto, 80, (30, 30, 42), (255, 201, 60), (30, 30, 42))
+        return im.rotate(-2, expand=True, resample=Image.BICUBIC)
+    if estilo == "rojo":
+        im = caja_texto(texto, 80, (255, 255, 255), (220, 50, 50), (90, 10, 10))
+        return im.rotate(3, expand=True, resample=Image.BICUBIC)
+    if estilo == "nombre":
+        return caja_texto(texto, 66, (30, 30, 42), (255, 255, 255), (30, 30, 42))
+    if estilo == "tag":  # etiqueta de equipaje «ERES …»
+        f1, f2 = fuente(34), fuente(84)
+        w = max(f2.getbbox(texto)[2], 200) + 150
+        h = 190
+        im = Image.new("RGBA", (w + 30, h + 30), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        pts = [(15 + 50, 15), (15 + w, 15), (15 + w, 15 + h), (15 + 50, 15 + h), (15, 15 + h / 2)]
+        d.polygon([(x + 6, y + 8) for x, y in pts], fill=(0, 0, 0, 70))
+        d.polygon(pts, fill=(246, 230, 205), outline=(60, 40, 30))
+        d.line(pts + [pts[0]], fill=(60, 40, 30), width=6)
+        d.ellipse((15 + 38, 15 + h / 2 - 14, 15 + 66, 15 + h / 2 + 14), fill=(60, 40, 30))
+        cx = 15 + 50 + (w - 50) / 2
+        d.text((cx - f1.getbbox("ERES")[2] / 2, 15 + 24), "ERES", font=f1, fill=(60, 40, 30))
+        d.text((cx - f2.getbbox(texto)[2] / 2, 15 + 66), texto, font=f2, fill=(214, 64, 44))
+        return im.rotate(6, expand=True, resample=Image.BICUBIC)
+    raise ValueError(estilo)
+
+
+def pegar_escalado(frame, im, cx, cy, s):
+    if s <= 0.02:
+        return
+    if abs(s - 1) > 0.01:
+        im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+    frame.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+# ---------------------------------------------------------------- subtítulos
+def fmt_num(n):
+    return f"{int(n):,}".replace(",", " ")
+
+
+class Subtitulos:
+    def __init__(self, palabras):
+        self.p = palabras
+        # grupos de hasta 3 palabras; corta en signos de puntuación
+        self.grupos, g = [], []
+        for i, w in enumerate(palabras):
+            g.append(i)
+            if len(g) == 3 or re.search(r"[.,:;…?!]$", w["w"]):
+                self.grupos.append(g)
+                g = []
+        if g:
+            self.grupos.append(g)
+        self.cache = {}
+
+    def dibujar(self, frame, t):
+        for gi, g in enumerate(self.grupos):
+            ini = self.p[g[0]]["s"]
+            fin = self.p[self.grupos[gi + 1][0]]["s"] if gi + 1 < len(self.grupos) else self.p[g[-1]]["e"] + 0.4
+            fin = min(fin, self.p[g[-1]]["e"] + 0.7)
+            if ini <= t < fin:
+                activa = max([j for j, i in enumerate(g) if self.p[i]["s"] <= t] or [0])
+                k = (gi, activa)
+                if k not in self.cache:
+                    self.cache[k] = self.render([self.p[i]["w"] for i in g], activa)
+                im = self.cache[k]
+                frame.alpha_composite(im, ((W - im.width) // 2, SUB_Y - im.height // 2))
+                return
+
+    def render(self, palabras, activa):
+        f = fuente(74)
+        palabras = [re.sub(r"[.,:;…]+$", "", w).upper() for w in palabras]
+        esp = 20
+        anchos = [f.getbbox(w)[2] for w in palabras]
+        total = sum(anchos) + esp * (len(palabras) - 1)
+        im = Image.new("RGBA", (total + 40, 120), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        x = 20
+        for j, w in enumerate(palabras):
+            col = AMARILLO if j == activa else (255, 255, 255)
+            d.text((x, 22), w, font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0))
+            x += anchos[j] + esp
+        if im.width > W - 60:
+            r = (W - 60) / im.width
+            im = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+        return im
+
+
+# ---------------------------------------------------------------- efectos
+def confeti(frame, tl, seed=1, n=90):
+    rnd = random.Random(seed)
+    d = ImageDraw.Draw(frame)
+    cols = [(255, 92, 141), (255, 201, 60), (80, 200, 255), (120, 230, 120), (190, 120, 255), (255, 140, 60)]
+    for _ in range(n):
+        x0 = rnd.uniform(0, W)
+        v = rnd.uniform(450, 900)
+        y = -60 + (tl - rnd.uniform(0, 0.8)) * v
+        if y < -60 or y > H:
+            continue
+        x = x0 + math.sin(tl * rnd.uniform(2, 4) + x0) * 40
+        a = tl * rnd.uniform(3, 8) + x0
+        s = rnd.uniform(10, 18)
+        pts = [(x + math.cos(a + k * math.pi / 2) * s * (1 if k % 2 else 0.5), y + math.sin(a + k * math.pi / 2) * s) for k in range(4)]
+        d.polygon(pts, fill=rnd.choice(cols))
+
+
+def lluvia(frame, tl):
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    rnd = random.Random(7)
+    for _ in range(140):
+        x0, y0, v = rnd.uniform(-200, W), rnd.uniform(0, H), rnd.uniform(1400, 2000)
+        y = (y0 + tl * v) % (H + 200) - 100
+        x = x0 + (y - y0) * 0.18
+        d.line((x, y, x + 10, y + 55), fill=(190, 215, 255, 120), width=3)
+    capa.alpha_composite(Image.new("RGBA", (W, H), (20, 30, 60, 60)))
+    frame.alpha_composite(capa)
+
+
+def pin(frame, tl, x, y, texto):
+    caida = ease_out(tl / 0.35)
+    yy = -150 + (y + 150) * caida
+    if tl > 0.35:
+        yy = y - abs(math.sin((tl - 0.35) * 14)) * 30 * max(0, 1 - (tl - 0.35) * 3)
+    d = ImageDraw.Draw(frame)
+    r = 46
+    d.polygon([(x - r * 0.8, yy - r * 1.6), (x + r * 0.8, yy - r * 1.6), (x, yy)], fill=(214, 64, 44), outline=(40, 20, 20))
+    d.ellipse((x - r, yy - r * 2.6, x + r, yy - r * 0.6), fill=(214, 64, 44), outline=(40, 20, 20), width=6)
+    d.ellipse((x - 16, yy - r * 1.6 - 16, x + 16, yy - r * 1.6 + 16), fill=(255, 255, 255))
+    if texto and tl > 0.4:
+        im = caja_texto(texto, 58, (30, 30, 42), (255, 255, 255), (30, 30, 42))
+        pegar_escalado(frame, im, x, yy - r * 2.6 - 70, ease_back((tl - 0.4) / 0.25))
+
+
+def contador(frame, tl, desde, hasta, pre="", sub=""):
+    v = desde + (hasta - desde) * ease_out(tl / 1.6)
+    txt = pre + fmt_num(v)
+    f = fuente(104)
+    w = f.getbbox(txt)[2] + 80
+    caja = Image.new("RGBA", (max(w, 700), 250 if sub else 170), (0, 0, 0, 0))
+    d = ImageDraw.Draw(caja)
+    d.rounded_rectangle((0, 0, caja.width - 1, caja.height - 1), 30, fill=(28, 30, 52, 235), outline=(255, 255, 255), width=6)
+    d.text(((caja.width - f.getbbox(txt)[2]) / 2, 26), txt, font=f, fill=(255, 255, 255))
+    if sub:
+        f2 = fuente(56)
+        d.text(((caja.width - f2.getbbox(sub)[2]) / 2, 160), sub, font=f2, fill=AMARILLO)
+    if caja.width > W - 40:
+        r = (W - 40) / caja.width
+        caja = caja.resize((int(caja.width * r), int(caja.height * r)), Image.LANCZOS)
+    pegar_escalado(frame, caja, W / 2, 760, ease_back(tl / 0.3))
+
+
+def interrogacion(frame, x, y, r=95):
+    d = ImageDraw.Draw(frame)
+    d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255), outline=(22, 22, 34), width=8)
+    f = fuente(130)
+    b = f.getbbox("?")
+    d.text((x - (b[2] + b[0]) / 2, y - (b[3] + b[1]) / 2), "?", font=f, fill=(22, 22, 34))
+
+
+# ---------------------------------------------------------------- escena
+def dibujar_items(frame, rec, esc, tl):
+    for it in esc.get("items", []):
+        alto = it.get("h", 1000)
+        sp = rec.escalado(it["s"], alto, it.get("sil", False))
+        if it.get("flip"):
+            sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
+        x = it.get("x", 0.5) * W
+        pie = it.get("y", PIE_Y)
+        t = tl - it.get("delay", 0)
+        if t < 0:
+            continue
+        ent = it.get("enter", "pop")
+        s = 1.0
+        if ent == "pop":
+            s = 0.35 + 0.65 * ease_back(t / 0.32)
+        elif ent == "slide-l":
+            x = -sp.width + (x + sp.width) * ease_out(t / 0.4)
+        elif ent == "slide-r":
+            x = W + sp.width - (W + sp.width - x) * ease_out(t / 0.4)
+        elif ent == "drop":
+            pie = -200 + (pie + 200) * ease_back(t / 0.45)
+        anim = it.get("anim", "bob")
+        rot = 0
+        if anim in ("bob", "baile"):
+            pie += math.sin(t * 5.5 + x) * 7
+        if anim == "baile":
+            rot = math.sin(t * 9) * 5
+        if anim == "gira":
+            rot = -t * 120
+        if anim == "tiembla":
+            x += math.sin(t * 60) * 5 * max(0, 1 - t * 2)
+        im = sp
+        if abs(s - 1) > 0.01:
+            im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
+        if rot:
+            im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+        if anim == "gira":
+            frame.alpha_composite(im, (int(x - im.width / 2), int(it.get("y", 900) - im.height / 2)))
+        else:
+            frame.alpha_composite(im, (int(x - im.width / 2), int(pie - im.height)))
+        if it.get("sil"):
+            interrogacion(frame, x, pie - alto * (1 - it.get("cabeza", 0.17)) + 0, 90)
+
+
+def escena_moneda(rec, tl, texto):
+    frame = rec.fondo("fondo-papel").convert("RGBA")
+    coin = rec.escalado("moneda", 560)
+    if tl < 0.75:
+        y = -350 + (930 + 350) * ease_out(tl / 0.75)
+        sx = max(0.06, abs(math.cos(tl * 16)))
+        im = coin.resize((max(1, int(coin.width * sx)), coin.height), Image.BILINEAR)
+        frame.alpha_composite(im, (int(W / 2 - im.width / 2), int(y - im.height / 2)))
+    else:
+        tt = tl - 0.75
+        # rayos detrás
+        capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(capa)
+        for k in range(16):
+            a = k * math.pi / 8 + tt * 0.6
+            d.polygon([(W / 2, 930), (W / 2 + math.cos(a) * 1600, 930 + math.sin(a) * 1600),
+                       (W / 2 + math.cos(a + 0.18) * 1600, 930 + math.sin(a + 0.18) * 1600)], fill=(255, 255, 255, 60))
+        frame.alpha_composite(capa)
+        c = coin.copy()
+        d = ImageDraw.Draw(c)
+        f = fuente(70)
+        lineas = texto.split("\n")
+        for i, l in enumerate(lineas):
+            b = f.getbbox(l)
+            y = c.height / 2 - len(lineas) * 42 + i * 84
+            d.text(((c.width - b[2]) / 2, y), l, font=f, fill=(110, 58, 22), stroke_width=2, stroke_fill=(250, 200, 140))
+        pegar_escalado(frame, c, W / 2, 930, 1 + 0.08 * ease_back(tt / 0.3) - 0.08 * ease_out(tt / 0.6))
+    return frame
+
+
+def componer(rec, esc, tl, dur):
+    if esc.get("tipo") == "moneda":
+        return escena_moneda(rec, tl, esc.get("texto", "TU VIDA\nSI FUERAS"))
+    bg = rec.fondo(esc["bg"])
+    if esc.get("gira_fondo"):
+        k = ("big", esc["bg"])
+        if k not in rec.cache:
+            rec.cache[k] = bg.resize((int(H * 1.25), int(H * 1.25)), Image.BILINEAR)
+        big = rec.cache[k].rotate(tl * 10, resample=Image.BILINEAR)
+        bg = big.crop(((big.width - W) // 2, (big.height - H) // 2, (big.width - W) // 2 + W, (big.height - H) // 2 + H))
+    frame = bg.convert("RGBA")
+    dibujar_items(frame, rec, esc, tl)
+    fx = esc.get("fx", {})
+    if "lluvia" in fx:
+        lluvia(frame, tl)
+    if "pin" in fx:
+        x, y, txt = fx["pin"]
+        pin(frame, tl - 0.15, x * W, y * H, txt)
+    # cámara: empuje lento hacia el foco
+    z0, z1 = esc.get("zoom", (1.0, 1.07))
+    z = z0 + (z1 - z0) * ease_inout(tl / max(dur, 0.1))
+    if z > 1.001:
+        fx_, fy_ = esc.get("foco", (0.5, 0.55))
+        cw, ch = W / z, H / z
+        cx = W / 2 + (fx_ * W - W / 2) * (1 - 1 / z) * 2
+        cy = H / 2 + (fy_ * H - H / 2) * (1 - 1 / z) * 2
+        cx = min(max(cx, cw / 2), W - cw / 2)
+        cy = min(max(cy, ch / 2), H - ch / 2)
+        frame = frame.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((W, H), Image.BILINEAR)
+    if "confeti" in fx:
+        confeti(frame, tl, seed=hash(esc.get("at", "")) % 1000)
+    if "contador" in fx:
+        contador(frame, tl - 0.1, *fx["contador"])
+    return frame
+
+
+# ---------------------------------------------------------------- tiempos
+def alinear(texto, palabras):
+    """Palabras del guion con los tiempos de Whisper."""
+    tok = texto.split()
+    a = [norm(w) for w in tok]
+    b = [norm(p["w"]) for p in palabras]
+    t = [None] * len(tok)
+    for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(m.size):
+            t[m.a + k] = (palabras[m.b + k]["s"], palabras[m.b + k]["e"])
+    for i in range(len(tok)):  # interpola huecos
+        if t[i] is None:
+            prev = next((t[j][1] for j in range(i - 1, -1, -1) if t[j]), 0.0)
+            nxt_i = next((j for j in range(i + 1, len(tok)) if t[j]), None)
+            nxt = t[nxt_i][0] if nxt_i is not None else prev + 0.4
+            hueco = [j for j in range(i, nxt_i if nxt_i is not None else len(tok))]
+            paso = (nxt - prev) / (len(hueco) + 0)
+            for k, j in enumerate(hueco):
+                t[j] = (prev + paso * k, prev + paso * (k + 1))
+    return [{"w": w, "s": s, "e": e} for w, (s, e) in zip(tok, t)]
+
+
+def main():
+    carpeta, recursos, salida = sys.argv[1:4]
+    pruebas = None
+    if "--frames" in sys.argv:
+        pruebas = [float(x) for x in sys.argv[sys.argv.index("--frames") + 1].split(",")]
+    cfg = runpy.run_path(os.path.join(carpeta, "escenas.py"))
+    escenas = cfg["ESCENAS"]
+    texto = open(os.path.join(carpeta, "texto.txt"), encoding="utf-8").read()
+    pal = alinear(texto, json.load(open(os.path.join(carpeta, "palabras.json"), encoding="utf-8")))
+    # hueco tras el gancho
+    i_corte = next(i for i, p in enumerate(pal) if p["w"].endswith(".")) + 1
+    corte = (pal[i_corte - 1]["e"] + pal[i_corte]["s"]) / 2
+    for p in pal[i_corte:]:
+        p["s"] += GAP
+        p["e"] += GAP
+    norm_pal = [norm(p["w"]) for p in pal]
+
+    def buscar(frase, desde):
+        f = [norm(x) for x in frase.split()]
+        for i in range(desde, len(pal)):
+            if norm_pal[i:i + len(f)] == f:
+                return i
+        raise ValueError("no encuentro: " + frase)
+
+    idx = 0
+    for e in escenas:
+        if "at" in e:
+            idx = buscar(e["at"], idx)
+            e["t0"] = pal[idx]["s"] - 0.05
+        if "label_at" in e:
+            e["label_t"] = pal[buscar(e["label_at"], idx)]["s"]
+    for i, e in enumerate(escenas):
+        if e.get("tipo") == "moneda":
+            e["t0"] = escenas[i + 1]["t0"] - e.get("dur", 1.4)
+    fin_total = pal[-1]["e"] + 1.6
+    for i, e in enumerate(escenas):
+        e["t1"] = escenas[i + 1]["t0"] if i + 1 < len(escenas) else fin_total
+    escenas[0]["t0"] = 0.0
+
+    rec = Recursos(recursos)
+    subs = Subtitulos(pal)
+    carteles = {}
+
+    def frame_en(t):
+        e = next(e for e in escenas if e["t0"] <= t < e["t1"]) if t < fin_total else escenas[-1]
+        tl, dur = t - e["t0"], e["t1"] - e["t0"]
+        fr = componer(rec, e, tl, dur)
+        if "label" in e:
+            k = id(e)
+            if k not in carteles:
+                carteles[k] = cartel(*e["label"])
+            lt = tl - (e.get("label_t", e["t0"] + 0.1) - e["t0"])
+            if lt >= 0:
+                lx = W * (0.32 if e["label"][0] == "tag" else 0.5)
+                pegar_escalado(fr, carteles[k], lx, e.get("label_y", 330), ease_back(lt / 0.28))
+        if e.get("tipo") != "moneda":
+            subs.dibujar(fr, t)
+        fl = e.get("flash")
+        if fl is not None and 0 <= tl - fl < 0.4:
+            a = 1 - (tl - fl) / 0.4
+            fr = Image.blend(fr.convert("RGB"), Image.new("RGB", (W, H), (255, 255, 255)), a * 0.9).convert("RGBA")
+        return fr.convert("RGB")
+
+    if pruebas:
+        os.makedirs(salida, exist_ok=True)
+        for t in pruebas:
+            frame_en(t).save(os.path.join(salida, f"t{t:06.2f}.jpg"), quality=85)
+        print("pruebas listas")
+        return
+
+    # ------------------------------------------------ audio
+    voz = os.path.join(recursos, "voz.wav")
+    ins = ["-i", voz, "-i", os.path.join(recursos, "musica-fondo.wav"), "-i", os.path.join(recursos, "musica-triste.wav")]
+    filtros = [f"[0:a]atrim=0:{corte:.3f},asetpts=PTS-STARTPTS[va]",
+               f"[0:a]atrim={corte:.3f},asetpts=PTS-STARTPTS,adelay={int(GAP * 1000)}:all=1[vb]",
+               "[va][vb]concat=n=2:v=0:a=1,volume=1.15[voz]"]
+    tristes = [(e["t0"], e["t1"]) for e in escenas if e.get("musica") == "triste"]
+    tramos = []
+    for a, b in tristes:  # junta tramos seguidos
+        if tramos and abs(tramos[-1][1] - a) < 0.05:
+            tramos[-1] = (tramos[-1][0], b)
+        else:
+            tramos.append((a, b))
+    expr = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in tramos) or "0"
+    filtros.append(f"[1:a]aloop=loop=-1:size=2e9,atrim=0:{fin_total:.2f},volume='0.16*(1-0.85*({expr}))':eval=frame,"
+                   f"afade=t=out:st={fin_total - 1.2:.2f}:d=1.2[mus]")
+    mezcla = ["[voz]", "[mus]"]
+    n_in = 3
+    for k, (a, b) in enumerate(tramos):
+        filtros.append(f"[2:a]atrim=0:{b - a + 0.6:.2f},afade=t=in:d=0.3,afade=t=out:st={b - a - 0.2:.2f}:d=0.8,"
+                       f"volume=0.55,adelay={int(a * 1000)}:all=1[tr{k}]")
+        mezcla.append(f"[tr{k}]")
+    sfx = []
+    for e in escenas:
+        for s in e.get("sfx", []):
+            nombre, off, vol = (s + (0, 0.7))[:3] if isinstance(s, tuple) else (s, 0, 0.7)
+            sfx.append((nombre, e["t0"] + off, vol))
+        if "label" in e:
+            sfx.append(("sfx-pop", e.get("label_t", e["t0"] + 0.1), 0.45))
+        if e.get("flash") is not None:
+            sfx.append(("sfx-flash", e["t0"] + e["flash"], 0.6))
+    for k, (nombre, t, vol) in enumerate(sfx):
+        ins += ["-i", os.path.join(recursos, nombre + ".wav")]
+        filtros.append(f"[{n_in}:a]volume={vol},adelay={int(max(t, 0) * 1000)}:all=1[s{k}]")
+        mezcla.append(f"[s{k}]")
+        n_in += 1
+    filtros.append("".join(mezcla) + f"amix=inputs={len(mezcla)}:normalize=0:duration=longest,"
+                   f"atrim=0:{fin_total:.2f},alimiter=limit=0.95[a]")
+    audio = salida + ".m4a"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(filtros),
+                    "-map", "[a]", "-c:a", "aac", "-b:a", "192k", audio], check=True)
+
+    # ------------------------------------------------ video
+    n = int(fin_total * FPS)
+    proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                             "-r", str(FPS), "-i", "-", "-i", audio, "-map", "0:v", "-map", "1:a",
+                             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+                             "-c:a", "copy", "-movflags", "+faststart", "-shortest", salida], stdin=subprocess.PIPE)
+    for i in range(n):
+        proc.stdin.write(frame_en(i / FPS).tobytes())
+        if i % 300 == 0:
+            print(f"{i}/{n}", flush=True)
+    proc.stdin.close()
+    proc.wait()
+    print("listo", salida, f"{fin_total:.1f} s")
+
+
+if __name__ == "__main__":
+    main()
