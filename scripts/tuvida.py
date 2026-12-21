@@ -320,6 +320,8 @@ def dibujar_items(frame, rec, esc, tl):
             rot = -t * 120
         if anim == "tiembla":
             x += math.sin(t * 60) * 5 * max(0, 1 - t * 2)
+        if anim == "desliza":  # moonwalk: se desliza sin rebotar
+            x += it.get("dx", -200) * t
         im = sp
         if abs(s - 1) > 0.01:
             im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
