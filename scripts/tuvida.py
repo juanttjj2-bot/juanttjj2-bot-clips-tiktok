@@ -18,7 +18,7 @@ import sys
 import unicodedata
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 FONT = "/usr/share/fonts/opentype/montserrat/Montserrat-Black.otf"
@@ -194,8 +194,7 @@ class Subtitulos:
                 k = (gi, activa)
                 if k not in self.cache:
                     self.cache[k] = self.render([self.p[i]["w"] for i in g], activa)
-                im = self.cache[k]
-                frame.alpha_composite(im, ((W - im.width) // 2, SUB_Y - im.height // 2))
+                pegar_escalado(frame, self.cache[k], W / 2, SUB_Y, 0.82 + 0.18 * ease_back((t - ini) / 0.14))
                 return
 
     def render(self, palabras, activa):
@@ -465,10 +464,18 @@ def main():
     subs = Subtitulos(pal)
     carteles = {}
 
-    def frame_en(t):
-        e = next(e for e in escenas if e["t0"] <= t < e["t1"]) if t < fin_total else escenas[-1]
-        tl, dur = t - e["t0"], e["t1"] - e["t0"]
-        fr = componer(rec, e, tl, dur)
+    vin = Image.new("L", (W, H), 0)
+    dv = ImageDraw.Draw(vin)
+    for k in range(40):  # viñeta suave
+        dv.rectangle((k * 6, k * 9, W - k * 6, H - k * 9), outline=int(90 * (1 - k / 40) ** 2), width=6)
+    vin = vin.filter(ImageFilter.GaussianBlur(40))
+    vineta = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    vineta.putalpha(vin)
+    TR = 0.24
+    tipos = ["push-l", "zoom", "push-up", "push-r", "zoom"]
+
+    def escena_frame(e, tl):
+        fr = componer(rec, e, tl, e["t1"] - e["t0"])
         if "label" in e:
             k = id(e)
             if k not in carteles:
@@ -477,6 +484,30 @@ def main():
             if lt >= 0:
                 lx = W * (0.32 if e["label"][0] == "tag" else 0.5)
                 pegar_escalado(fr, carteles[k], lx, e.get("label_y", 330), ease_back(lt / 0.28))
+        return fr
+
+    def frame_en(t):
+        i = next((j for j, e in enumerate(escenas) if e["t0"] <= t < e["t1"]), len(escenas) - 1)
+        e = escenas[i]
+        tl = t - e["t0"]
+        fr = escena_frame(e, tl)
+        prev = escenas[i - 1] if i > 0 else None
+        if (prev and tl < TR and e.get("flash") != 0 and "moneda" not in (e.get("tipo"), prev.get("tipo"))):
+            pf = escena_frame(prev, prev["t1"] - prev["t0"] + tl)
+            p = ease_inout(tl / TR)
+            tipo = tipos[i % len(tipos)]
+            if tipo == "zoom":
+                z = 1 + 0.35 * p
+                pz = pf.resize((int(W * z), int(H * z)), Image.BILINEAR)
+                pz = pz.crop(((pz.width - W) // 2, (pz.height - H) // 2, (pz.width - W) // 2 + W, (pz.height - H) // 2 + H))
+                fr = Image.blend(pz, fr, p)
+            else:
+                c = Image.new("RGBA", (W, H))
+                dx, dy = {"push-l": (-W, 0), "push-r": (W, 0), "push-up": (0, -H)}[tipo]
+                c.paste(pf, (int(dx * p), int(dy * p)))
+                c.paste(fr, (int(dx * p - dx), int(dy * p - dy)))
+                fr = c.filter(ImageFilter.GaussianBlur(math.sin(math.pi * p) * 14))
+        fr.alpha_composite(vineta)
         if e.get("tipo") != "moneda":
             subs.dibujar(fr, t)
         fl = e.get("flash")
@@ -497,7 +528,7 @@ def main():
     ins = ["-i", voz, "-i", os.path.join(recursos, "musica-fondo.wav"), "-i", os.path.join(recursos, "musica-triste.wav")]
     filtros = [f"[0:a]atrim=0:{corte:.3f},asetpts=PTS-STARTPTS[va]",
                f"[0:a]atrim={corte:.3f},asetpts=PTS-STARTPTS,adelay={int(GAP * 1000)}:all=1[vb]",
-               "[va][vb]concat=n=2:v=0:a=1,volume=1.15[voz]"]
+               "[va][vb]concat=n=2:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,volume=1.2,asplit=2[voz][llave]"]
     tristes = [(e["t0"], e["t1"]) for e in escenas if e.get("musica") == "triste"]
     tramos = []
     for a, b in tristes:  # junta tramos seguidos
@@ -506,30 +537,35 @@ def main():
         else:
             tramos.append((a, b))
     expr = "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in tramos) or "0"
-    filtros.append(f"[1:a]aloop=loop=-1:size=2e9,atrim=0:{fin_total:.2f},volume='0.16*(1-0.85*({expr}))':eval=frame,"
+    filtros.append(f"[1:a]aloop=loop=-1:size=2e9,atrim=0:{fin_total:.2f},volume='0.12*(1-0.85*({expr}))':eval=frame,"
                    f"afade=t=out:st={fin_total - 1.2:.2f}:d=1.2[mus]")
-    mezcla = ["[voz]", "[mus]"]
+    mezcla = ["[mus]"]
     n_in = 3
     for k, (a, b) in enumerate(tramos):
         filtros.append(f"[2:a]atrim=0:{b - a + 0.6:.2f},afade=t=in:d=0.3,afade=t=out:st={b - a - 0.2:.2f}:d=0.8,"
-                       f"volume=0.55,adelay={int(a * 1000)}:all=1[tr{k}]")
+                       f"volume=0.45,adelay={int(a * 1000)}:all=1[tr{k}]")
         mezcla.append(f"[tr{k}]")
+    # efectos: pocos, bajitos y por debajo de la voz
+    fuera = {"sfx-buzzer", "sfx-scratch", "sfx-tic", "sfx-caja", "sfx-flash", "sfx-aww", "sfx-sello"}
     sfx = []
-    for e in escenas:
+    for j, e in enumerate(escenas):
         for s in e.get("sfx", []):
-            nombre, off, vol = (s + (0, 0.7))[:3] if isinstance(s, tuple) else (s, 0, 0.7)
-            sfx.append((nombre, e["t0"] + off, vol))
+            nombre, off, vol = s if isinstance(s, tuple) else (s, 0, 0.7)
+            if nombre not in fuera and not (nombre == "sfx-whoosh"):
+                sfx.append((nombre, e["t0"] + off, vol * 0.3))
         if "label" in e:
-            sfx.append(("sfx-pop", e.get("label_t", e["t0"] + 0.1), 0.45))
-        if e.get("flash") is not None:
-            sfx.append(("sfx-flash", e["t0"] + e["flash"], 0.6))
+            sfx.append(("sfx-pop", e.get("label_t", e["t0"] + 0.1), 0.1))
+        if j > 0 and tipos[j % len(tipos)] != "zoom" and e.get("flash") != 0:
+            sfx.append(("sfx-whoosh", e["t0"] - 0.08, 0.1))
     for k, (nombre, t, vol) in enumerate(sfx):
         ins += ["-i", os.path.join(recursos, nombre + ".wav")]
         filtros.append(f"[{n_in}:a]volume={vol},adelay={int(max(t, 0) * 1000)}:all=1[s{k}]")
         mezcla.append(f"[s{k}]")
         n_in += 1
-    filtros.append("".join(mezcla) + f"amix=inputs={len(mezcla)}:normalize=0:duration=longest,"
-                   f"atrim=0:{fin_total:.2f},alimiter=limit=0.95[a]")
+    filtros.append("".join(mezcla) + f"amix=inputs={len(mezcla)}:normalize=0:duration=longest[fondo]")
+    filtros.append("[fondo][llave]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[fondo2]")
+    filtros.append(f"[voz][fondo2]amix=inputs=2:normalize=0:duration=longest,atrim=0:{fin_total:.2f},"
+                   "loudnorm=I=-14:TP=-1.5:LRA=9[a]")
     audio = salida + ".m4a"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(filtros),
                     "-map", "[a]", "-c:a", "aac", "-b:a", "192k", audio], check=True)
