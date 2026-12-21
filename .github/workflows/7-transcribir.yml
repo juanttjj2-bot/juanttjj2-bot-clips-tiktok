@@ -1,0 +1,39 @@
+name: 7 - Transcribir voz
+# Transcribe animaciones/*/voz.wav con Whisper (marcas de tiempo por palabra) para alinear subtítulos.
+on:
+  push:
+    paths: ['animaciones/*/voz.wav']
+  workflow_dispatch:
+    inputs:
+      voz:
+        description: 'Ruta del audio'
+        required: true
+permissions:
+  contents: write
+jobs:
+  transcribir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Whisper
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q openai-whisper
+          V="${{ github.event.inputs.voz }}"
+          if [ -z "$V" ]; then V=$(git diff --name-only HEAD~1 HEAD -- 'animaciones/*/voz.wav' | head -1); fi
+          echo "audio: $V"
+          mkdir -p salida
+          python3 - "$V" <<'PY'
+          import sys, json, whisper
+          m = whisper.load_model('small')
+          r = m.transcribe(sys.argv[1], language='es', word_timestamps=True)
+          words = [{'w': w['word'].strip(), 'a': round(w['start'], 2), 'b': round(w['end'], 2)} for s in r['segments'] for w in s['words']]
+          json.dump({'text': r['text'], 'words': words}, open('salida/palabras.json', 'w'), ensure_ascii=False, indent=0)
+          print(r['text'])
+          PY
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "voz-${{ github.run_number }}" salida/palabras.json --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Transcripción ${{ github.run_number }}" --notes "Palabras con tiempos"
