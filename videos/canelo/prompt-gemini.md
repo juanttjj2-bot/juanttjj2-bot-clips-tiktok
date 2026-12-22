@@ -54,7 +54,7 @@ B) FONDOS: PNG vertical de 1080x1920, SIN personajes y sin texto. Deja libre el 
 - fondo-estadio-box.png (estadio gigante lleno con un ring al centro, fuegos artificiales)
 - mapa-mexico.png (mapa plano de México en verde sobre mar azul; si ya lo tienes del video anterior, no hace falta)
 
-C) VOZ: voz.wav. Un narrador hombre, español latino neutro, el MISMO tipo de voz de mis videos anteriores, con la energía de los narradores virales de TikTok, a unas 165 palabras por minuto, claro y con emoción. Pausa corta solo en los puntos. Tono triste en las burlas y en la derrota con Mayweather, épico al decir «campeón indiscutido». Texto exacto:
+C) VOZ: voz.wav. REGLA FIJA: usa EXACTAMENTE la misma voz (el mismo narrador, el mismo nombre de voz) que usaste en mi primer video de esta serie, «Tu vida si fueras Karol G». No cambies de voz nunca. Narrador hombre, español latino neutro, con la energía de los narradores virales de TikTok, a unas 165 palabras por minuto, claro y con emoción. Pausa corta solo en los puntos. Tono triste en las burlas y en la derrota con Mayweather, épico al decir «campeón indiscutido». Texto exacto:
 
 Tu vida si fueras Canelo Álvarez.
 Naces el 18 de julio de 1990 en Jalisco, México, y te llamas Santos Saúl Álvarez. Eres el más chico de ocho hermanos, y tu familia vende paletas y helados.
