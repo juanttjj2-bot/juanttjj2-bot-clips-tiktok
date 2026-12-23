@@ -202,7 +202,8 @@ function acto2(t, f) {
       if (im > 0) { const e = im * im * 1.9; for (const c of cosas) { c.o.position.x += e * (1 + c.ret * 2); c.o.position.y += .10 * e; c.o.rotateZ(-e * 1.4) } if (im > .25) { const z = (im - .25) ** 2 * 1.5; Va.G.position.x += z; Va.G.rotation.z -= Math.min(.9, z * .8); N.G.position.x += z * .55; N.G.position.y += z * .35; N.G.rotation.z -= Math.min(1.0, z * .8) } Va.G.updateMatrixWorld(true); N.G.updateMatrixWorld(true); anillo.forEach((o, i) => { const q = (im - i * .13) / 1.2; o.visible = q > 0 && q < 1; o.material.color.set('#4fb4ff').multiplyScalar(2.2); o.scale.setScalar(.2 + 5.5 * (1 - (1 - lim(q)) ** 2)); o.position.y = .03 + i * .05; o.material.opacity = (1 - lim(q)) ** 1.5 * .9 }) } }
   }
   cam.lookAt(mira); cam.updateProjectionMatrix(); (capa || fondo).add(N.G); (capa || fondo).add(lib)
-  const cuad = pl === 'G' || pl === 'R' || 'TUVW'.includes(pl) ? pos : V(0, 0, -.2); lm.sigue('TUVW'.includes(pl) ? V(.3, 0, .1) : cuad); la.sigue(pl === 'H' || pl === 'J' || pl === 'O' ? V(0, .3, -.2) : pl === 'U' ? V(.62, .2, -.3) : pos)
+  const cuad = pl === 'G' || pl === 'R' || 'TUVW'.includes(pl) ? pos : V(0, 0, -.2); lm.sigue('TUVW'.includes(pl) ? V(.3, 0, .1) : cuad); if ('TVW'.includes(pl)) lm.d.position.set(-1.5, 2.5, 5.0);   // luz mas de frente: sin sombra bajo la nariz
+  la.sigue(pl === 'H' || pl === 'J' || pl === 'O' ? V(0, .3, -.2) : pl === 'U' ? V(.62, .2, -.3) : pos)
   if (!capa) { N.G.updateMatrixWorld(true) } if (pl === 'G') somb = []
   if (pl === 'R') { capa = A; for (const p of rayas) A.add(p.o) }
   est.dibuja(fondo, capa, { foco, ap: ape, flash, n: f, sombras: somb })
