@@ -3,10 +3,10 @@ const K = require('../motor/motor.js')
 const { W, H, TINTA, PI, M, lim, suave, sube, rebote, mezcla, ovalo, caja, poli, trazo, en, alfa, degradado, texto, personaje } = K
 const { sin, cos, min, max, abs } = Math
 
-function reloj(x, y, s, { giro = 0, hora = 8, brillo = 0, pulsa = 0, roto = 0 } = {}) {
+function reloj(x, y, s, { giro = 0, hora = 8, brillo = 0, pulsa = 0, roto = 0, cadena = 1 } = {}) {
   if (brillo) for (let i = 0; i < 12; i++) en(x, y, s, M.t * .4 + i * PI / 6, () => alfa(.35 * brillo, () => poli([[0, 90], [34, 330], [-34, 330]], '#ffe27a')))
   en(x, y, s, giro, () => {
-    trazo([[0, -150], [60, -230, 150, -200], [230, -170, 260, -240]], TINTA, 20); trazo([[0, -150], [60, -230, 150, -200], [230, -170, 260, -240]], '#e8a823', 9)
+    if (cadena) { trazo([[0, -150], [60, -230, 150, -200], [230, -170, 260, -240]], TINTA, 20); trazo([[0, -150], [60, -230, 150, -200], [230, -170, 260, -240]], '#e8a823', 9) }
     caja(-24, -158 + pulsa * 16, 48, 50, 12, '#ff5a4d', 8); ovalo(0, 0, 124, 124, '#ffc531', 10)
     const g = M.g; ovalo(-24, -26, 88, 84, '#ffe48a55'); ovalo(0, 0, 96, 96, '#fffaf0', 7)
     for (let i = 0; i < 12; i++) en(0, 0, 1, i * PI / 6, () => trazo([[0, -82], [0, i % 3 ? -74 : -64]], TINTA, i % 3 ? 5 : 9))
