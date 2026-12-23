@@ -17,3 +17,11 @@ Brote, Chispa, Nube, Roca, Doña Tuna, Gota, Profe Foco, Champi y Brasa. Esculpi
 
 ## Lugares (`escenarios.js`) y poses (`poses.js`)
 `lugar('sala' | 'cuarto' | 'cocina' | 'salon' | 'pasillo' | 'fiesta' | 'futbol' | 'parque' | 'playa' | 'laboratorio' | 'azotea')` devuelve `{ E, anima(t), cam, sitios }`. `posa(N, t, x, z, giro, { sentado, pose, boca, mira })` mueve a cualquiera del elenco. Muestra: `../elenco/lugares.js` (cuadro = lugar x 100 + n).
+
+## Contacto (`contacto.js`)
+Las manos se detienen solas en la cara, el torso y los muslos; también en los muebles hechos con cajas si se pasa `M.choques = cajas(E)`. Con `pon(M, n, {...})`:
+- Sentarse: `sentado: altura` (en el centro del cojín) o `asiento: { frente: V(borde de adelante), g, k }`, con k de 0 (de pie) a 1 (sentado) para animarlo.
+- Cara: `I: mejilla(1)`. Punto exacto de la piel: `enPiel(N, giro, alto)`.
+- Botón: `I: aprieta(1, punto)`, el punto en el mundo; la yema cae ahí. Hundir el botón y el punto a la vez.
+- Taza o vaso: `I: toma(1, centro, radio, alto)`; los dedos lo rodean.
+- Detector: `CHOCA.avisa = []` junta lo que aún traspasa (`mide: true` mide sin corregir). Muestra: `../contacto/prueba.js`.

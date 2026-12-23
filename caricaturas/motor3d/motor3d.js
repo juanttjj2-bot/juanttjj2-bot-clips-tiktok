@@ -1,5 +1,6 @@
 // Dibujante de tinta en 3D (three.js): personaje con esqueleto, linea, sombra de comic, enfoque y brillo.
 import * as THREE from 'three'
+import { resuelve } from './contacto.js'
 export { THREE }
 export const V = (x, y, z) => new THREE.Vector3(x, y, z), C = c => new THREE.Color(c)
 export const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mez = (a, b, t) => a + (b - a) * t
@@ -78,18 +79,25 @@ export async function personaje(url, paleta = PALETA) {
     G.position.copy(P.pos || V(0, 0, 0)); G.rotation.set(P.voltea?.[0] || 0, P.giro || 0, P.voltea?.[1] || 0, 'YXZ'); H.cadera.position.copy(ini.cadera).add(P.sube || V(0, 0, 0))
     let q = eul(...(P.cadera || [])); mundo('cadera', q.clone()); q.multiply(eul(...(P.pecho || []))); mundo('pecho', q.clone()); const qp = q.clone(); q.multiply(eul(...(P.cuello || []))); mundo('cuello', q.clone()); q.multiply(eul(...(P.cabeza || []))); mundo('cabeza', q.clone())
     G.updateMatrixWorld(true); const loc = n => G.worldToLocal(H[n].getWorldPosition(V(0, 0, 0)))
-    for (const l of 'DI') {
-      const lado = l === 'D' ? -1 : 1, A = V(lado * .7, -.714, 0).normalize(), R = P[l], h = loc('brazo' + l), L1 = ini['ante' + l].distanceTo(ini['brazo' + l]), L2 = ini['mano' + l].distanceTo(ini['ante' + l]), to = R.en.clone().sub(h), D = lim(to.length(), .06, L1 + L2 - .002), u = to.normalize(), pole = (R.codo || V(lado * .5, -1, -.5)).clone(); pole.addScaledVector(u, -pole.dot(u)).normalize()
-      const ca = (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), a1 = u.clone().multiplyScalar(ca).addScaledVector(pole, Math.sqrt(1 - ca * ca)), cod = h.clone().addScaledVector(a1, L1), a2 = h.clone().addScaledVector(u, D).sub(cod).normalize(), atras = V(0, 0, -1)
-      const pv = pole.clone().addScaledVector(a1, -pole.dot(a1)); mundo('brazo' + l, lleva(A, atras, a1, pv.lengthSq() > 1e-4 ? pv : atras)); const p2 = a1.clone().addScaledVector(a2, -a1.dot(a2)); mundo('ante' + l, lleva(A, atras, a2, p2.lengthSq() > 1e-3 ? p2 : pv))
-      const s0 = V(0, 0, 1), n0 = A.clone().cross(s0).multiplyScalar(lado); const m = natural(a1, a2, R.d, R.s, lado, N.nombre + ' ' + l); mundo('mano' + l, lleva(A, s0, m.d, m.s))
-      const eje = A.clone().cross(n0).normalize(); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const b = H[`d${l}${i}${j}`]; b.quaternion.setFromAxisAngle(eje, R.dedos[i][j] - .10); if (!j && R.abre) b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * R.abre * (1.5 - i))) }
-      const [op, ab, c1, c2] = R.pulgar || [0, 0, 0, 0], td = ini[`d${l}41`].clone().sub(ini[`d${l}40`]).normalize(), te = td.clone().cross(n0.clone().multiplyScalar(.7).addScaledVector(s0, -.7)).normalize()
-      H[`d${l}40`].quaternion.setFromAxisAngle(A, lado * op).multiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * ab)); H[`d${l}41`].quaternion.setFromAxisAngle(te, c1); H[`d${l}42`].quaternion.setFromAxisAngle(te, c2)
-    }
     if (P.pies) for (const l of 'DI') {   // piernas por destino: {en, giro, codo}
       const R = P.pies[l], h = loc('muslo' + l), r1 = ini['pierna' + l].clone().sub(ini['muslo' + l]), r2 = ini['pie' + l].clone().sub(ini['pierna' + l]), L1 = r1.length(), L2 = r2.length(), to = R.en.clone().sub(h), D = lim(to.length(), .08, L1 + L2 - .001), u = to.normalize(), pole = (R.codo || V(0, 0, 1)).clone(); pole.addScaledVector(u, -pole.dot(u)).normalize()
       const ca = lim((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1), a1 = u.clone().multiplyScalar(ca).addScaledVector(pole, Math.sqrt(1 - ca * ca)), a2 = h.clone().addScaledVector(u, D).sub(h.clone().addScaledVector(a1, L1)).normalize(), F = V(0, 0, 1); mundo('muslo' + l, lleva(r1, F, a1, pole)); mundo('pierna' + l, lleva(r2, F, a2, pole)); mundo('pie' + l, eul(...(R.giro || [0, 0, 0])))
+    }
+    if (P.pies) G.updateMatrixWorld(true)
+    for (const l of 'DI') {
+      const lado = l === 'D' ? -1 : 1, A = V(lado * .7, -.714, 0).normalize(), R = P[l], en0 = P.sigue ? R.en.clone().add(P.sube) : R.en.clone()
+      const s0 = V(0, 0, 1), n0 = A.clone().cross(s0).multiplyScalar(lado)
+      const brazo = en => { const h = loc('brazo' + l), L1 = ini['ante' + l].distanceTo(ini['brazo' + l]), L2 = ini['mano' + l].distanceTo(ini['ante' + l]), to = en.clone().sub(h), D = lim(to.length(), .06, L1 + L2 - .002), u = to.normalize(), pole = (R.codo || V(lado * .5, -1, -.5)).clone(); pole.addScaledVector(u, -pole.dot(u)).normalize()
+      const ca = (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), a1 = u.clone().multiplyScalar(ca).addScaledVector(pole, Math.sqrt(1 - ca * ca)), cod = h.clone().addScaledVector(a1, L1), a2 = h.clone().addScaledVector(u, D).sub(cod).normalize(), atras = V(0, 0, -1)
+      const pv = pole.clone().addScaledVector(a1, -pole.dot(a1)); mundo('brazo' + l, lleva(A, atras, a1, pv.lengthSq() > 1e-4 ? pv : atras)); const p2 = a1.clone().addScaledVector(a2, -a1.dot(a2)); mundo('ante' + l, lleva(A, atras, a2, p2.lengthSq() > 1e-3 ? p2 : pv))
+      const m = natural(a1, a2, R.d, R.s, lado, N.nombre + ' ' + l); mundo('mano' + l, lleva(A, s0, m.d, m.s)) }
+      const eje = A.clone().cross(n0).normalize(), td = ini[`d${l}41`].clone().sub(ini[`d${l}40`]).normalize(), te = td.clone().cross(n0.clone().multiplyScalar(.7).addScaledVector(s0, -.7)).normalize()
+      const dobla = (i, j, a) => {
+        if (i === 4) { const [op, ab, c1, c2] = a; H[`d${l}40`].quaternion.setFromAxisAngle(A, lado * op).multiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * ab)); H[`d${l}41`].quaternion.setFromAxisAngle(te, c1); H[`d${l}42`].quaternion.setFromAxisAngle(te, c2); return }
+        const b = H[`d${l}${i}${j}`]; b.quaternion.setFromAxisAngle(eje, a - .10); if (!j && R.abre) b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * R.abre * (1.5 - i)))
+      }
+      brazo(en0); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) dobla(i, j, R.dedos[i][j]); dobla(4, 0, R.pulgar || [0, 0, 0, 0])
+      G.updateMatrixWorld(true); resuelve(N, l, P, { ...R, en0 }, brazo, dobla)
     }
     dibujaCara(P.cara || {}); G.updateMatrixWorld(true)
   }
