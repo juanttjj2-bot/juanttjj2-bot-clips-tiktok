@@ -458,7 +458,10 @@ def escena_ruleta(rec, esc, tl):
         c = foto_carne(rec, esc["elegido"], 540)
         pegar_escalado(frame, c, cx, RUL_Y + 60 * min(p, 1), (CARD_W / 540) + (1 - CARD_W / 540) * p)
         if "_nom" not in esc:
-            esc["_nom"] = caja_texto(esc["nombre"], 100, (30, 30, 42), (255, 201, 60), (30, 30, 42)).rotate(
+            px = 100
+            while px > 56 and caja_texto(esc["nombre"], px, (30, 30, 42), (255, 201, 60), (30, 30, 42)).width > W - 90:
+                px -= 4
+            esc["_nom"] = caja_texto(esc["nombre"], px, (30, 30, 42), (255, 201, 60), (30, 30, 42)).rotate(
                 -2, expand=True, resample=Image.BICUBIC)
         pegar_escalado(frame, esc["_nom"], W / 2, RUL_Y + 580, ease_back((ts - 0.2) / 0.3))
         confeti(frame, ts, seed=7)
@@ -540,10 +543,11 @@ def main():
     # hueco tras el gancho
     i_corte = next(i for i, p in enumerate(pal) if p["w"].endswith(".")) + 1
     corte = (pal[i_corte - 1]["e"] + pal[i_corte]["s"]) / 2
-    for p in pal[i_corte:]:
-        p["s"] += GAP
-        p["e"] += GAP
     ruleta = escenas[0] if escenas[0].get("tipo") == "ruleta" else None
+    gap = ruleta.get("gap", 1.0) if ruleta else GAP  # tiempo para ver la foto ganadora
+    for p in pal[i_corte:]:
+        p["s"] += gap
+        p["e"] += gap
     PRE = ruleta.get("pre", 0.0) if ruleta else 0.0
     for p in pal:
         p["s"] += PRE
@@ -642,7 +646,7 @@ def main():
     voz = os.path.join(recursos, "voz.wav")
     ins = ["-i", voz, "-i", os.path.join(recursos, "musica-fondo.wav"), "-i", os.path.join(recursos, "musica-triste.wav")]
     filtros = [f"[0:a]atrim=0:{corte:.3f},asetpts=PTS-STARTPTS[va]",
-               f"[0:a]atrim={corte:.3f},asetpts=PTS-STARTPTS,adelay={int(GAP * 1000)}:all=1[vb]",
+               f"[0:a]atrim={corte:.3f},asetpts=PTS-STARTPTS,adelay={int(gap * 1000)}:all=1[vb]",
                f"[va][vb]concat=n=2:v=0:a=1,adelay={int(PRE * 1000)}:all=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,volume=1.2,asplit=2[voz][llave]"]
     tristes = [(e["t0"], e["t1"]) for e in escenas if e.get("musica") == "triste"]
     tramos = []
