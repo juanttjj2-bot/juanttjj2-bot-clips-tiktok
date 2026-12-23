@@ -45,4 +45,4 @@ def mano(muneca, d, s, lado, curva, pulgar, e=1.2, abre=.12, codo=None):
         for pts, rad in dedos[:4]: c = cadena(P, pts, rad, .003); h = c if h is None else np.minimum(h, c)
         for i, (pts, rad) in enumerate(dedos[:4]): h = une(h, elip(P, pts[1], (rad[1] * 1.09,) * 3), .004)
         k = une(k, h, .009 * e); return une(k, cadena(P, *dedos[4], .006), .014 * e)
-    T = np.concatenate([np.array(p) for p, _ in dedos] + [np.array([pt(-.06, 0, 0), m + .05 * e * (uni(np.asarray(codo) - m) if codo is not None else -d)])]); return f, unas, (T.min(0) - .035, T.max(0) + .035)
+    T = np.concatenate([np.array(p) for p, _ in dedos] + [np.array([pt(-.06, 0, 0), m + .05 * e * (uni(np.asarray(codo) - m) if codo is not None else -d)])]); return f, unas, (T.min(0) - .035, T.max(0) + .035), dedos
