@@ -51,7 +51,7 @@ export async function personaje(url, paleta = PALETA) {
   for (const l of 'DI') for (const [k, u] of J.unas[l].entries()) { const [c, w, d, r] = u, z = P(d), y = P(w), x = y.clone().cross(z), o = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), toon(paleta.una || '#ffd9c4', { contra: 0 })); o.scale.set(r * .66, r * .85, r * .42); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); pega(o, `d${l}${k}2`, P(c)) }
   if (paleta.sudadera) for (const q of [-1, 1]) { const cu = new THREE.CatmullRomCurve3([[q * .048, 1.318, .098], [q * .055, 1.24, .137], [q * .05, 1.13, .139]].map(p => V(...p))), o = new THREE.Mesh(new THREE.TubeGeometry(cu, 20, .0046, 8), toon('#f7f3ee')); pega(o, 'pecho', V(0, 0, 0)); borde(o, .002); const n = new THREE.Mesh(new THREE.CapsuleGeometry(.0065, .014, 4, 10), toon('#f7f3ee')); pega(n, 'pecho', V(q * .05, 1.124, .139)); borde(n, .002) }
 
-  const N = { G, H, ini, fin, mallas, pega, estado: null }
+  const N = { G, H, ini, fin, mallas, pega, estado: null, ojoZ: -J.cara.ojoY }
   const Qm = {}; const mundo = (n, q) => { Qm[n] = q; const p = H[n].parent.name; H[n].quaternion.copy((Qm[p] || new THREE.Quaternion()).clone().invert().multiply(q)) }
   const base = (a, b) => { const x = a.clone().normalize(), z = x.clone().cross(b).normalize(), y = z.clone().cross(x); return new THREE.Matrix4().makeBasis(x, y, z) }
   const lleva = (a0, b0, a1, b1) => new THREE.Quaternion().setFromRotationMatrix(base(a1, b1).multiply(base(a0, b0).transpose()))

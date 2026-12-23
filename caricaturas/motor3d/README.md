@@ -11,3 +11,6 @@ Vertical 9:16: `VERTICAL=1` delante de `node dibujar.js` (el ancho es el lado co
 `dibuja(..., { sombras: [grupo] })`: el personaje da sombra en el fondo aunque se dibuje en su propia capa nitida.
 Prueba de Brote: `../gravedad/prueba.js`, `voces_prueba.py`, `audio_prueba.py`; voces finales del minuto completo: `../gravedad/COMANDO-VOCES.txt`.
 Una sola toma: `RANGO=240-300` delante de `node dibujar.js` (cuadros, el final no se incluye). Video completo: `../gravedad/video.js` (voces cortadas con `cortar.py` y `guion.py`, sonido con `audio.py`).
+
+## Elenco (`reparto.js`, `reparto.py`)
+Brote, Chispa, Nube, Roca, Doña Tuna, Gota, Profe Foco, Champi y Brasa. Esculpir: `python esculpir.py chispa.bin palo chispa` (igual para `nube roca tuna gota foco champi brasa`). En una escena: `const N = await actor('chispa')`, y se posa como Brote. Muestra: `../elenco/elenco.js`.
