@@ -139,4 +139,5 @@ const LUGARES = {
   },
   azotea() { const M = ciudad('¡OH NO!'), l = luzEn(M.E); return { ...M, ...l, E: M.E, anima: M.anima, cam: { pos: [0, 1.4, 3.3], mira: [0, 1, -1], fov: 44 }, sitios: [[-.5, 0, .2], [.6, -.2, -.3]] } }
 }
+export { obra, dib, tela, mat, brillo, tablas, cuadros, papel, letras, cielo, cuarto, ventana, cuadro, planta, libros, mesa, silla, lampara, banderines, arbol, TIN }
 export const NOMBRES = Object.keys(LUGARES), lugar = n => LUGARES[n]()
