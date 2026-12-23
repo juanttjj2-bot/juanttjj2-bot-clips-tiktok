@@ -82,3 +82,6 @@ Reglas dadas por el usuario el 23 dic 2026 para TODOS los próximos videos. Dond
 - **Voces:** siempre las de `VOCES-FIJAS.md`. El guion y un solo comando de Gemini los escribe Claude; el usuario trae el audio.
 - **Lenguaje:** mexicano de barrio. **Duración:** de 1 a 2 minutos, respondiendo la pregunta con ciencia real.
 - **Orden:** tema → guion y comando → audio → storyboard en tabla → aprobación del usuario → cuadros de prueba → render → verificación → entrega.
+- **Coherencia (pedido el 23 dic 2026):** revisar cada escena y cada cuadro antes de entregar; nada de manos o miembros doblados al revés. El motor ya limita muñecas y antebrazos (`MANOS` en `motor3d.js`); además pasar `revisaManos` por la escena completa y corregir la pose de lo que avise. Lo que se sostiene en la palma va a la altura de la cintura, con el antebrazo horizontal.
+- **Duración nueva:** más de 5 o 6 minutos para el tema de los que regresan y los videos largos, en horizontal (sustituye a «1 a 2 minutos»).
+- **Palabras delicadas:** en títulos, miniaturas, guion y subtítulos no usar «muerto/muerte/matar» ni «desvivir»; usar rodeos mexicanos («colgaron los tenis», «los que ya se fueron»).

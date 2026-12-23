@@ -1,10 +1,11 @@
 // Video horizontal (2 min): ¿Que pasaria si pudieras detener el tiempo?  Tiempos de voz_t.json (guion.py).
-import { THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje } from '../motor3d/motor3d.js'
+import { MANOS, THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje } from '../motor3d/motor3d.js'
 import { azar } from '../motor3d/ciudad.js'
 import { lugar } from '../motor3d/escenarios.js'
 import { actor, REPARTO } from '../motor3d/reparto.js'
 import { abajo, saluda, cintura, arriba, dedo, pecho } from '../motor3d/poses.js'
 import { control, rebanada, espacio, cohete, estacion, casco, barba, paloma, olla, reloj3d, mete, luz, esf, cil } from '../motor3d/utileria.js'
+MANOS.limita = false   // video ya entregado: se conserva tal cual
 export const DUR = 124.4
 const PV = { cabeza: '#f3b48c', manoD: '#f3b48c', manoI: '#f3b48c', pelo: '#b5402c', sudadera: '#7d4fd6', puno: '#5a34a4', jean: '#2b3560', zapato: '#f4f1ec', suela: '#d9d4cf', ceja: '#6e2418', pest: 1 }
 const VOZ = { brote: 'b', vale: 'v', foco: 'f', brasa: 'r' }, TODOS = ['brote', 'chispa', 'nube', 'roca', 'tuna', 'gota', 'foco', 'champi', 'brasa']

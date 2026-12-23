@@ -31,6 +31,9 @@ export function borde(o, g = .0034) { const b = o.isSkinnedMesh ? new THREE.Skin
 
 export const PIEL = '#f3b48c', PALETA = { cabeza: PIEL, manoD: PIEL, manoI: PIEL, pelo: '#5a3320', sudadera: '#cf2f3a', puno: '#9c1d2b', jean: '#2f4a86', zapato: '#f4f1ec', suela: '#d9d4cf' }
 export const BROTE = { cabeza: '#35d64f', cuerpo: '#35d64f', manoD: '#35d64f', manoI: '#35d64f', hojas: '#b9f23f', zapato: '#ff7a1f', suela: '#fff6e8', una: '#a9f7a0', ceja: '#0f5a2c', iris: ['#ffcf5a', '#e07a18', '#7a3108'], rubor: 'rgba(215,255,80,.55)', linea: .0052, cejaBaja: .017, bocaAlta: .009, contra: .55, sinPecas: 1, lineaOjo: 1, lustre: { cabeza: .75, cuerpo: .35, manoD: .3, manoI: .3, zapato: .6, hojas: .4 } }
+export const MANOS = { limita: true, mide: null, dobla: 1.25, desvio: .55, giro: 1.75 }
+// Envuelve una escena y avisa por consola de cada mano que pida mas de lo que permite un cuerpo humano (usar a 160 px, 1 de cada 12 cuadros)
+export const revisaManos = e => { const p = e.pinta; e.encima = null; e.pinta = f => { MANOS.mide = []; p(f); const m = {}; for (const x of MANOS.mide) m[x[0]] = x; for (const [q, a, b, c] of Object.values(m)) if (a > 72 || Math.abs(b) > 40 || Math.abs(c) > 100) console.warn(`MANO ${f} ${q} dobla ${a} lado ${b} giro ${c}`) } }
 export async function personaje(url, paleta = PALETA) {
   const B = await (await fetch(url)).arrayBuffer(), L = new Uint32Array(B, 0, 1)[0], J = JSON.parse(new TextDecoder().decode(new Uint8Array(B, 4, L))), O = 4 + L
   const cv = a => { const r = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { r[i] = a[i]; r[i + 1] = a[i + 2]; r[i + 2] = -a[i + 1] } return r }, f32 = ([i, n]) => new Float32Array(B, O + i, n), P = p => V(p[0], p[2], -p[1])
@@ -56,6 +59,15 @@ export async function personaje(url, paleta = PALETA) {
   const base = (a, b) => { const x = a.clone().normalize(), z = x.clone().cross(b).normalize(), y = z.clone().cross(x); return new THREE.Matrix4().makeBasis(x, y, z) }
   const lleva = (a0, b0, a1, b1) => new THREE.Quaternion().setFromRotationMatrix(base(a1, b1).multiply(base(a0, b0).transpose()))
   const eul = (x = 0, y = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'YXZ'))
+  // Limites de una mano humana: doblez de muneca, desvio lateral y giro del antebrazo. MANOS.mide guarda lo pedido; MANOS.limita lo corrige.
+  const natural = (a1, a2, d0, s0, lado, quien) => {
+    const d = d0.clone().normalize(), s = s0.clone().addScaledVector(d, -s0.dot(d)).normalize(), neutro = a1.clone().multiplyScalar(-1).addScaledVector(a2, a1.dot(a2)); if (neutro.lengthSq() < .02) return { d, s }; neutro.normalize()
+    const dobla = Math.acos(lim(d.dot(a2), -1, 1)), q = new THREE.Quaternion().setFromUnitVectors(d, a2), sa = s.clone().applyQuaternion(q), lat = a2.clone().cross(neutro), giro = Math.atan2(sa.dot(lat), sa.dot(neutro)), palma = d.clone().cross(s), inv = q.clone().invert(), desvio = Math.asin(lim(a2.dot(s), -1, 1))
+    MANOS.mide?.push([quien, Math.round(dobla * 57.3), Math.round(desvio * 57.3), Math.round(giro * 57.3)]); if (!MANOS.limita) return { d, s }
+    const g2 = lim(giro, -MANOS.giro, MANOS.giro), s2 = neutro.clone().multiplyScalar(Math.cos(g2)).addScaledVector(lat, Math.sin(g2)), n2 = a2.clone().cross(s2), v = d.clone().addScaledVector(a2, -d.dot(a2)); if (v.lengthSq() < 1e-6) return { d: a2.clone(), s: s2 }; v.normalize()
+    let x = v.dot(s2) * dobla, y = v.dot(n2) * dobla; x = lim(x, -MANOS.desvio, MANOS.desvio); y = lim(y, -MANOS.dobla, MANOS.dobla); const k = Math.hypot(x, y), w = s2.clone().multiplyScalar(x).addScaledVector(n2, y); if (k < 1e-5) return { d: a2.clone(), s: s2 }
+    const d2 = a2.clone().multiplyScalar(Math.cos(k)).addScaledVector(w.normalize(), Math.sin(k)); return { d: d2, s: s2.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(a2, d2)) }
+  }
   // P: {pos, giro, cadera:[x,y,z], pecho, cuello, cabeza, D:{en:V, d:V, s:V, codo:V, dedos:[[3]x4], pulgar:[op,ab,c1,c2]}, I, cara:{}}   (todo relativo al cuerpo)
   N.pose = P => {
     G.position.copy(P.pos || V(0, 0, 0)); G.rotation.set(P.voltea?.[0] || 0, P.giro || 0, P.voltea?.[1] || 0, 'YXZ'); H.cadera.position.copy(ini.cadera).add(P.sube || V(0, 0, 0))
@@ -65,7 +77,7 @@ export async function personaje(url, paleta = PALETA) {
       const lado = l === 'D' ? -1 : 1, A = V(lado * .7, -.714, 0).normalize(), R = P[l], h = loc('brazo' + l), L1 = ini['ante' + l].distanceTo(ini['brazo' + l]), L2 = ini['mano' + l].distanceTo(ini['ante' + l]), to = R.en.clone().sub(h), D = lim(to.length(), .06, L1 + L2 - .002), u = to.normalize(), pole = (R.codo || V(lado * .5, -1, -.5)).clone(); pole.addScaledVector(u, -pole.dot(u)).normalize()
       const ca = (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), a1 = u.clone().multiplyScalar(ca).addScaledVector(pole, Math.sqrt(1 - ca * ca)), cod = h.clone().addScaledVector(a1, L1), a2 = h.clone().addScaledVector(u, D).sub(cod).normalize(), atras = V(0, 0, -1)
       const pv = pole.clone().addScaledVector(a1, -pole.dot(a1)); mundo('brazo' + l, lleva(A, atras, a1, pv.lengthSq() > 1e-4 ? pv : atras)); const p2 = a1.clone().addScaledVector(a2, -a1.dot(a2)); mundo('ante' + l, lleva(A, atras, a2, p2.lengthSq() > 1e-3 ? p2 : pv))
-      const s0 = V(0, 0, 1), n0 = A.clone().cross(s0).multiplyScalar(lado); mundo('mano' + l, lleva(A, s0, R.d, R.s))
+      const s0 = V(0, 0, 1), n0 = A.clone().cross(s0).multiplyScalar(lado); const m = natural(a1, a2, R.d, R.s, lado, N.nombre + ' ' + l); mundo('mano' + l, lleva(A, s0, m.d, m.s))
       const eje = A.clone().cross(n0).normalize(); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const b = H[`d${l}${i}${j}`]; b.quaternion.setFromAxisAngle(eje, R.dedos[i][j] - .10); if (!j && R.abre) b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * R.abre * (1.5 - i))) }
       const [op, ab, c1, c2] = R.pulgar || [0, 0, 0, 0], td = ini[`d${l}41`].clone().sub(ini[`d${l}40`]).normalize(), te = td.clone().cross(n0.clone().multiplyScalar(.7).addScaledVector(s0, -.7)).normalize()
       H[`d${l}40`].quaternion.setFromAxisAngle(A, lado * op).multiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * ab)); H[`d${l}41`].quaternion.setFromAxisAngle(te, c1); H[`d${l}42`].quaternion.setFromAxisAngle(te, c2)

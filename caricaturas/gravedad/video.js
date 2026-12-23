@@ -1,6 +1,7 @@
 // Video vertical (1 min): Brote apaga la gravedad. Se arma con las voces finales (voz_v.json).
-import { THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, BROTE } from '../motor3d/motor3d.js'
+import { MANOS, THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, BROTE } from '../motor3d/motor3d.js'
 import { ciudad, luzEn, azar } from '../motor3d/ciudad.js'
+MANOS.limita = false   // video ya entregado: se conserva tal cual
 export const DUR = 62.8
 const T0 = 6.15   // el dedo toca el boton
 const PV = { cabeza: '#f3b48c', manoD: '#f3b48c', manoI: '#f3b48c', pelo: '#b5402c', sudadera: '#7d4fd6', puno: '#5a34a4', jean: '#2b3560', zapato: '#f4f1ec', suela: '#d9d4cf', ceja: '#6e2418', pest: 1 }
