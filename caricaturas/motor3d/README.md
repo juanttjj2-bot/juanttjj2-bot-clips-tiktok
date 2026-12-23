@@ -10,3 +10,4 @@ Prueba: `../mentiras/prueba.js` y `../mentiras/audio_prueba.py`.
 Vertical 9:16: `VERTICAL=1` delante de `node dibujar.js` (el ancho es el lado corto). Si la escena define `encima(x, f, W, H)`, se pinta encima (letras).
 `dibuja(..., { sombras: [grupo] })`: el personaje da sombra en el fondo aunque se dibuje en su propia capa nitida.
 Prueba de Brote: `../gravedad/prueba.js`, `voces_prueba.py`, `audio_prueba.py`; voces finales del minuto completo: `../gravedad/COMANDO-VOCES.txt`.
+Una sola toma: `RANGO=240-300` delante de `node dibujar.js` (cuadros, el final no se incluye). Video completo: `../gravedad/video.js` (voces cortadas con `cortar.py` y `guion.py`, sonido con `audio.py`).
