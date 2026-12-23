@@ -1,0 +1,269 @@
+{
+ "titulo": "Parte 4: la vuelta al mundo",
+ "formato": "16:9",
+ "cola": 1.4,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "Cualquier persona sensata pararía aquí. Pero tú piensas: ya que perdí once años, que por lo menos valga la pena. Voy a ver el mundo.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "02",
+   "quien": "NARRADOR",
+   "texto": "Los autos no arrancan. Los aviones cuelgan del cielo como lámparas. Así que caminas.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "03",
+   "quien": "NARRADOR",
+   "texto": "Pasas junto a un perro congelado en pleno salto, a dos centímetros de atrapar su pelota. Le acercas la pelota un poquito. De nada, amigo.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "04",
+   "quien": "NARRADOR",
+   "texto": "Llegas al mar, y las olas son montañas de vidrio. Pones un pie. Aguanta. Y cruzas el océano caminando.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "05",
+   "quien": "NARRADOR",
+   "texto": "Darle la vuelta al planeta son unos cuarenta mil kilómetros. A veinte por día, tardas cinco años y medio. Con descansos, seis.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "06",
+   "quien": "NARRADOR",
+   "texto": "Ves un rayo detenido justo antes de tocar el suelo. Ves una ballena suspendida en el aire, con cada gota brillando a su alrededor. Es lo más hermoso que has visto nunca.",
+   "dur": 2,
+   "pausa": 0.35
+  },
+  {
+   "id": "07",
+   "quien": "NICO",
+   "texto": "¡Lola, mira es...! Ah. Claro.",
+   "dur": 2,
+   "pausa": 1.0
+  },
+  {
+   "id": "08",
+   "quien": "NARRADOR",
+   "texto": "No hay nadie a tu lado. Llevas seis años sin que nadie te conteste. Y ese es el precio que nadie te cuenta. Tener todo el tiempo del mundo no sirve de mucho si no puedes compartir ni un minuto.",
+   "dur": 2,
+   "pausa": 0.6
+  },
+  {
+   "id": "09",
+   "quien": "NARRADOR",
+   "texto": "Así que vuelves corriendo a tu escuela. Entras al salón. Ahí está Lola, igualita, con su cuchara de pastel a medio camino. Ya estás en casa. Sacas el reloj y aprietas el botón.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "Clic. No pasa nada.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "11",
+   "quien": "NICO",
+   "texto": "No. No, no, no. ¡Vamos!",
+   "dur": 2,
+   "pausa": 0.35
+  },
+  {
+   "id": "12",
+   "quien": "NARRADOR",
+   "texto": "Clic, clic, clic. El reloj está roto. Y tú estás atrapado en un martes que no va a terminar nunca.",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "misterio"
+  ],
+  [
+   "02",
+   "aventura"
+  ],
+  [
+   "07",
+   "quieto"
+  ],
+  [
+   "08",
+   "triste"
+  ],
+  [
+   "09",
+   "emocion"
+  ],
+  [
+   "10",
+   "tension"
+  ]
+ ],
+ "efectos": [
+  [
+   "magia",
+   "01@voy",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "02",
+   -0.1,
+   0.3
+  ],
+  [
+   "pasos-lentos",
+   "02",
+   0.2,
+   0.4
+  ],
+  [
+   "pasos-lentos",
+   "02@caminas",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "03@pelota",
+   0,
+   0.3
+  ],
+  [
+   "pop",
+   "03@acercas",
+   0.5,
+   0.5
+  ],
+  [
+   "campana",
+   "03@nada",
+   0,
+   0.4
+  ],
+  [
+   "olas",
+   "04",
+   0,
+   0.6
+  ],
+  [
+   "pop",
+   "04@aguanta",
+   0,
+   0.6
+  ],
+  [
+   "whoosh",
+   "04@cruzas",
+   -0.4,
+   0.3
+  ],
+  [
+   "pop",
+   "05@cuarenta",
+   0,
+   0.4
+  ],
+  [
+   "whoosh",
+   "05@veinte",
+   -0.3,
+   0.3
+  ],
+  [
+   "whoosh",
+   "05@cinco",
+   -0.1,
+   0.3
+  ],
+  [
+   "campana",
+   "05@seis",
+   0,
+   0.5
+  ],
+  [
+   "magia",
+   "06@rayo",
+   0,
+   0.4
+  ],
+  [
+   "magia",
+   "06@ballena",
+   0,
+   0.6
+  ],
+  [
+   "olas",
+   "08",
+   0,
+   0.3
+  ],
+  [
+   "pasos",
+   "09",
+   0,
+   0.5
+  ],
+  [
+   "pasos",
+   "09@entras",
+   0,
+   0.4
+  ],
+  [
+   "campana",
+   "09@lola",
+   0,
+   0.4
+  ],
+  [
+   "clic",
+   "10@clic",
+   0,
+   1
+  ],
+  [
+   "clic",
+   "12@clic",
+   0,
+   1
+  ],
+  [
+   "resorte-roto",
+   "12@clic",
+   0.5,
+   0.6
+  ],
+  [
+   "golpe",
+   "12@roto",
+   0,
+   0.6
+  ],
+  [
+   "congelar",
+   "12@atrapado",
+   0,
+   0.5
+  ]
+ ]
+}

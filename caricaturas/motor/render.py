@@ -83,7 +83,76 @@ def efecto(n):
         return m
     if n == "claxon":
         u = e(.45); return (np.sign(tono(np.full(len(u), 392.))) + np.sign(tono(np.full(len(u), 494.)))) * .16 * np.sin(np.pi * u) ** .3
+    if n == "descongelar":
+        return efecto("congelar")[::-1][int(.5 * SR):] * .9
+    if n == "piano":
+        return notas([(i * .16, m, .4) for i, m in enumerate([60, 64, 67, 72, 76, 79, 84, 79, 76, 72, 74, 77, 81, 86, 81, 77, 71, 74, 79, 83, 79, 74, 72, 76, 79, 84, 88, 91, 96])], 6, 2.2)
+    if n == "paginas":
+        m = np.zeros(int(1.4 * SR))
+        for i in range(9):
+            k = int(i * .13 * SR); w = np.linspace(0, 1, 4200); m[k:k + 4200] += ruido(4200, 3) * np.sin(np.pi * w) ** 2 * .22
+        return m
+    if n == "olas":
+        u = e(4); return ruido(len(u), 40) * (np.sin(np.pi * u * 2) ** 2) * .4
+    if n == "latido":
+        m = np.zeros(int(3 * SR))
+        for i in range(3):
+            for d, a in ((0, .9), (.24, .6)):
+                k = int((i * 1.0 + d) * SR); w = np.arange(9000) / SR; m[k:k + 9000] += np.sin(2 * np.pi * (52 + 30 * np.exp(-w * 30)) * w) * np.exp(-w * 16) * a
+        return m
+    if n == "engranajes":
+        m = np.zeros(int(1.8 * SR)); w = np.arange(1500) / SR
+        for i in range(14):
+            k = int(i * .12 * SR); m[k:k + 1500] += (np.sin(2 * np.pi * (1700 + 500 * (i % 2)) * w) * .3 + ruido(1500, 2) * .12) * np.exp(-w * 160)
+        return m
+    if n == "resorte-roto":
+        u = e(.7); return tono(700 - 380 * u + 160 * np.sin(u * 120)) * np.exp(-u * 4) * .55
+    if n == "maceta":
+        u = e(.9); m = tono(110 * np.exp(-u * 4) + 38) * np.exp(-u * 7) + ruido(len(u), 6) * np.exp(-u * 11) * .45
+        for i in range(7):
+            k = int((.05 + i * .05) * SR); w = np.arange(3000) / SR; m[k:k + 3000] += np.sin(2 * np.pi * (1500 + 370 * i) * w) * np.exp(-w * 90) * .22
+        return m
+    if n == "magia":
+        return notas([(i * .09, [72, 76, 79, 83, 84, 88, 91, 95][i % 8] + 12 * (i // 8), .22) for i in range(22)], 3.2, 3)
+    if n == "patio":
+        u = e(4); return ruido(len(u), 8) * .05 * np.sin(np.pi * u) + sum(np.sin(2 * np.pi * np.cumsum(620 + 90 * k + 80 * np.sin(u * (30 + 11 * k))) / SR) * np.maximum(0, np.sin(u * (17 + 5 * k) + k)) ** 6 for k in range(4)) * .06
+    if n == "pasos-lentos":
+        m = np.zeros(int(2 * SR))
+        for k in range(3):
+            a = int(k * .65 * SR); w = np.arange(5000) / SR; m[a:a + 5000] += (np.sin(2 * np.pi * 95 * w) * .8 + ruido(5000, 16) * .35) * np.exp(-w * 32)
+        return m
+    if n == "tic":
+        w = np.arange(2500) / SR; return (np.sin(2 * np.pi * 2600 * w) * .6 + ruido(2500, 2) * .2) * np.exp(-w * 140)
     raise ValueError(n)
+
+
+def notas(lista, dur, cae):  # notas tipo piano: (segundo, midi, volumen)
+    m = np.zeros(int((dur + 3) * SR))
+    for t0, nota, a in lista:
+        w = np.arange(int(min(3, 5 / cae) * SR)) / SR; f = 440 * 2 ** ((nota - 69) / 12); k = int(t0 * SR)
+        s = sum(np.sin(2 * np.pi * f * h * w) * b * np.exp(-w * cae * (1 + .5 * h)) for h, b in ((1, 1), (2, .4), (3, .18), (4, .07))) * a * np.minimum(1, w * 300)
+        s = s[:max(0, len(m) - k)]; m[k:k + len(s)] += s
+    return m[:int(dur * SR)]
+
+
+# acordes, pulso y dibujo de cada ambiente con piano y cuerdas
+AMBIENTES = {"triste": (66, [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]], [0, 1, 2, 1], .3, 1.6, .09),
+             "aventura": (126, [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]], [0, 2, 1, 2, 0, 2, 1, 2], .3, 4, .1),
+             "tension": (138, [[45, 48, 52], [45, 48, 52], [46, 50, 53], [44, 47, 52]], [0, 0, 1, 0, 2, 0, 1, 0], .34, 7, .09),
+             "emocion": (84, [[53, 57, 60], [55, 59, 62], [48, 52, 55], [57, 60, 64]], [0, 1, 2, 1, 2, 1], .3, 2, .15)}
+
+
+def armonia(total, tipo):
+    bpm, ac, dib, vol, cae, cuerdas = AMBIENTES[tipo]; paso = 60 / bpm / (1 if tipo == "triste" else 2); L, compas = [], len(dib) * paso
+    for c in range(int(total / compas) + 1):
+        a = ac[c % 4]; L.append((c * compas, a[0] - 12, vol))
+        L += [(c * compas + i * paso, a[j] + 12, vol * (.8 if i % 2 else 1)) for i, j in enumerate(dib)]
+        if tipo in ("emocion", "aventura") and c % 2: L += [(c * compas + i * 2 * paso, a[(i + c) % 3] + 24, vol * .7) for i in range(len(dib) // 2)]
+    n = int(total * SR); m = notas([x for x in L if x[0] < total - .1], total + .01, cae)[:n]; u = np.arange(int(compas * SR)) / SR; b = np.sin(np.pi * u / compas) ** .4 * cuerdas
+    capas = [sum(np.sin(2 * np.pi * 440 * 2 ** ((x - 69 + o) / 12) * u + .8 * np.sin(2 * np.pi * 5 * u)) * v for x in a for o, v in ((0, .5), (12, .25))) * b for a in ac]
+    for c in range(int(total / compas) + 1):
+        k = int(c * compas * SR); s = capas[c % 4][:max(0, n - k)]; m[k:k + len(s)] += s
+    return m[:n] * .75
 
 
 def musica(total):  # pizzicato travieso en la menor
@@ -123,7 +192,7 @@ def banda(G, L, total):
         return musica(total)
     N = int(total * SR); m = np.zeros(N); c = [max(0, int((L[i]["s"] - .1 + (G["musica"][k][2] if len(G["musica"][k]) > 2 else 0)) * SR)) if k else 0 for k, (i, *_) in enumerate(G["musica"])] + [N]
     for k, (_, tipo, *_o) in enumerate(G["musica"]):
-        n = c[k + 1] - c[k]; g = grabacion("musica-" + tipo); x = np.resize(g, n) / (np.sqrt(np.mean(g ** 2)) + 1e-6) * .16 if g is not None else musica(n / SR + 2)[:n] if tipo == "traviesa" else ambiente(n, tipo) * (1.0 if tipo == "misterio" else .7)
+        n = c[k + 1] - c[k]; g = grabacion("musica-" + tipo); x = np.resize(g, n) / (np.sqrt(np.mean(g ** 2)) + 1e-6) * .16 if g is not None else musica(n / SR + 2)[:n] if tipo == "traviesa" else armonia(n / SR + .1, tipo)[:n] if tipo in AMBIENTES else ambiente(n, tipo) * (1.0 if tipo == "misterio" else .7)
         f = min(int(.25 * SR), n // 2); x = x.copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); m[c[k]:c[k + 1]] += x
     return m
 
@@ -185,7 +254,7 @@ def main():
         with wave.open(str(w), "wb") as f:
             f.setparams((1, 2, SR, 0, "NONE", "")); f.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(tmp / "%05d.jpg"), "-i", str(w), "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
-                        "-ar", "44100", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(salida)], check=True)
+                        "-ar", "44100", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(salida)], check=True)
     finally:
         shutil.rmtree(tmp)
     print("listo", salida)

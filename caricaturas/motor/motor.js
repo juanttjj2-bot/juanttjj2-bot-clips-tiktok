@@ -42,7 +42,15 @@ const ADULTO = { alto: 250, pierna: 190 }, NINO = { alto: 180, pierna: 140, pant
 const ELENCO = {
   nico: { ...NINO, piel: '#ffd8b5', piel2: '#f3b48b', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picos', '#6b3a1e', '#9a5a30'], torso: 'sudadera' },
   lola: { ...NINO, piel: '#c98d62', piel2: '#a56a45', ropa: '#ffc531', ropa2: '#e09a16', pelo: ['monos', '#5b2a86', '#8a4fc0'], torso: 'rayas', pantalon: '#5b2a86', zapato: '#ff8fb0' },
-  anciano: { ...NINO, piel: '#f7d3b4', piel2: '#dfa981', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picos', '#e9e6ee', '#ffffff'], torso: 'sudadera', pierna: 165 },
+  anciano: { ...NINO, piel: '#f7d3b4', piel2: '#dfa981', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picos', '#e9e6ee', '#ffffff'], torso: 'sudadera', pierna: 165, barba: '#e9e6ee', arrugas: 1 },
+  // Nico a cada edad: pelo largo (11), bigote (22), barba (28), canoso (55)
+  nico11: { ...NINO, piel: '#ffd8b5', piel2: '#f3b48b', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picoslargos', '#6b3a1e', '#9a5a30'], torso: 'sudadera', pierna: 155, pecas: 1 },
+  nico12: { ...NINO, piel: '#ffd8b5', piel2: '#f3b48b', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picos', '#6b3a1e', '#9a5a30'], torso: 'sudadera', pierna: 178, alto: 190, pecas: 1 },
+  nico22: { ...NINO, piel: '#ffd2ab', piel2: '#eeac80', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picos', '#6b3a1e', '#9a5a30'], torso: 'sudadera', pierna: 200, alto: 215, bigote: '#6b3a1e', nariz: '#f0b48e' },
+  nico28: { ...NINO, piel: '#f9cba2', piel2: '#e3a377', ropa: '#e8433f', ropa2: '#b92c38', pelo: ['picoslargos', '#6b3a1e', '#9a5a30'], torso: 'sudadera', pierna: 200, alto: 215, barba: '#7d4826', nariz: '#eeb089' },
+  nico55: { ...NINO, piel: '#f7cfa9', piel2: '#dfa981', ropa: '#d9544f', ropa2: '#a8353c', pelo: ['picoslargos', '#a59daa', '#c9c4d2'], torso: 'sudadera', pierna: 190, alto: 205, barba: '#a59daa', nariz: '#eeb089', arrugas: 1 },
+  maestra: { ...ADULTO, piel: '#d9a074', piel2: '#b87d52', ropa: '#4a8dff', ropa2: '#2f68c9', pelo: ['melena', '#3a2218', '#6a4330'], torso: 'corazon', pantalon: '#4b4560', zapato: '#e8433f' },
+  cocinera: { ...ADULTO, piel: '#e9b083', piel2: '#c98a5c', ropa: '#ffffff', ropa2: '#d9d5de', pelo: ['mono', '#d9683f', '#ff9a6a'], torso: 'delantal', pantalon: '#36b5a6', zapato: '#4b4560' },
   ninoprofe: { ...NINO, piel: '#f6c9a4', piel2: '#dd9f78', ropa: '#2f8f6b', ropa2: '#1f6b52', pelo: ['raya', '#4a3026', '#6d4a3a'], torso: 'corbata', gafas: 1, pantalon: '#4b4560' },
   profe: { ...ADULTO, piel: '#f6c9a4', piel2: '#dd9f78', ropa: '#2f8f6b', ropa2: '#1f6b52', pelo: ['calvo', '#d9d5de', '#d9d5de'], torso: 'corbata', gafas: 1, bigote: '#d9d5de', nariz: '#eeb089', pantalon: '#3e5c9a', zapato: '#4a2f27' },
   // compañeros
@@ -68,7 +76,7 @@ const PICOS = [[-146, -38], [-168, -110], [-122, -104], [-128, -186], [-66, -146
 function peloAtras(q) {
   const [k, c, l] = ELENCO[q].pelo
   if (k === 'monos') for (const d of [-1, 1]) { ovalo(d * 128, -118, 66, 62, c, 8); trazo([[d * 100, -140], [d * 130, -150, d * 150, -120]], l, 7) }
-  if (k === 'melena') { const g = M.g; g.beginPath(); g.moveTo(-160, -40); g.quadraticCurveTo(-200, 120, -164, 196); g.quadraticCurveTo(0, 222, 164, 196); g.quadraticCurveTo(200, 120, 160, -40); g.quadraticCurveTo(140, -176, 0, -176); g.quadraticCurveTo(-140, -176, -160, -40); g.closePath(); pinta(c, 9) }
+  if (k === 'melena' || k === 'picoslargos') { const g = M.g; g.beginPath(); g.moveTo(-160, -40); g.quadraticCurveTo(-200, 120, -164, 196); g.quadraticCurveTo(0, 222, 164, 196); g.quadraticCurveTo(200, 120, 160, -40); g.quadraticCurveTo(140, -176, 0, -176); g.quadraticCurveTo(-140, -176, -160, -40); g.closePath(); pinta(c, 9) }
   if (k === 'cola') { const m = sin(M.t * 3) * 10; trazo([[110, -120], [230, -150, 214 + m, 30]], TINTA, 78); trazo([[110, -120], [230, -150, 214 + m, 30]], c, 60); ovalo(132, -122, 22, 26, '#ff8fb0', 7) }
   if (k === 'trenzas') for (const d of [-1, 1]) { for (let i = 0; i < 4; i++) ovalo(d * (150 + i * 9), 24 + i * 44, 31 - i * 3, 29, c, 8); ovalo(d * 184, 192, 14, 14, '#ff5a4d', 6) }
   if (k === 'mono') { ovalo(0, -196, 62, 54, c, 9); trazo([[-24, -212], [0, -226, 26, -212]], l, 8) }
@@ -76,7 +84,7 @@ function peloAtras(q) {
 }
 function peloDelante(q) {
   const [k, c, l] = ELENCO[q].pelo
-  if (k === 'picos') { poli(PICOS, c, 9); trazo([[-80, -118], [-56, -140, -30, -134]], l, 8); trazo([[40, -128], [62, -146, 88, -134]], l, 8) }
+  if (k === 'picos' || k === 'picoslargos') { poli(PICOS, c, 9); trazo([[-80, -118], [-56, -140, -30, -134]], l, 8); trazo([[40, -128], [62, -146, 88, -134]], l, 8) }
   else if (k === 'calvo') { for (const d of [-1, 1]) { ovalo(d * 143, -26, 28, 46, c, 8); ovalo(d * 134, -66, 22, 24, c, 7) } trazo([[-36, -142], [-8, -186, 28, -146]], c, 10); trazo([[0, -146], [30, -178, 50, -138]], c, 9) }
   else if (k === 'rizos') { for (let i = 0; i < 6; i++) ovalo(-112 + i * 45, -112 - 26 * sin(i * PI / 5), 40, 36, c, 8); caja(-112, -138, 224, 40, 20, c); trazo([[-70, -128], [-52, -146, -34, -132]], l, 7); trazo([[20, -140], [38, -156, 56, -140]], l, 7) }
   else if (k === 'gorra') { M.g.beginPath(); M.g.moveTo(-154, -56); M.g.quadraticCurveTo(-150, -184, 0, -186); M.g.quadraticCurveTo(150, -184, 154, -56); M.g.quadraticCurveTo(0, -92, -154, -56); M.g.closePath(); pinta(c, 9); M.g.beginPath(); M.g.moveTo(-60, -80); M.g.quadraticCurveTo(70, -116, 206, -56); M.g.quadraticCurveTo(110, -36, -60, -56); M.g.closePath(); pinta(l, 9); ovalo(0, -184, 15, 11, l, 6) }
@@ -90,7 +98,7 @@ function nuca(q) { // cabeza vista por detrás
   const [k, c, l] = ELENCO[q].pelo, g = M.g
   if (k === 'calvo') { g.save(); g.beginPath(); g.ellipse(0, 0, 150, 144, 0, 0, 2 * PI); g.clip(); ovalo(0, 74, 190, 96, c, 8); g.restore(); g.beginPath(); g.ellipse(0, 0, 150, 144, 0, 0, 2 * PI); pinta(null, 9); for (const d of [-1, 1]) ovalo(d * 143, 0, 27, 44, c, 8); return }
   if (k === 'melena') { peloAtras(q); trazo([[-70, -60], [-90, 60, -70, 170]], l, 9); trazo([[50, -60], [70, 60, 50, 176]], l, 9); return }
-  if (k === 'picos') poli([[-150, -10], ...PICOS.slice(1, 12), [150, -10]], c, 9)
+  if (k === 'picos' || k === 'picoslargos') poli([[-150, -10], ...PICOS.slice(1, 12), [150, -10]], c, 9)
   g.beginPath(); g.moveTo(-148, 20); g.quadraticCurveTo(-160, -150, 0, -156); g.quadraticCurveTo(160, -150, 148, 20); g.quadraticCurveTo(120, 118, 60, 104); g.quadraticCurveTo(0, 126, -60, 104); g.quadraticCurveTo(-120, 118, -148, 20); g.closePath(); pinta(c, k === 'picos' ? 0 : 9)
   if (k === 'gorra') { trazo([[-140, 30], [0, 66, 140, 30]], l, 14) } else if (k !== 'picos') trazo([[-80, -90], [-30, -124, 40, -112]], l, 10); else trazo([[-70, -80], [-30, -110, 30, -100]], l, 10)
 }
@@ -110,20 +118,20 @@ function rostro(q, { cara = 'normal', boca = 0, mira = [0, 0], fase = 0, gira = 
       M.g.restore()
     }
     const cy = -b - 20 - (susto ? 14 : 0), inc = { susto: -14, llanto: -20, sospecha: d * 14 + 8, orgullo: -8, normal: 0 }[cara] || 0
-    if (cara !== 'mareo') trazo([[x - d * 34, cy + inc * -.2 + (susto ? -12 : 6)], [x, cy - 12, x + d * 32, cy + (susto ? 16 : 4) - (cara === 'sospecha' ? d * 16 : 0)]], q === 'profe' || q === 'anciano' ? '#a8a2b3' : TINTA, q === 'profe' || q === 'anciano' ? 14 : 10)
+    if (cara !== 'mareo') trazo([[x - d * 34, cy + inc * -.2 + (susto ? -12 : 6)], [x, cy - 12, x + d * 32, cy + (susto ? 16 : 4) - (cara === 'sospecha' ? d * 16 : 0)]], q === 'profe' || ELENCO[q].arrugas ? '#a8a2b3' : TINTA, q === 'profe' || ELENCO[q].arrugas ? 14 : 10)
     if (gafas) { caja(x - 48, -46, 96, 92, 24, '#bfe6ff33', 8); trazo([[d * 100 + dx, -8], [d * 142, -14]], TINTA, 8) }
-    if (q === 'anciano') { trazo([[d * 84 + dx, 30], [d * 96 + dx, 40, d * 112 + dx, 38]], '#c98d68', 6); trazo([[d * 34 + dx, 38], [d * 50 + dx, 48, d * 68 + dx, 40]], '#c98d68', 6) }
+    if (ELENCO[q].arrugas) { trazo([[d * 84 + dx, 30], [d * 96 + dx, 40, d * 112 + dx, 38]], '#c98d68', 6); trazo([[d * 34 + dx, 38], [d * 50 + dx, 48, d * 68 + dx, 40]], '#c98d68', 6) }
     if (cara === 'llanto') for (let i = 0; i < 3; i++) { const u = (t * 1.6 + i / 3) % 1; ovalo(x + d * 26 + d * u * 40, 36 + u * 130, 10, 15, '#6fd0ff', 4) }
   }
   if (gafas) trazo([[-6 + dx, -8], [6 + dx, -8]], TINTA, 8)
-  if (q === 'nico') for (const [x, y] of [[-24, 34], [-8, 42], [24, 34], [8, 42]]) ovalo(x * 1.3 + dx, y - 2, 4, 4, '#d98a5a')
+  if (q === 'nico' || ELENCO[q].pecas) for (const [x, y] of [[-24, 34], [-8, 42], [24, 34], [8, 42]]) ovalo(x * 1.3 + dx, y - 2, 4, 4, '#d98a5a')
   if (ELENCO[q].nariz) { ovalo(dx * 1.3, 34, 24, 20, ELENCO[q].nariz, 6) }
-  if (q === 'anciano') { // barba y nariz
-    poli([[-132 + dx * .4, 40], [-104 + dx, 62], [-50 + dx, 50], [dx, 58], [50 + dx, 50], [104 + dx, 62], [132 + dx * .4, 40], [120, 112], [84, 150], [58, 196], [26, 176], [0, 226], [-26, 176], [-58, 196], [-84, 150], [-120, 112]], '#e9e6ee', 8)
-    for (const d of [-1, 1]) { trazo([[d * 60, 120], [d * 52, 146, d * 40, 160]], '#c9c4d2', 7) }
+  if (ELENCO[q].barba) { // barba y nariz
+    poli([[-132 + dx * .4, 40], [-104 + dx, 62], [-50 + dx, 50], [dx, 58], [50 + dx, 50], [104 + dx, 62], [132 + dx * .4, 40], [120, 112], [84, 150], [58, 196], [26, 176], [0, 226], [-26, 176], [-58, 196], [-84, 150], [-120, 112]], ELENCO[q].barba, 8)
+    for (const d of [-1, 1]) { trazo([[d * 60, 120], [d * 52, 146, d * 40, 160]], '#00000022', 7) }
     ovalo(dx * 1.3, 34, 25, 21, '#eeb089', 6)
   }
-  const x = dx * 1.1, y = q === 'anciano' ? 92 : 82
+  const x = dx * 1.1, y = ELENCO[q].barba ? 92 : 82
   if (boca > .06) { // boca que se abre con la voz
     const b = 9 + boca * (susto ? 42 : 34), a = 38 - boca * 6
     M.g.save(); ovalo(x, y + 4, a, b, '#5a1730', 7); M.g.clip(); caja(x - 30, y - b - 6, 60, 15, 4, '#fff'); ovalo(x, y + b + 4, 27, 17, '#ff6b7d'); M.g.restore()

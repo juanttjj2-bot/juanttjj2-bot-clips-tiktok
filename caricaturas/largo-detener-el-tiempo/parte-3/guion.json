@@ -1,0 +1,374 @@
+{
+ "titulo": "Parte 3: diez mil horas y un bigote",
+ "formato": "16:9",
+ "cola": 0.7,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "Primero, lo obvio. Clic. Duermes una siesta de ocho horas en medio de la clase de matemáticas. Clic. Para los demás no pasó ni un segundo.",
+   "dur": 2,
+   "pausa": 0.4
+  },
+  {
+   "id": "02",
+   "quien": "LOLA",
+   "texto": "¿Por qué tienes marcas de almohada en la cara?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "03",
+   "quien": "NARRADOR",
+   "texto": "Después vas a la cafetería. Aquí descubres algo buenísimo: con el tiempo detenido, la comida no se enfría, ni se echa a perder. La pizza siempre está recién salida del horno.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "04",
+   "quien": "NICO",
+   "texto": "¡Este es el mejor martes de mi vida!",
+   "dur": 2,
+   "pausa": 0.4
+  },
+  {
+   "id": "05",
+   "quien": "NARRADOR",
+   "texto": "Y entonces ves el piano. Siempre quisiste tocarlo, pero nunca tenías tiempo. Ahora tienes todo el que quieras.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "06",
+   "quien": "NARRADOR",
+   "texto": "Practicas diez mil horas. Suena a mucho, y lo es: son más de cuatrocientos días seguidos, sin contar lo que duermes. Cuando terminas, tocas como un profesional.",
+   "dur": 2,
+   "pausa": 0.9
+  },
+  {
+   "id": "07",
+   "quien": "NARRADOR",
+   "texto": "Y también tienes el pelo por la cintura. Raro, ¿no? Lo cortas con las tijeras de la clase de arte y no le das importancia.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "08",
+   "quien": "LOLA",
+   "texto": "Nico, hace un segundo eras más bajito.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "09",
+   "quien": "NICO",
+   "texto": "Es... la postura.",
+   "dur": 2,
+   "pausa": 0.4
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "Primera señal. No le haces caso.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "11",
+   "quien": "NARRADOR",
+   "texto": "Luego vas a la biblioteca. Dos mil libros. Lees uno cada dos días. Astronomía, piratas, dinosaurios, cómo arreglar un grifo. Todo.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "12",
+   "quien": "NARRADOR",
+   "texto": "Haz la cuenta conmigo. Dos mil libros, a dos días por libro, son cuatro mil días. Casi once años.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "13",
+   "quien": "NARRADOR",
+   "texto": "Cuando cierras el último, te miras en la ventana. Y el que te devuelve la mirada tiene bigote.",
+   "dur": 2,
+   "pausa": 0.55
+  },
+  {
+   "id": "14",
+   "quien": "NICO",
+   "texto": "Ese... ¿soy yo?",
+   "dur": 2,
+   "pausa": 0.6
+  },
+  {
+   "id": "15",
+   "quien": "NARRADOR",
+   "texto": "Ahí entiendes la trampa. El reloj detiene el tiempo para todo el mundo... menos para ti. Tus días no son gratis. Los estás sacando de tu propia vida.",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "traviesa"
+  ],
+  [
+   "05",
+   "aventura"
+  ],
+  [
+   "08",
+   "traviesa"
+  ],
+  [
+   "11",
+   "aventura"
+  ],
+  [
+   "13",
+   "misterio"
+  ],
+  [
+   "15",
+   "triste"
+  ]
+ ],
+ "efectos": [
+  [
+   "clic",
+   "01@clic",
+   0,
+   1
+  ],
+  [
+   "congelar",
+   "01@clic",
+   0.05,
+   0.5
+  ],
+  [
+   "descongelar",
+   "01@para",
+   -0.4,
+   0.4
+  ],
+  [
+   "whoosh",
+   "02",
+   -0.1,
+   0.3
+  ],
+  [
+   "pasos",
+   "03",
+   0.1,
+   0.35
+  ],
+  [
+   "campana",
+   "03@pizza",
+   -0.2,
+   0.5
+  ],
+  [
+   "pop",
+   "03@recién",
+   0,
+   0.4
+  ],
+  [
+   "whoosh",
+   "05",
+   -0.1,
+   0.3
+  ],
+  [
+   "pasos",
+   "05",
+   0.1,
+   0.3
+  ],
+  [
+   "magia",
+   "05@piano",
+   0,
+   0.4
+  ],
+  [
+   "piano",
+   "06",
+   0.4,
+   0.35
+  ],
+  [
+   "piano",
+   "06@cuando",
+   0,
+   0.8
+  ],
+  [
+   "whoosh",
+   "07",
+   -0.1,
+   0.3
+  ],
+  [
+   "whoosh",
+   "07@cortas",
+   0,
+   0.3
+  ],
+  [
+   "tic",
+   "07@cortas",
+   0.3,
+   0.7
+  ],
+  [
+   "tic",
+   "07@cortas",
+   0.6,
+   0.7
+  ],
+  [
+   "tic",
+   "07@cortas",
+   0.9,
+   0.7
+  ],
+  [
+   "pop",
+   "07@cortas",
+   1.1,
+   0.4
+  ],
+  [
+   "whoosh",
+   "08",
+   -0.1,
+   0.3
+  ],
+  [
+   "golpe",
+   "10",
+   0,
+   0.5
+  ],
+  [
+   "clic",
+   "10@caso",
+   0.0,
+   0.8
+  ],
+  [
+   "congelar",
+   "10@caso",
+   0.1,
+   0.5
+  ],
+  [
+   "pasos",
+   "11",
+   0,
+   0.35
+  ],
+  [
+   "paginas",
+   "11@lees",
+   0,
+   0.7
+  ],
+  [
+   "pop",
+   "11@astronomía",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "11@piratas",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "11@dinosaurios",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "11@grifo",
+   0,
+   0.4
+  ],
+  [
+   "paginas",
+   "11@todo",
+   -0.3,
+   0.7
+  ],
+  [
+   "pop",
+   "12@mil",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "12@días",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "12@cuatro",
+   0,
+   0.4
+  ],
+  [
+   "golpe",
+   "12@casi",
+   0,
+   0.7
+  ],
+  [
+   "golpe",
+   "13@cierras",
+   0.3,
+   0.5
+  ],
+  [
+   "campana",
+   "13@bigote",
+   0,
+   0.6
+  ],
+  [
+   "golpe",
+   "15@trampa",
+   0,
+   0.5
+  ],
+  [
+   "tic",
+   "15@menos",
+   0.2,
+   0.7
+  ],
+  [
+   "tic",
+   "15@menos",
+   0.7,
+   0.7
+  ],
+  [
+   "tic",
+   "15@menos",
+   1.2,
+   0.7
+  ]
+ ]
+}

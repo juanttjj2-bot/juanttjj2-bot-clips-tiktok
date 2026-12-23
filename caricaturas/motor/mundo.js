@@ -80,7 +80,7 @@ const PUESTOS = [
 function clase(f, extra = () => {}) {
   PUESTOS.forEach(([q, x, y, s, k], i) => {
     if (i === 5 || i === 9) extra(i === 5 ? 1 : 2)
-    const o = q && f(q, i, x, y - 290 * s)
+    const o = q ? f(q, i, x, y - 290 * s) : f.vacio
     if (o) K.personaje(o.quien || q, x, y - 140 * s, s, { brazos: [[-70, 132], [80, 134]], fase: i * 1.7, ...o }); pupitre(x, y, s, k)
   }); extra(3)
 }
@@ -158,4 +158,4 @@ const cuarto = fondo(-200, -200, 2700, 2100, () => {
   en(1380, 1230, 1, .2, () => { caja(-50, -34, 100, 40, 8, '#5cc46a', 7) }); for (let i = 0; i < 5; i++) caja(930 + i * 44, 1180 - (i % 2) * 34, 40, 38, 4, C[i], 6); balon(700, 1230, 44); trazo([[1620, 1210], [1660, 1180, 1720, 1214]], '#fff', 34); trazo([[1620, 1210], [1660, 1180, 1720, 1214]], '#e8433f', 10)
 })
 function despertador(x, y, s, suena) { en(x + (suena ? 6 * sin(M.t * 70) : 0), y, s, suena ? .12 * sin(M.t * 60) : 0, () => { for (const d of [-1, 1]) { ovalo(d * 44, -112, 34, 28, '#ffc531', 7); trazo([[d * 34, -10], [d * 48, 8]], TINTA, 14) } ovalo(0, -58, 66, 64, '#e8433f', 8); ovalo(0, -58, 48, 46, '#fff', 6); trazo([[0, -58], [-20, -40]], TINTA, 8); trazo([[0, -58], [26, -72]], TINTA, 6); if (suena) for (const d of [-1, 1]) for (let i = 0; i < 2; i++) trazo([[d * (96 + i * 26), -130], [d * (116 + i * 30), -90, d * (96 + i * 26), -50]], '#fff', 9) }) }
-module.exports = { C, aula, clase, PUESTOS, frente, espaldas, pasillo, calle, patio, cuarto, columpio, despertador, auto, perro, balon, avion, pupitre, silla, nube, arbol, planta, mochila, libros, globo }
+module.exports = { fondo, C, aula, clase, PUESTOS, frente, espaldas, pasillo, calle, patio, cuarto, columpio, despertador, auto, perro, balon, avion, pupitre, silla, nube, arbol, planta, mochila, libros, globo }
