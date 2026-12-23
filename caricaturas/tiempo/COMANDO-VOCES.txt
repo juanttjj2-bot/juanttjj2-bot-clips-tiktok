@@ -1,43 +1,45 @@
-Genera un solo audio en español latino neutro con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes, muy dinámica. Solo voces: sin música, sin efectos, sin ruido de fondo.
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia para jóvenes y adultos, muy dinámica. Solo voces: sin música, sin efectos, sin ruido de fondo.
 
 REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
 - Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
-- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía, como en un video viral. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
 - Deja 1 segundo completo de silencio entre una línea y la siguiente.
 - Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
 - Cada personaje conserva la misma voz de principio a fin.
 
 VOCES
-- NARRADORA: mujer joven, cercana, ágil y con humor seco. Cuenta cosas terribles con toda calma.
-- BROTE: chico de unos 18 años, voz algo aguda, travieso y muy expresivo, hasta que entra en pánico.
-- VALE: chica de unos 18 años, sarcástica, siempre tranquila.
-- PROFE FOCO: hombre mayor, científico nervioso y acelerado.
-- BRASA: chico de unos 18 años, voz grave, presumido.
+- NARRADORA: mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: señor mayor, científico regañón y acelerado.
+- BRASA: chavo de unos 18 años, voz grave, presumido, de los que buscan bronca.
 
 LÍNEAS
 1. NARRADORA (intrigante, rápida): ¿Qué pasaría si pudieras detener el tiempo?
-2. PROFE FOCO (alarmado): ¡Brote, no toques ese botón!
-3. BROTE (travieso): ¿Cuál? ¿Este?
-4. NARRADORA (ágil): Primer problema: la luz también se detiene.
-5. BROTE (asustado): ¿Quién apagó la luz?
-6. NARRADORA (ágil): Segundo problema: el aire tampoco se mueve.
-7. BROTE (atorado, con esfuerzo): ¡Estoy atrapado en gelatina!
-8. BROTE (rápido, suplicando): ¡Que se detenga todo menos la luz y el aire!
-9. NARRADORA (resignada): Con trampa. Bueno.
-10. BROTE (feliz, escribiendo rápido): ¿Examen? Diez. Diez. ¡Y otro diez!
-11. BROTE (eufórico, gritando): ¡Gol! ¡Gol! ¡Y golazo!
-12. BROTE (en voz bajita, travieso): Vale, ¿me regalas tu pizza? El que calla, otorga.
-13. NARRADORA (seria, rápida): Tercer problema: el botón también se detuvo.
-14. BROTE (nervioso): No baja. ¡No baja! ¡No baja!
-15. NARRADORA (tranquila): Para ellos no pasa nada. Para ti, sí.
-16. BROTE (aburrido): Día cien. Nadie quiere jugar conmigo.
-17. BROTE (cansado, con voz ronca de viejito): Día tres mil. Me peleé con una paloma. Perdí.
-18. BROTE (gritando de alegría): ¡Se movió! ¡El botón se movió!
-19. BRASA (indignado): ¿Cómo que voy perdiendo?
-20. PROFE FOCO (confundido): ¿Quién contestó mi examen?
-21. VALE (sin emoción): Brote, ¿y esa barba?
-22. BROTE (llorando de emoción): ¡Pasaron diez años!
-23. VALE (seca): Pasó un segundo. ¿Y mi pizza?
-24. BROTE (tragando saliva, culpable): Eh... ¿cuál pizza?
-25. VALE (tranquila y amenazante): Dame ese botón.
-26. NARRADORA (muy rápida, y se corta de golpe a mitad de la última palabra): Suscríbete, antes de que apriete el bo
+2. PROFE FOCO (alarmado): ¡Brote, no toques ese botón, chamaco menso!
+3. BROTE (travieso): ¿Cuál, profe? ¿Este mero?
+4. NARRADORA (ágil): Primera bronca: la luz también se detiene.
+5. BROTE (asustado): ¡Ay, güey! ¿Quién no pagó la luz?
+6. NARRADORA (ágil): Segunda bronca: el aire tampoco se mueve.
+7. BROTE (atorado, con esfuerzo): ¡No manches, estoy atorado como tamal en olla!
+8. BROTE (rápido, suplicando): ¡Ya estuvo! ¡Que se pare todo, menos la luz y el pinche aire!
+9. NARRADORA (resignada): Pinche tramposo. Pero va.
+10. BROTE (feliz, escribiendo rápido): ¿Examen? Diez. Diez. ¡Y diez, papá!
+11. BROTE (eufórico, gritando): ¡Gol! ¡Gol! ¡Y golazo, perros!
+12. BROTE (en voz bajita, travieso): Vale, ¿me disparas tu pizza? El que calla, otorga, mija.
+13. NARRADORA (seria, rápida): Tercera bronca: el botón también se paró.
+14. BROTE (nervioso): No baja. ¡No baja! ¡Ya valió, no baja!
+15. NARRADORA (tranquila): Para ellos no pasa nada. Para ti, sí, mi rey.
+16. BROTE (aburrido): Día cien. Ni quién me eche una reta.
+17. BROTE (cansado, con voz ronca de viejito): Día tres mil. Me agarré a trancazos con una paloma. Y me puso una chinga.
+18. BROTE (gritando de alegría): ¡Se movió! ¡Se movió esta madre!
+19. BRASA (indignado): ¿Cómo que voy perdiendo, güey?
+20. PROFE FOCO (confundido): ¿Qué baboso contestó mi examen?
+21. VALE (sin emoción): Oye, güey, ¿y esas barbas de chivo?
+22. BROTE (llorando de emoción): ¡No mames, Vale, pasaron diez años!
+23. VALE (seca): Pasó un segundo, menso. ¿Y mi pizza?
+24. BROTE (tragando saliva, culpable): Eh... ¿cuál pizza, jefa?
+25. VALE (tranquila y amenazante): Presta el pinche botón.
+26. NARRADORA (muy rápida, y se corta de golpe a mitad de la última palabra): Suscríbete, güey, antes de que apriete el bo
