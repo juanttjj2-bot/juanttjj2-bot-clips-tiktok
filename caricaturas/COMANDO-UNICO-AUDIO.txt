@@ -1,4 +1,4 @@
-Genera las voces de una caricatura para YouTube. Son 7 archivos de audio, uno por cada parte, con el nombre indicado.
+Genera las voces de dos caricaturas para YouTube. Son 8 archivos de audio, con el nombre indicado en cada uno. Hazlos en orden. Si no puedes entregarlos todos de una vez, entrega los que puedas y, cuando yo escriba «sigue», continúa con el siguiente sin cambiar las voces.
 
 REGLAS:
 1. Cada ZIP que entregues debe pesar 30 MB o menos. Si pesa más, divídelo en parte-1, parte-2…
@@ -16,6 +16,23 @@ VOCES (cada personaje conserva exactamente la misma voz en todos los archivos):
 - PROFE: hombre mayor, serio y un poco presumido.
 - NICO ANCIANO: hombre de 80 años, voz cansada y tierna.
 - NIÑO PROFE: niño de 10 años que habla muy serio, como un maestro.
+
+--- ARCHIVO: voces-piloto.mp3 ---
+NARRADOR: Estás pegado al techo del salón.
+NARRADOR: ¿Por qué? Porque aquí, cada mentira te infla la cabeza.
+PROFE (desconfiado): ¿Y tu tarea, Nico?
+NICO (demasiado sonriente): ¡Se la comió mi perro!
+NARRADOR: Mentira número uno.
+LOLA (sospechando): Pero si tú no tienes perro.
+NICO (orgulloso): ¡Tengo tres!
+NARRADOR: Dos. Y ahora flotas.
+PROFE (serio): ¿Seguro que la hiciste?
+NICO (presumiendo): ¡Hice hasta la de mañana!
+NARRADOR (con tensión): Tres. Y arriba hay un ventilador.
+NARRADOR (bajando la voz): Solo la verdad te puede bajar.
+NICO (llorando a gritos): ¡Está bien! ¡Me quedé jugando!
+PROFE (muy orgulloso): Tranquilo, Nico. Yo jamás he dicho una mentira.
+NICO (asustado): Profe… ¡el ventilador!
 
 --- ARCHIVO: largo-parte-1.mp3 ---
 NARRADOR: Esta mañana tenías diez años. Ahora tienes ochenta. Y todavía no es la hora de la salida.
