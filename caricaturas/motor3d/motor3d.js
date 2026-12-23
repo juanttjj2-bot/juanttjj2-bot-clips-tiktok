@@ -111,12 +111,12 @@ export function estudio(W, H, muestras = 4) {
     float coc(vec2 p){ float z = texture2D(d, p).r; z = .05 * 400. / (400. - z * (400. - .05)); return min(mx, abs(1. / foco - 1. / z) * ap); }
     void main(){ float c0 = coc(u); vec4 s = texture2D(t, u); float w = 1.; float an = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453) * .6; for (float i = 1.; i < n; i++) { float rr = sqrt(i / n) * mx, th = i * 2.39996 + an; vec2 p = u + vec2(cos(th), sin(th)) * rr * px; float c = coc(p); vec4 x = texture2D(t, p); float k = smoothstep(rr - 1., rr + 1., max(c, min(c0, c + 2.))) / (1. + c * c * .02); k *= 1. + 1.6 * smoothstep(.9, 2.2, max(x.r, max(x.g, x.b))); s += x * k; w += k; } gl_FragColor = s / w; }`)
   const bri = fs({ f: { value: null }, p: { value: null } }, `uniform sampler2D f, p; void main(){ vec4 a = texture2D(p, u); vec3 c = texture2D(f, u).rgb * (1. - a.a) + a.rgb; gl_FragColor = vec4(max(c - .82, 0.) * 1.3 + c * .06, 1.); }`), dif = fs({ t: { value: null }, d: { value: null } }, `uniform sampler2D t; uniform vec2 d; void main(){ vec3 s = vec3(0.); float w = 0.; for (float i = -9.; i <= 9.; i++) { float k = exp(-i * i / 34.); s += texture2D(t, u + d * i).rgb * k; w += k; } gl_FragColor = vec4(s / w, 1.); }`)
-  const fin = fs({ f: { value: null }, p: { value: null }, b: { value: null }, uN: { value: 0 }, fl: { value: 0 }, uA: { value: W / H } }, `uniform sampler2D f, p, b; uniform float uN, fl, uA; vec3 sr(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
-    void main(){ vec4 a = texture2D(p, u); vec3 c = texture2D(f, u).rgb * (1. - a.a) + a.rgb; c += texture2D(b, u).rgb * 1.05; c = c / (1. + max(max(c.r, max(c.g, c.b)) - .8, 0.) * .75); float l = dot(c, vec3(.3,.6,.1)); c = mix(vec3(l), c, 1.02); c += (1. - smoothstep(0., .35, l)) * vec3(.012, .002, .030);
+  const fin = fs({ f: { value: null }, p: { value: null }, b: { value: null }, uN: { value: 0 }, fl: { value: 0 }, gr: { value: 0 }, uA: { value: W / H } }, `uniform sampler2D f, p, b; uniform float uN, fl, uA, gr; vec3 sr(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
+    void main(){ vec4 a = texture2D(p, u); vec3 c = texture2D(f, u).rgb; c = mix(c, dot(min(c, vec3(1.3)), vec3(.3,.6,.1)) * vec3(.62,.86,1.22) * .92, gr); c = c * (1. - a.a) + a.rgb; vec3 bl = texture2D(b, u).rgb; c += mix(bl * 1.05, dot(bl, vec3(.3,.6,.1)) * vec3(.8,.9,1.1) * .42, gr); c = c / (1. + max(max(c.r, max(c.g, c.b)) - .8, 0.) * .75); float l = dot(c, vec3(.3,.6,.1)); c = mix(vec3(l), c, 1.02); c += (1. - smoothstep(0., .35, l)) * vec3(.012, .002, .030);
       vec2 v = (u - .5) * vec2(uA / 1.78, 1.); c *= 1. - .85 * smoothstep(.12, .62, dot(v, v)); c = sr(c); c += (fract(sin(dot(gl_FragCoord.xy + uN, vec2(12.9898,78.233))) * 43758.5453) - .5) * .016; gl_FragColor = vec4(mix(c, vec3(.85,1.,1.), fl), 1.); }`)
   return {
     r, cam, W, H,
-    dibuja(mundo, actores, { foco = 3, ap = 0, flash = 0, n = 0, sombras = [] }) {   // ap: fuerza del desenfoque en px a 1080
+    dibuja(mundo, actores, { foco = 3, ap = 0, flash = 0, n = 0, gris = 0, sombras = [] }) {   // ap: fuerza del desenfoque en px a 1080
       const k = Math.min(W, H) / 1080, borroso = ap * k * Math.abs(1 / foco - 1 / 14) > 3.2, F = borroso ? R.fB : R.fA; cam.updateMatrixWorld()
       r.setRenderTarget(F); r.setClearColor('#2a1440', 1); r.clear()
       // sombras: grupos de "actores" que tambien dan sombra en el mundo, sin pintarse en el
@@ -126,7 +126,7 @@ export function estudio(W, H, muestras = 4) {
       if (borroso) f = D(F, R.bf, .5, Math.min(20 * k, ap * k * .5 * Math.max(1 / foco, .02) + 1), 56); else if (ap > 0) f = D(F, R.bf, .5, 4, 20)
       r.setRenderTarget(R.pj); r.setClearColor(0, 0); r.clear(); let p = R.pj.texture; r.render(actores || vacio, cam); if (actores) { if (ap > 40) p = D(R.pj, R.bp, 1, Math.min(26 * k, ap * k * .28), 34) }
       bri.uniforms.f.value = f; bri.uniforms.p.value = p; pinta(bri, R.b1); for (const e of [1, 2.2]) { dif.uniforms.t.value = R.b1.texture; dif.uniforms.d.value = new THREE.Vector2(e * 4 / W, 0); pinta(dif, R.b2); dif.uniforms.t.value = R.b2.texture; dif.uniforms.d.value = new THREE.Vector2(0, e * 4 / H); pinta(dif, R.b1) }
-      Object.assign(fin.uniforms.f, { value: f }); fin.uniforms.p.value = p; fin.uniforms.b.value = R.b1.texture; fin.uniforms.uN.value = n % 97; fin.uniforms.fl.value = flash; pinta(fin, null)
+      Object.assign(fin.uniforms.f, { value: f }); fin.uniforms.p.value = p; fin.uniforms.b.value = R.b1.texture; fin.uniforms.uN.value = n % 97; fin.uniforms.fl.value = flash; fin.uniforms.gr.value = gris; pinta(fin, null)
     }
   }
 }
