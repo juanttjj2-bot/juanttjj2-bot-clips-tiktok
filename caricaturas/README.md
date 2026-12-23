@@ -6,4 +6,6 @@ Videos verticales 2D dibujados solo con código. Cada episodio es una carpeta co
     python caricaturas/motor/render.py caricaturas/cabeza-mentirosa salida/cabeza-mentirosa.mp4
     python caricaturas/motor/render.py caricaturas/cabeza-mentirosa salida/hoja.jpg --muestra 35
 
-Para poner voces, guarda `voz/01.wav`, `voz/02.wav`… en la carpeta del episodio y vuelve a renderizar: los tiempos y las bocas se ajustan solos.
+Voces: `motor/cortar_voces.py` (necesita `faster-whisper`) corta los audios por línea y comprueba el texto. Cada episodio las guarda en `voz/01.mp3`… con `voz/palabras.json`; los tiempos, subtítulos y bocas se ajustan solos.
+
+Video largo (`largo-detener-el-tiempo/`): cada `parte-N` se renderiza por separado, en 16:9 (`"formato"` en su guion.json). Estado: parte 1 animada; de la 2 a la 7 ya tienen las voces cortadas.

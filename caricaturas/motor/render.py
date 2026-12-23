@@ -13,9 +13,11 @@ AQUI = Path(__file__).parent
 rng = np.random.default_rng(7)
 
 
-def leer(ruta):
+def leer(ruta, recorta=True):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(b, np.float32)
+    if not recorta:
+        return x
     v = np.flatnonzero(np.abs(x) > 0.012)
     return x[max(v[0] - 900, 0):v[-1] + 2600] if len(v) else x
 
@@ -48,6 +50,14 @@ def efecto(n):
         u = e(1.6); return ruido(len(u), 30) * (.5 + .5 * np.sin(2 * np.pi * 9 * u * 1.6)) ** 2 * np.sin(np.pi * u) * .5
     if n == "rebobinar":
         u = e(.5); return np.tanh(2 * tono(500 + 1800 * u + 300 * np.sin(u * 120))) * .3 * np.sin(np.pi * u)
+    if n == "clic":
+        u = e(.16); return ruido(len(u), 2) * np.exp(-u * 40) * .5 + np.sin(2 * np.pi * 2300 * u * .16) * np.exp(-u * 22) * .5 + np.roll(ruido(len(u), 2) * np.exp(-u * 40) * .4, int(.06 * SR))
+    if n == "congelar":  # el mundo se frena: tono que cae y brillo de cristal
+        u = e(1.5); return tono(420 * np.exp(-u * 3.2) + 35) * np.exp(-u * 2.2) * .6 + sum(np.sin(2 * np.pi * f * u * 1.5) for f in (1760, 2349, 3136)) * .09 * np.exp(-u * 4)
+    if n == "rodar":
+        u = e(1.1); return ruido(len(u), 9) * (.5 + .5 * np.sin(2 * np.pi * 15 * u * 1.1)) ** 3 * .4 * (1 - u)
+    if n == "mosca":
+        u = e(.9); return np.tanh(2 * tono(190 + 25 * np.sin(u * 22))) * .25 * np.sin(np.pi * u)
     raise ValueError(n)
 
 
@@ -68,15 +78,49 @@ def musica(total):  # pizzicato travieso en la menor
     return m
 
 
+def ambiente(n, tipo):
+    """Fondos tranquilos para tramos largos: «misterio» (notas sueltas y tictac) y «quieto» (solo un colchón muy leve)."""
+    u = np.arange(n) / SR; m = np.zeros(n + 3 * SR)
+    for k, (f, a) in enumerate(((110, .16), (164.8, .1), (220, .07), (261.6, .05))):
+        m[:n] += np.sin(2 * np.pi * f * u) * a * (.6 + .4 * np.sin(2 * np.pi * u / (7 + k * 2) + k))
+    if tipo == "misterio":
+        v = np.arange(2 * SR) / SR
+        for i in range(int(n / SR / .5)):
+            k = int(i * .5 * SR); q = ruido(900, 1) * np.exp(-np.arange(900) / 120) * (.12 if i % 2 else .08); m[k:k + 900] += q
+            nota = [69, 0, 0, 72, 0, 76, 0, 0, 75, 0, 0, 72, 0, 68, 0, 0][i % 16]
+            if nota:
+                f = 440 * 2 ** ((nota - 69) / 12); m[k:k + len(v)] += (np.sin(2 * np.pi * f * v) + .3 * np.sin(6 * np.pi * f * v)) * np.exp(-v * 2.6) * .2
+    return m[:n]
+
+
+def banda(G, L, total):
+    if "musica" not in G:
+        return musica(total)
+    N = int(total * SR); m = np.zeros(N); c = [max(0, int((L[i]["s"] - .1) * SR)) if k else 0 for k, (i, _) in enumerate(G["musica"])] + [N]
+    for k, (_, tipo) in enumerate(G["musica"]):
+        n = c[k + 1] - c[k]; x = musica(n / SR + 2)[:n] if tipo == "traviesa" else ambiente(n, tipo) * (1.0 if tipo == "misterio" else .7)
+        f = min(int(.25 * SR), n // 2); x = x.copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); m[c[k]:c[k + 1]] += x
+    return m
+
+
+def palabra(l, w):
+    import re
+    lim = lambda s: re.sub(r"[^a-záéíóúñü]", "", s.lower())
+    return next(d for x, d in l["palabras"] if lim(x) == w)
+
+
 def main():
     carpeta, salida = Path(sys.argv[1]), Path(sys.argv[2]).resolve()
     muestra = int(sys.argv[sys.argv.index("--muestra") + 1]) if "--muestra" in sys.argv else 0
     G = json.loads((carpeta / "guion.json").read_text())
     t, voces, env = 0.12, {}, {}
+    pj = carpeta / "voz" / "palabras.json"
+    PAL = json.loads(pj.read_text()) if pj.exists() else {}
     for l in G["lineas"]:
         r = next((p for e in ("wav", "mp3") if (p := carpeta / "voz" / f"{l['id']}.{e}").exists()), None)
         if r:
-            x = leer(r); voces[l["id"]] = x; l["dur"] = len(x) / SR
+            if l["id"] in PAL: l["palabras"] = PAL[l["id"]]
+            x = leer(r, l["id"] not in PAL); voces[l["id"]] = x; l["dur"] = len(x) / SR
             h = SR // FPS; q = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x), h)])
             env[l["id"]] = np.clip(q / (np.percentile(q, 92) + 1e-6), 0, 1).round(2).tolist()
         l["s"] = round(t, 3); l["e"] = round(t + l["dur"], 3); t = l["e"] + l["pausa"]
@@ -86,7 +130,7 @@ def main():
     salida.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="cuadros-"))
     try:
-        tj = tmp / "tiempos.json"; tj.write_text(json.dumps({"lineas": G["lineas"], "env": env, "total": total}))
+        tj = tmp / "tiempos.json"; tj.write_text(json.dumps({"lineas": G["lineas"], "env": env, "total": total, "formato": G.get("formato", "9:16")}))
         n = round(total * FPS); k = os.cpu_count() or 2; orden = ["node", str(AQUI / "cuadros.js"), str(carpeta), str(tj), str(tmp)]
         if muestra:
             paso = max(1, n // muestra); trozos = [(j * paso, n, k * paso) for j in range(k)]
@@ -105,9 +149,10 @@ def main():
         dur0 = {l["id"]: l["dur"] for l in json.loads((carpeta / "guion.json").read_text())["lineas"]}
         for nombre, i, off, vol in G["efectos"]:
             # los desfases posteriores al final de la línea se corren con la duración real de la voz
-            d = off + (L[i]["dur"] - dur0[i] if off >= dur0[i] else 0)
+            i, _, w = i.partition("@")
+            d = off + palabra(L[i], w) if w else off + (L[i]["dur"] - dur0[i] if off >= dur0[i] else 0)
             s = efecto(nombre); a = max(0, int((L[i]["s"] + d) * SR)); fx[a:a + len(s)] += s * vol * .42
-        mus = musica(total); habla = np.zeros(N)
+        mus = banda(G, L, total); habla = np.zeros(N)
         for i in voces: habla[int(L[i]["s"] * SR):int(L[i]["e"] * SR)] = 1
         habla = np.convolve(habla[::441], np.ones(25) / 25, "same"); baja = np.interp(np.arange(N), np.arange(len(habla)) * 441, habla)
         mix = voz[:N] + fx[:N] * (1 - .35 * baja) + mus[:N] * .2 * (1 - .55 * baja)
