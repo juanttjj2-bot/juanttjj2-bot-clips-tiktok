@@ -7,14 +7,14 @@ REGLAS
 - RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
 - Deja 1 segundo completo de silencio entre una línea y la siguiente.
 - Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
-- Cada personaje conserva la misma voz de principio a fin.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
 
 VOCES
-- NARRADORA: mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
-- BROTE: chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
-- VALE: chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
-- PROFE FOCO: señor mayor, científico regañón y acelerado.
-- BRASA: chavo de unos 18 años, voz grave, presumido, de los que buscan bronca.
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- BRASA: usa siempre la voz «Algenib». Chavo de unos 18 años, voz grave, presumido, de los que buscan bronca.
 
 LÍNEAS
 1. NARRADORA (intrigante, rápida): ¿Qué pasaría si pudieras detener el tiempo?
