@@ -59,25 +59,46 @@ def pelo_largo(P):
     for x0, x1, z1 in ((-.05, -.15, 1.70), (-.02, -.185, 1.63), (-.03, .09, 1.735), (-.01, .165, 1.69), (.0, .192, 1.60)): k = une(k, cadena(P, [(x0, -.10, 1.835), ((x0 + x1) * .5, -.165, 1.80), (x1, -.165 + .5 * abs(x1) ** 1.5, z1)], [.042, .034, .004], .012), .010)
     return k
 if len(sys.argv) > 2 and sys.argv[2] == 'largo': pelo = pelo_largo
+PALO = len(sys.argv) > 2 and sys.argv[2] == 'palo'
+if PALO:   # Brote: palito verde, cabeza redonda, manos completas
+    HO = {q: np.array([q * .042, 0, .985]) for q in (-1, 1)}; BR = {q: [HO[q], HO[q] + .235 * A[q], HO[q] + .455 * A[q]] for q in (-1, 1)}
+    def cabeza(P): return une(elip(P, (0, 0, 1.31), (.278, .262, .258)), elip(P, (0, -.03, 1.215), (.236, .215, .165)), .07)
+    def hojas(P):
+        k = cadena(P, [(0, 0, 1.53), (.004, 0, 1.60), (.014, 0, 1.64)], [.018, .013, .011], .004)
+        for q, g, l in ((-1, .62, .076), (1, .42, .098)):
+            c, s = np.cos(g), np.sin(g); x = (P[..., 0] - .012) * q; z = P[..., 2] - 1.634; u = c * x + s * z - l * .92; w = -s * x + c * z + .55 * P[..., 1] + 1.8 * (u + l * .3) ** 2 - .012; Q = np.stack([u, P[..., 1], w], -1); h = elip(Q, (0, 0, 0), (l, l * .56, .011)); h = h + .0022 * np.exp(-(P[..., 1] / .004) ** 2); k = une(k, h, .008)
+        return k
+    def cuerpo(P):
+        k = cadena(P, [(0, 0, .655), (0, 0, .82), (0, 0, .985), (0, 0, 1.12)], [.050, .050, .043, .036], .03)
+        for q in (-1, 1):
+            k = une(k, cadena(P, [BR[q][0], BR[q][1], BR[q][2] - .02 * A[q]], [.036, .0315, .0285], .01), .03)
+            k = une(k, cadena(P, [(q * .030, 0, .655), (q * .080, -.006, .37), (q * .117, .02, .10)], [.038, .034, .033], .01), .02)
+        return k
 CU = [[.10, .12, .08], [.10, .12, .08], [.10, .12, .08], [.10, .12, .08]]; PU = [(.044, .050, .010), (.068, .068, .014), (.089, .082, .016)]
-H = {q: mano(BR[q][2], A[q], (0, -1, 0), q, CU, PU, abre=.10) for q in (-1, 1)}
+H = {q: mano(BR[q][2], A[q], (0, -1, 0), q, CU, PU, abre=.10, e=1.32 if PALO else 1.2) for q in (-1, 1)}
 MM = {'cabeza': (cabeza, (-.25, -.25, 1.24), (.25, .25, 1.87), .0045), 'pelo': (pelo, (-.29, -.29, 1.06), (.38, .30, 2.06), .0046), 'sudadera': (sudadera, (-.58, -.24, .80), (.58, .22, 1.44), .0056), 'puno': (puno, (-.58, -.17, .80), (.58, .17, .94), .0036),
       'jean': (jean, (-.21, -.14, .07), (.21, .16, .95), .0065), 'zapato': (zapato, (-.2, -.2, .0), (.2, .12, .16), .0045), 'suela': (suela, (-.2, -.2, -.01), (.2, .13, .05), .0036), 'manoD': (H[-1][0], *H[-1][2], .0021), 'manoI': (H[1][0], *H[1][2], .0021)}
+if PALO: MM = {'cabeza': (cabeza, (-.31, -.29, 1.02), (.31, .29, 1.60), .0056), 'hojas': (hojas, (-.19, -.09, 1.50), (.24, .09, 1.78), .0029), 'cuerpo': (cuerpo, (-.42, -.08, .07), (.42, .08, 1.17), .0048), 'zapato': MM['zapato'], 'suela': MM['suela'], 'manoD': MM['manoD'], 'manoI': MM['manoI']}
 # huesos: nombre -> (padre, inicio, fin)
 HU = {'cadera': (None, (0, .01, .88), (0, .01, .98)), 'pecho': ('cadera', (0, .01, .98), (0, .01, 1.30)), 'cuello': ('pecho', (0, .02, 1.30), (0, .02, 1.42)), 'cabeza': ('cuello', (0, .02, 1.42), (0, .02, 1.8))}
+if PALO: HU = {'cadera': (None, (0, 0, .655), (0, 0, .78)), 'pecho': ('cadera', (0, 0, .78), (0, 0, 1.00)), 'cuello': ('pecho', (0, 0, 1.00), (0, 0, 1.08)), 'cabeza': ('cuello', (0, 0, 1.08), (0, 0, 1.5))}
 for q, l in ((-1, 'D'), (1, 'I')):
     HU['brazo' + l] = ('pecho', BR[q][0], BR[q][1]); HU['ante' + l] = ('brazo' + l, BR[q][1], BR[q][2]); HU['mano' + l] = ('ante' + l, BR[q][2], BR[q][2] + .11 * A[q])
     for i, (p, _) in enumerate(H[q][3]):
         k = 1 if i == 4 else 0
         for j in range(3): HU[f'd{l}{i}{j}'] = (f'd{l}{i}{j-1}' if j else 'mano' + l, p[j], p[j + 1])
     HU['muslo' + l] = ('cadera', (q * .083, .015, .82), (q * .105, 0, .46)); HU['pierna' + l] = ('muslo' + l, (q * .105, 0, .46), (q * .117, .02, .09)); HU['pie' + l] = ('pierna' + l, (q * .117, .02, .09), (q * .12, -.12, .04))
+    if PALO: HU['muslo' + l] = ('cadera', (q * .030, 0, .655), (q * .080, -.006, .37)); HU['pierna' + l] = ('muslo' + l, (q * .080, -.006, .37), (q * .117, .02, .09))
 NO = list(HU)
 def dist(v, n): return cono(v, HU[n][1], HU[n][2], 0, 0)
 def pesos(n, v):
     v = v.astype(np.float32); W = np.zeros((len(v), len(NO)), np.float32); I = NO.index
     def suave(ns, tau, sesgo=None):
         D = np.stack([dist(v, a) for a in ns], 1) + np.array(sesgo or [0] * len(ns), np.float32); E = np.exp(-(D - D.min(1, keepdims=True)) / tau); return E / E.sum(1, keepdims=True)
-    if n in ('pelo',): W[:, I('cabeza')] = 1
+    if n in ('pelo', 'hojas') or PALO and n == 'cabeza': W[:, I('cabeza')] = 1
+    elif n == 'cuerpo':
+        ns = ['cadera', 'pecho', 'cuello', 'brazoD', 'anteD', 'brazoI', 'anteI', 'musloD', 'piernaD', 'musloI', 'piernaI']; W[:, [I(a) for a in ns]] = suave(ns, .013)
+    elif n in ('pelo',): W[:, I('cabeza')] = 1
     elif n == 'cabeza': t = np.clip((v[:, 2] - 1.34) / .09, 0, 1); t = t * t * (3 - 2 * t); W[:, I('cabeza')] = t; W[:, I('cuello')] = 1 - t
     elif n in ('sudadera', 'puno'):
         t = np.clip((v[:, 2] - .90) / .16, 0, 1); W[:, I('pecho')] = t; W[:, I('cadera')] = 1 - t
@@ -109,8 +130,8 @@ if __name__ == '__main__':
     def mete(a): i = len(b); b.extend(a.tobytes()); b.extend(b'\0' * (-len(b) % 4)); return [i, int(a.size)]
     for n, v, c, N, o, w in M: J['mallas'][n] = {'v': mete(v), 'n': mete(N), 'c': mete(c), 'o': mete(o), 'w': mete(w)}; print(n, len(v))
     # calcomania de la cara: rejilla pegada a la piel
-    X = np.linspace(-.165, .165, 45); Z = np.linspace(1.42, 1.80, 53); g = np.stack(np.meshgrid(X, Z, indexing='ij'), -1).reshape(-1, 2); y = np.full(len(g), -.32, np.float32)
-    for _ in range(60): y += np.minimum(cabeza(np.stack([g[:, 0], y, g[:, 1]], 1).astype(np.float32)) * .8, .05)
-    J['cara'] = {'nx': 45, 'nz': 53, 'v': mete(np.stack([g[:, 0], y, g[:, 1]], 1).astype(np.float32)), 'ojoY': cara(.078, 1.612)}
+    e, zc = (1.42, 1.335) if PALO else (1., 1.612); X = np.linspace(-.165, .165, 61) * e; Z = zc + (np.linspace(1.42, 1.80, 69) - 1.612) * e; g = np.stack(np.meshgrid(X, Z, indexing='ij'), -1).reshape(-1, 2); y = np.full(len(g), -.32, np.float32); at = lambda y: np.stack([g[:, 0], y, g[:, 1]], 1).astype(np.float32)
+    for _ in range(200): y += np.minimum(cabeza(at(y)) * .8, .05)
+    J['cara'] = {'nx': 61, 'nz': 69, 'v': mete(at(y)), 'ok': [int(t) for t in (np.abs(cabeza(at(y))) < .004) & (y < (-.004 if PALO else -.03))], 'e': e, 'zc': zc, 'ojoY': cara(.078 * e, zc)}
     J['unas'] = {l: [[[float(t) for t in x] if hasattr(x, '__len__') else float(x) for x in u] for u in H[q][1]] for q, l in ((-1, 'D'), (1, 'I'))}
     j = json.dumps(J).encode(); j += b' ' * (-len(j) % 4); open(sys.argv[1], 'wb').write(len(j).to_bytes(4, 'little') + j + bytes(b)); print('listo', round(time.time() - t0, 1), len(b) // 1024, 'KB')
