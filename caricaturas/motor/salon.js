@@ -55,10 +55,11 @@ function ventilador(borr) {
   for (let i = 0; i < 4; i++) { const k = a + i * PI / 2, c = cos(k), s = sin(k); if (s <= 0) continue; aspa(x, y, c, s) }
 }
 function aspa(x, y, c, s) { const p = (r, w) => [x + c * r - s * w, y + 14 + (s * r + c * w) * .17]; poli([p(46, -16), p(240, -44), p(250, 0), p(240, 44), p(46, 16)], '#c9773f', 7) }
-function pupitre(x, y, hoja) {
+function pupitre(x, y, hoja, limpio) {
   for (const d of [-1, 1]) caja(x + d * 178 - 13, y + 60, 26, 330, 6, '#4b4560', 7)
   caja(x - 200, y + 34, 400, 120, 12, '#d9783f', 8); caja(x - 184, y + 60, 368, 22, 6, '#00000022')
   poli([[x - 190, y - 34], [x + 190, y - 34], [x + 232, y + 36], [x - 232, y + 36]], '#ffc27a', 8); caja(x - 232, y + 34, 464, 22, 6, '#e89a52', 7)
+  if (limpio) return
   if (hoja) { poli([[x - 60, y - 24], [x + 58, y - 24], [x + 72, y + 22], [x - 76, y + 22]], '#fff', 5); texto('TAREA', x - 2, y - 4, 20, '#e8433f'); trazo([[x + 96, y + 16], [x + 150, y - 16]], TINTA, 17); trazo([[x + 96, y + 16], [x + 150, y - 16]], '#4a8dff', 8) }
   else { caja(x - 74, y - 26, 126, 26, 6, '#7d5be0', 6); caja(x - 62, y - 48, 110, 24, 6, '#36b5a6', 6) }
 }

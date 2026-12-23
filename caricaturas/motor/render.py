@@ -22,6 +22,11 @@ def leer(ruta, recorta=True):
     return x[max(v[0] - 900, 0):v[-1] + 2600] if len(v) else x
 
 
+def grabacion(n):
+    r = next((p for e in ("wav", "mp3") if (p := AQUI.parent / "recursos" / f"{n}.{e}").exists()), None)
+    return leer(r) if r else None
+
+
 def tono(f, forma=np.sin):
     return forma(2 * np.pi * np.cumsum(f) / SR)
 
@@ -31,6 +36,10 @@ def ruido(n, k):
 
 
 def efecto(n):
+    """Usa la grabación recursos/sfx-<n>.wav|mp3 si existe; si no, la sintetiza."""
+    r = grabacion("sfx-" + n)
+    if r is not None:
+        return r / (np.abs(r).max() + 1e-6) * .8
     e = lambda d: np.linspace(0, 1, int(d * SR), endpoint=False)
     if n == "pop":
         u = e(.12); return tono(300 + 900 * u) * np.exp(-u * 5)
@@ -58,6 +67,22 @@ def efecto(n):
         u = e(1.1); return ruido(len(u), 9) * (.5 + .5 * np.sin(2 * np.pi * 15 * u * 1.1)) ** 3 * .4 * (1 - u)
     if n == "mosca":
         u = e(.9); return np.tanh(2 * tono(190 + 25 * np.sin(u * 22))) * .25 * np.sin(np.pi * u)
+    if n == "alarma":
+        u = e(1.3); return np.sign(np.sin(2 * np.pi * 14 * u * 1.3)) * 0 + (np.sin(2 * np.pi * 2100 * u * 1.3) + .6 * np.sin(2 * np.pi * 2650 * u * 1.3)) * (.5 + .5 * np.sin(2 * np.pi * 26 * u * 1.3)) * .4 * np.minimum(1, (1 - u) * 12)
+    if n == "timbre":
+        u = e(1.5); return sum(np.sin(2 * np.pi * f * u * 1.5) * a for f, a in ((1180, .4), (1770, .3), (2960, .2))) * (.6 + .4 * np.sin(2 * np.pi * 19 * u * 1.5)) * np.minimum(1, (1 - u) * 5) * .6
+    if n == "pasos":
+        m = np.zeros(int(1.6 * SR))
+        for k in range(8):
+            a = int(k * .2 * SR); w = np.arange(2600) / SR; m[a:a + 2600] += (np.sin(2 * np.pi * (150 - k % 2 * 25) * w) * .7 + ruido(2600, 12) * .25) * np.exp(-w * 55)
+        return m
+    if n == "ladrido":
+        m = np.zeros(int(.6 * SR))
+        for a in (0, .28):
+            u = e(.15); s = np.tanh(3 * tono(520 - 260 * u + 90 * np.sin(u * 40))) * np.sin(np.pi * u) * .5 + ruido(len(u), 4) * .12 * np.sin(np.pi * u); k = int(a * SR); m[k:k + len(s)] += s
+        return m
+    if n == "claxon":
+        u = e(.45); return (np.sign(tono(np.full(len(u), 392.))) + np.sign(tono(np.full(len(u), 494.)))) * .16 * np.sin(np.pi * u) ** .3
     raise ValueError(n)
 
 
@@ -96,9 +121,9 @@ def ambiente(n, tipo):
 def banda(G, L, total):
     if "musica" not in G:
         return musica(total)
-    N = int(total * SR); m = np.zeros(N); c = [max(0, int((L[i]["s"] - .1) * SR)) if k else 0 for k, (i, _) in enumerate(G["musica"])] + [N]
-    for k, (_, tipo) in enumerate(G["musica"]):
-        n = c[k + 1] - c[k]; x = musica(n / SR + 2)[:n] if tipo == "traviesa" else ambiente(n, tipo) * (1.0 if tipo == "misterio" else .7)
+    N = int(total * SR); m = np.zeros(N); c = [max(0, int((L[i]["s"] - .1 + (G["musica"][k][2] if len(G["musica"][k]) > 2 else 0)) * SR)) if k else 0 for k, (i, *_) in enumerate(G["musica"])] + [N]
+    for k, (_, tipo, *_o) in enumerate(G["musica"]):
+        n = c[k + 1] - c[k]; g = grabacion("musica-" + tipo); x = np.resize(g, n) / (np.sqrt(np.mean(g ** 2)) + 1e-6) * .16 if g is not None else musica(n / SR + 2)[:n] if tipo == "traviesa" else ambiente(n, tipo) * (1.0 if tipo == "misterio" else .7)
         f = min(int(.25 * SR), n // 2); x = x.copy(); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); m[c[k]:c[k + 1]] += x
     return m
 

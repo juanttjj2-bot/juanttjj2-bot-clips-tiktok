@@ -1,7 +1,7 @@
 {
  "titulo": "Parte 1: el reloj",
  "formato": "16:9",
- "cola": 0.6,
+ "cola": 4.6,
  "lineas": [
   {
    "id": "01",
@@ -29,7 +29,7 @@
    "quien": "NARRADOR",
    "texto": "Y el único que sabe cómo arreglarlo es la última persona a la que se lo preguntarías.",
    "dur": 2,
-   "pausa": 0.5
+   "pausa": 8.6
   },
   {
    "id": "05",
@@ -43,7 +43,7 @@
    "quien": "PROFE",
    "texto": "Guarden todo. Solo lápiz y dignidad.",
    "dur": 2,
-   "pausa": 0.28
+   "pausa": 1.0
   },
   {
    "id": "07",
@@ -94,8 +94,9 @@
    "misterio"
   ],
   [
-   "05",
-   "traviesa"
+   "04",
+   "traviesa",
+   6.2
   ],
   [
    "11",
@@ -142,8 +143,80 @@
   [
    "rebobinar",
    "04@preguntarías",
-   0.55,
+   0.7,
    0.5
+  ],
+  [
+   "alarma",
+   "04@preguntarías",
+   2.0,
+   0.45
+  ],
+  [
+   "pasos",
+   "04@preguntarías",
+   3.3,
+   0.5
+  ],
+  [
+   "whoosh",
+   "04@preguntarías",
+   4.4,
+   0.3
+  ],
+  [
+   "ladrido",
+   "04@preguntarías",
+   5.0,
+   0.45
+  ],
+  [
+   "pasos",
+   "04@preguntarías",
+   4.8,
+   0.5
+  ],
+  [
+   "claxon",
+   "04@preguntarías",
+   5.9,
+   0.3
+  ],
+  [
+   "whoosh",
+   "04@preguntarías",
+   7.0,
+   0.3
+  ],
+  [
+   "timbre",
+   "04@preguntarías",
+   7.3,
+   0.4
+  ],
+  [
+   "pasos",
+   "05",
+   0,
+   0.5
+  ],
+  [
+   "pasos",
+   "05",
+   1.5,
+   0.5
+  ],
+  [
+   "whoosh",
+   "05@examen",
+   -0.3,
+   0.3
+  ],
+  [
+   "golpe",
+   "06@dignidad",
+   0.75,
+   0.35
   ],
   [
    "pop",
@@ -240,6 +313,18 @@
    "11@profe",
    -0.2,
    0.25
+  ],
+  [
+   "pasos",
+   "12",
+   2.6,
+   0.35
+  ],
+  [
+   "pasos",
+   "12",
+   4.4,
+   0.35
   ]
  ]
 }
