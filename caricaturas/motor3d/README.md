@@ -14,3 +14,6 @@ Una sola toma: `RANGO=240-300` delante de `node dibujar.js` (cuadros, el final n
 
 ## Elenco (`reparto.js`, `reparto.py`)
 Brote, Chispa, Nube, Roca, Doña Tuna, Gota, Profe Foco, Champi y Brasa. Esculpir: `python esculpir.py chispa.bin palo chispa` (igual para `nube roca tuna gota foco champi brasa`). En una escena: `const N = await actor('chispa')`, y se posa como Brote. Muestra: `../elenco/elenco.js`.
+
+## Lugares (`escenarios.js`) y poses (`poses.js`)
+`lugar('sala' | 'cuarto' | 'cocina' | 'salon' | 'pasillo' | 'fiesta' | 'futbol' | 'parque' | 'playa' | 'laboratorio' | 'azotea')` devuelve `{ E, anima(t), cam, sitios }`. `posa(N, t, x, z, giro, { sentado, pose, boca, mira })` mueve a cualquiera del elenco. Muestra: `../elenco/lugares.js` (cuadro = lugar x 100 + n).

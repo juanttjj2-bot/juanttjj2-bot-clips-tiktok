@@ -1,36 +1,43 @@
-Genera un solo audio en español latino neutro con 3 voces distintas. Es una caricatura de comedia y ciencia para jóvenes, de 1 minuto. Solo voces: sin música, sin efectos, sin ruido de fondo.
+Genera un solo audio en español latino neutro con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes, muy dinámica. Solo voces: sin música, sin efectos, sin ruido de fondo.
 
 REGLAS
 - Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía, como en un video viral. Sin pausas dentro de cada línea. Que se entienda cada palabra.
 - Deja 1 segundo completo de silencio entre una línea y la siguiente.
 - Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
 - Cada personaje conserva la misma voz de principio a fin.
-- Ritmo ágil, sin pausas largas dentro de cada línea.
 
 VOCES
-- NARRADORA: mujer joven, cercana y con humor seco. Cuenta cosas terribles con toda calma.
-- BROTE: chico de unos 18 años, voz algo aguda, travieso y confiado, hasta que entra en pánico.
+- NARRADORA: mujer joven, cercana, ágil y con humor seco. Cuenta cosas terribles con toda calma.
+- BROTE: chico de unos 18 años, voz algo aguda, travieso y muy expresivo, hasta que entra en pánico.
 - VALE: chica de unos 18 años, sarcástica, siempre tranquila.
+- PROFE FOCO: hombre mayor, científico nervioso y acelerado.
+- BRASA: chico de unos 18 años, voz grave, presumido.
 
 LÍNEAS
-1. NARRADORA (intrigante): ¿Qué pasaría si pudieras detener el tiempo?
-2. BROTE (travieso): Solo un segundito. Esta vez sí.
-3. BROTE (asustado): ¿Quién apagó la luz?
-4. NARRADORA (calmada): Tú. Si el tiempo se detiene, la luz también. Y sin luz, no ves nada.
-5. BROTE (con esfuerzo, atorado): ¡No me puedo mover!
-6. NARRADORA (divertida): Claro. El aire tampoco se mueve. Estás atrapado en él.
-7. BROTE (rápido, suplicando): ¡Bueno, bueno! ¡Que se detenga todo menos la luz y el aire!
-8. NARRADORA (con un suspiro): Está bien. Con trampa.
-9. BROTE (maravillado): ¡Todos son estatuas!
-10. BROTE (en voz bajita, travieso): Vale, ¿me regalas tu pizza? El que calla, otorga.
-11. NARRADORA (seria): Pero hay un problema. El botón también se detuvo.
-12. BROTE (nervioso, apretando muchas veces): No baja. ¡No baja! ¡Vale, ayúdame!
-13. NARRADORA (tranquila): Nadie te oye. Para ellos, no ha pasado nada. Para ti, sí.
-14. BROTE (cansado, con voz ronca): Día tres mil. Hoy hablé con una paloma.
-15. BROTE (sorprendido, gritando de alegría): ¡Se movió! ¡El botón se movió!
-16. VALE (confundida, sin emoción): Brote, ¿y esa barba?
-17. BROTE (llorando de emoción): ¡Pasaron diez años!
-18. VALE (seca): Pasó un segundo. ¿Y mi pizza?
-19. BROTE (tragando saliva, culpable): Eh... ¿cuál pizza?
-20. VALE (tranquila y amenazante): Dame ese control.
-21. NARRADORA (rápida, y se corta de golpe a mitad de la última palabra): Suscríbete, antes de que apriete el bo
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si pudieras detener el tiempo?
+2. PROFE FOCO (alarmado): ¡Brote, no toques ese botón!
+3. BROTE (travieso): ¿Cuál? ¿Este?
+4. NARRADORA (ágil): Primer problema: la luz también se detiene.
+5. BROTE (asustado): ¿Quién apagó la luz?
+6. NARRADORA (ágil): Segundo problema: el aire tampoco se mueve.
+7. BROTE (atorado, con esfuerzo): ¡Estoy atrapado en gelatina!
+8. BROTE (rápido, suplicando): ¡Que se detenga todo menos la luz y el aire!
+9. NARRADORA (resignada): Con trampa. Bueno.
+10. BROTE (feliz, escribiendo rápido): ¿Examen? Diez. Diez. ¡Y otro diez!
+11. BROTE (eufórico, gritando): ¡Gol! ¡Gol! ¡Y golazo!
+12. BROTE (en voz bajita, travieso): Vale, ¿me regalas tu pizza? El que calla, otorga.
+13. NARRADORA (seria, rápida): Tercer problema: el botón también se detuvo.
+14. BROTE (nervioso): No baja. ¡No baja! ¡No baja!
+15. NARRADORA (tranquila): Para ellos no pasa nada. Para ti, sí.
+16. BROTE (aburrido): Día cien. Nadie quiere jugar conmigo.
+17. BROTE (cansado, con voz ronca de viejito): Día tres mil. Me peleé con una paloma. Perdí.
+18. BROTE (gritando de alegría): ¡Se movió! ¡El botón se movió!
+19. BRASA (indignado): ¿Cómo que voy perdiendo?
+20. PROFE FOCO (confundido): ¿Quién contestó mi examen?
+21. VALE (sin emoción): Brote, ¿y esa barba?
+22. BROTE (llorando de emoción): ¡Pasaron diez años!
+23. VALE (seca): Pasó un segundo. ¿Y mi pizza?
+24. BROTE (tragando saliva, culpable): Eh... ¿cuál pizza?
+25. VALE (tranquila y amenazante): Dame ese botón.
+26. NARRADORA (muy rápida, y se corta de golpe a mitad de la última palabra): Suscríbete, antes de que apriete el bo
