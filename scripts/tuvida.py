@@ -544,13 +544,12 @@ def main():
         p["s"] += GAP
         p["e"] += GAP
     ruleta = escenas[0] if escenas[0].get("tipo") == "ruleta" else None
-    PRE = ruleta.get("pre", 1.6) if ruleta else 0.0
+    PRE = ruleta.get("pre", 0.0) if ruleta else 0.0
     for p in pal:
         p["s"] += PRE
         p["e"] += PRE
-    if ruleta:  # se detiene cuando la voz dice el nombre
-        i_nom = next(i for i, p in enumerate(pal) if norm(p["w"]) == "fueras") + 1
-        ruleta["stop"] = pal[i_nom]["s"]
+    if ruleta:  # la voz arranca con la ruleta y esta se detiene al terminar la frase del gancho
+        ruleta["stop"] = pal[i_corte - 1]["e"] + 0.05
         ruleta["flash"] = ruleta["stop"]
     norm_pal = [norm(p["w"]) for p in pal]
 
