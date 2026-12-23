@@ -366,9 +366,9 @@ def escena_moneda(rec, tl, texto):
 
 
 # ---------------------------------------------------------------- ruleta de famosos (tira horizontal)
-RUL_Y = 900          # centro vertical de la tira
-CARD_W = 330         # foto carné 3:4
-PASO_CARTA = CARD_W + 40
+RUL_Y = 930          # centro vertical de la tira
+CARD_W = 400         # foto carné vertical 2:3
+PASO_CARTA = CARD_W + 36
 
 
 def caras_ruleta(rec, esc):
@@ -388,7 +388,7 @@ def foto_carne(rec, nombre, w):
     k = ("carne", nombre, w)
     if k not in rec.cache:
         im = Image.open(os.path.join(rec.dir, f"cara-{nombre}.png")).convert("RGB")
-        h = round(w * 4 / 3)
+        h = round(w * 1.5)
         r = max(w / im.width, h / im.height)
         im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
         x, y = (im.width - w) // 2, max(0, (im.height - h) // 3)
@@ -429,7 +429,7 @@ def escena_ruleta(rec, esc, tl):
                    (cx + math.cos(a + 0.17) * 1700, RUL_Y + math.sin(a + 0.17) * 1700)], fill=(255, 255, 255, 22))
     frame.alpha_composite(capa)
     seq = secuencia_ruleta(rec, esc)
-    ch = round(CARD_W * 4 / 3)
+    ch = round(CARD_W * 1.5)
     # franja
     d2 = ImageDraw.Draw(frame)
     d2.rectangle((0, RUL_Y - ch / 2 - 40, W, RUL_Y + ch / 2 + 40), fill=(12, 12, 22))
@@ -461,16 +461,16 @@ def escena_ruleta(rec, esc, tl):
         d2.rectangle((cx - 3, RUL_Y - ch / 2 - 20, cx + 3, RUL_Y + ch / 2 + 20), fill=(220, 50, 50))
     else:  # la carta ganadora crece
         p = ease_back(ts / 0.45)
-        c = foto_carne(rec, esc["elegido"], 560)
-        pegar_escalado(frame, c, cx, RUL_Y + 40 * min(p, 1), (CARD_W / 560) + (1 - CARD_W / 560) * p)
+        c = foto_carne(rec, esc["elegido"], 540)
+        pegar_escalado(frame, c, cx, RUL_Y + 60 * min(p, 1), (CARD_W / 540) + (1 - CARD_W / 540) * p)
         if "_nom" not in esc:
             esc["_nom"] = caja_texto(esc["nombre"], 100, (30, 30, 42), (255, 201, 60), (30, 30, 42)).rotate(
                 -2, expand=True, resample=Image.BICUBIC)
-        pegar_escalado(frame, esc["_nom"], W / 2, RUL_Y + 510, ease_back((ts - 0.2) / 0.3))
+        pegar_escalado(frame, esc["_nom"], W / 2, RUL_Y + 580, ease_back((ts - 0.2) / 0.3))
         confeti(frame, ts, seed=7)
     if "_cab" not in esc:
         esc["_cab"] = caja_texto("TU VIDA SI FUERAS…", 84, (255, 255, 255), (220, 50, 50), (90, 10, 10))
-    pegar_escalado(frame, esc["_cab"], W / 2, RUL_Y - 450, ease_back(tl / 0.3))
+    pegar_escalado(frame, esc["_cab"], W / 2, RUL_Y - ch / 2 - 200, ease_back(tl / 0.3))
     return frame
 
 
