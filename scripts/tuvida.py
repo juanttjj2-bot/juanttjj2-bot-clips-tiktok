@@ -405,7 +405,7 @@ def foto_carne(rec, nombre, w):
 
 def secuencia_ruleta(rec, esc):
     caras = caras_ruleta(rec, esc)
-    rep = esc.get("vueltas", 4)
+    rep = esc.get("vueltas", 3)
     seq = caras * (rep + 1)
     esc["_meta"] = rep * len(caras) + caras.index(esc["elegido"])
     return seq
@@ -437,7 +437,6 @@ def escena_ruleta(rec, esc, tl):
         d2.rectangle((0, yy - 5, W, yy + 5), fill=(255, 201, 60))
     ts = tl - esc["stop"]
     pos = posicion_ruleta(esc, tl)
-    vel = (posicion_ruleta(esc, tl + 0.02) - pos) / 0.02 * PASO_CARTA
     tira = Image.new("RGBA", (W, ch + 60), (0, 0, 0, 0))
     k0 = int(pos) - 3
     for k in range(max(0, k0), min(len(seq), k0 + 8)):
@@ -447,19 +446,14 @@ def escena_ruleta(rec, esc, tl):
         if -CARD_W < x < W + CARD_W:
             c = foto_carne(rec, seq[k], CARD_W)
             tira.alpha_composite(c, (int(x - c.width / 2), int(30 + ch / 2 - c.height / 2)))
-    desenfoque = min(vel / 4000 * 10, 10)
-    if desenfoque > 0.6:
-        tira = tira.filter(ImageFilter.BoxBlur(desenfoque))
     if ts >= 0:
-        tira.putalpha(tira.getchannel("A").point(lambda v: int(v * (1 - 0.7 * ease_out(ts / 0.3)))))
+        tira.putalpha(tira.getchannel("A").point(lambda v: int(v * (1 - 0.25 * ease_out(ts / 0.3)))))
     frame.alpha_composite(tira, (0, int(RUL_Y - ch / 2 - 30)))
     # marca central
     for y0, sgn in ((RUL_Y - ch / 2 - 46, 1), (RUL_Y + ch / 2 + 46, -1)):
         d2.polygon([(cx - 40, y0 - sgn * 10), (cx + 40, y0 - sgn * 10), (cx, y0 + sgn * 52)], fill=(220, 50, 50),
                    outline=(255, 255, 255))
-    if ts < 0:
-        d2.rectangle((cx - 3, RUL_Y - ch / 2 - 20, cx + 3, RUL_Y + ch / 2 + 20), fill=(220, 50, 50))
-    else:  # la carta ganadora crece
+    if ts >= 0:  # la carta ganadora crece
         p = ease_back(ts / 0.45)
         c = foto_carne(rec, esc["elegido"], 540)
         pegar_escalado(frame, c, cx, RUL_Y + 60 * min(p, 1), (CARD_W / 540) + (1 - CARD_W / 540) * p)
