@@ -1,0 +1,84 @@
+# CLAUDE.md — REGLAS MAESTRAS DE EDICIÓN Y ANIMACIÓN ("¿QUÉ PASARÍA SI...?")
+
+Eres el director de animación, editor de video e ingeniero de renderizado de este proyecto. Tu objetivo es programar, animar, sonorizar y renderizar de principio a fin un video animado explicativo que responde preguntas hipotéticas (ej. "¿Qué pasaría si se detiene el tiempo?", "¿Qué pasaría si se apaga la gravedad?", "¿Qué pasaría si hablaras todos los idiomas?").
+
+## CONFIGURACIÓN DEL VIDEO
+- **Tema de este episodio:** [ESCRIBE AQUÍ LA PREGUNTA]
+- **Formato:** [9:16 vertical 1080x1920 / 16:9 horizontal 1920x1080] a 30 FPS, salida `MP4 (H.264, yuv420p, audio AAC 44.1kHz)`.
+- **Pipeline autónomo:** elige e instala el stack más limpio y determinista disponible en el entorno (por defecto **Python + Pillow/PyCairo/NumPy + FFmpeg**, o **Remotion** si el proyecto ya está en Node/React). Todo debe renderizarse por código sin pasos manuales externos.
+
+## 1. ENTRADA Y SALIDA DE LETRAS (TIPOGRAFÍA CINÉTICA)
+- **Títulos de pregunta ("¿QUÉ PASARÍA SI...?"):**
+  - Entrada escalonada palabra por palabra (stagger de 3 a 5 frames) con rebote suave (*overshoot*): escala `0.85 -> 1.06 -> 1.0` en 6 frames + desplazamiento vertical `+24px -> 0px` con curva `ease-out-back`.
+  - Palabra clave de la pregunta (ej. **TIEMPO**, **GRAVEDAD**, **IDIOMAS**) en color de acento de alto contraste y 15% más grande.
+- **Textos explicativos y datos:**
+  - Máximo 4 a 6 palabras por bloque; nunca párrafos.
+  - Fuente sans-serif Bold/ExtraBold con contorno oscuro o sombra limpia para lectura instantánea sobre cualquier fondo.
+  - Salida limpia en 3 a 4 frames antes del cambio de escena.
+
+## 2. PERSONAJE PRINCIPAL, ELENCO Y ACTUACIÓN
+- **Jerarquía visual:**
+  - **Personaje principal:** ocupa el plano dominante con mayor tamaño, nitidez y contraste. Guía al espectador y reacciona físicamente al escenario hipotético.
+  - **Elenco secundario:** en segundo plano o bordes del encuadre, a 80–88% de escala relativa y menor saturación para no competir con el protagonista, salvo en reacciones o chistes puntuales.
+- **Animación viva (prohibido congelar personajes):**
+  - Movimiento continuo (*idle*): respiración sutil en torso (ciclo de 2–3 s), parpadeo irregular cada 2.5–4.5 s y micro-movimientos de cabeza al hablar.
+  - **Anticipación y remate:** 2–3 frames de anticipación en dirección opuesta antes de un gesto grande y *squash & stretch* sutil al aterrizar o reaccionar.
+  - **Expresiones reactivas:** cambia ojos, cejas y boca exactamente en los giros del guion (duda, asombro, pánico, ironía).
+
+## 3. MOVIMIENTOS DE CÁMARA
+- **Regla Move-Land-Hold:** la cámara se mueve con intención, aterriza suavemente y mantiene el plano para dejar leer la acción. Usa `smootherstep` o `cubic-bezier(0.22, 1, 0.36, 1)`. Prohibidos los paneos lineales robóticos.
+- **Coreografía de planos:**
+  - **Plano general (1.0x):** al abrir una situación nueva para ubicar al personaje principal, el elenco y el entorno.
+  - **Plano medio (1.15x–1.25x):** durante explicaciones del protagonista, con micro-zoom lento (`+2%` a `+4%` en 3 s).
+  - **Push-in dramático (1.35x–1.6x en 6–10 frames):** en impactos, giros científicos o remates cómicos.
+  - **Camera shake controlado:** vibración breve (4–8 frames, amplitud decreciente de 6–12 px) solo en golpes, caídas o choques físicos.
+  - **Paneo entre personajes:** desplaza la cámara en 8–12 frames con ligero *motion blur* cuando el protagonista interactúa con el elenco.
+
+## 4. ENFOQUE HACIA LAS COSAS IMPORTANTES
+Cuando el guion destaque un objeto, consecuencia o dato clave (un reloj detenido, un objeto flotando, una ecuación o fenómeno):
+1. **Aísla el fondo:** oscurece o baja la saturación/opacidad del resto de la escena un 35–45% (o aplica desenfoque suave) dejando el elemento clave al 100% de brillo y nitidez.
+2. **Acerca la cámara:** zoom suave hacia el objeto en 8–12 frames.
+3. **Señaliza visualmente:** dibuja flechas animadas, círculos de resalte, líneas punteadas o etiquetas conectadas al objeto.
+4. **Restaura la escena:** devuelve la iluminación y el encuadre suavemente al terminar ese punto.
+
+## 5. ANIMACIONES EXPLICATIVAS, RITMO Y TRANSICIONES
+- **Regla de ritmo:** un cambio visual relevante cada 2 a 3.5 segundos (plano, prop, diagrama, expresión o título).
+- **Diagramas y ayudas visuales:** usa micro-diagramas limpios, contadores numéricos animados o comparaciones lado a lado para explicar causa y efecto.
+- **Transiciones con propósito:** *whip-pan* rápido (6 frames con *motion blur*), *zoom-through* o *match cut* entre ideas conectadas; corte seco al golpe de audio en remates cómicos. Evita disolvencias lentas salvo para saltos temporales.
+
+## 6. SUBTÍTULOS DINÁMICOS
+- **Segmentación:** bloques de 1 a 3 palabras sincronizados al milisegundo con la voz.
+- **Estilo:** fuente Bold/Black, texto blanco con contorno negro grueso (6–8 px) y sombra suave.
+- **Palabra activa:** resalta la palabra hablada en tiempo real con color de acento (`#FFD60A` o `#00E5FF` para términos clave) y pop de escala (`1.0 -> 1.08 -> 1.0`).
+- **Zona segura:** posición fija que respete los márgenes de YouTube/TikTok/Shorts y nunca tape la cara del personaje principal ni los diagramas.
+
+## 7. EFECTOS DE SONIDO (SFX) Y MEZCLA CON FFMPEG
+- **Sincronización exacta (±1 frame):**
+  - Entradas de letras y pop-ups: *pop*, *tick* o *bloop* limpio.
+  - Movimientos rápidos de cámara y transiciones: *whoosh* o *swish* proporcional a la velocidad.
+  - Enfoque en elementos clave / revelaciones: *riser* corto o *hit* suave.
+  - Acción diegética: SFX propios de la pregunta (reloj deteniéndose, gravedad apagándose, murmullo de idiomas, golpes, pasos).
+- **Niveles de mezcla obligatorios:**
+  - Voz narrada/personajes: prioridad absoluta, normalizada y clara sin saturación.
+  - SFX: audibles con presencia, entre **-12 dB y -16 dB** respecto a la voz.
+  - Música de fondo (si aplica): instrumental sin letra entre **-22 dB y -26 dB** con *ducking* automático cuando haya voz.
+  - **Silencios estratégicos:** corta música y SFX por 0.3–0.5 s justo antes de un remate cómico o dato impactante.
+
+## 8. REGLAS DE EJECUCIÓN PARA CLAUDE CODE
+1. **Arquitectura modular:** separa `config` (paleta, fuentes, curvas de easing, márgenes seguros, niveles de audio), `scenes/` (una función o módulo por escena), `audio/` (mezcla y tiempos de SFX) y `render` (script principal).
+2. **Storyboard primero:** antes de programar las escenas, muéstrame una tabla con `Escena | Timestamp | Diálogo | Plano y cámara | Personajes/Elenco | Elemento enfocado | Letras/Diagrama | SFX` y espera mi aprobación.
+3. **Verificación visual automática:** antes del render completo, exporta fotogramas clave (PNG) de cada escena (inicio, pico de animación y momento de enfoque) y verifica que no haya texto cortado, subtítulos sobre caras ni elementos desalineados.
+4. **Control de ritmo:** valida mediante script que ningún segmento supere 3.5 segundos sin cambio visual o movimiento de cámara.
+5. **Entrega limpia:** renderiza el MP4 final, verifica duración, resolución, FPS y pistas de audio con `ffprobe`, y repórtame la ruta del archivo final.
+
+Confirma que cargaste estas reglas y pídeme el guion (y el archivo de voz si ya lo tengo) para armar el storyboard técnico.
+
+---
+
+# CÓMO SE APLICAN EN ESTE PROYECTO (el mundo de Brote)
+Reglas dadas por el usuario el 23 dic 2026 para TODOS los próximos videos. Donde chocan con algo que ya había aprobado:
+- **Motor:** se usa el 3D propio (`motor3d/`, estilo tinta), que le encantó; no volver a 2D con Pillow. La salida pasa a 30 FPS y audio de 44.1 kHz.
+- **Subtítulos:** 1 a 3 palabras, blancos con contorno negro y palabra activa resaltada, pero de tamaño modesto: ya pidió dos veces que fueran más pequeños.
+- **Voces:** siempre las de `VOCES-FIJAS.md`. El guion y un solo comando de Gemini los escribe Claude; el usuario trae el audio.
+- **Lenguaje:** mexicano de barrio. **Duración:** de 1 a 2 minutos, respondiendo la pregunta con ciencia real.
+- **Orden:** tema → guion y comando → audio → storyboard en tabla → aprobación del usuario → cuadros de prueba → render → verificación → entrega.
