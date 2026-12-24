@@ -8,8 +8,13 @@
 - Mediterráneo: se secó en gran parte hace 5.97–5.33 millones de años; se rellenó en 2 a 16 años (Univ. de Southampton, 2025).
 - Fosa Mesoamericana frente a Acapulco; máximo 6,669 m en toda la fosa, unos 5 km en la zona.
 
-**Conocimiento general, sin fuente abierta en esta sesión: confirmar antes de publicar**
-- Estrecho de Bering, unos 50 m; Titanic, unos 3,800 m; dorsal oceánica, unos 65,000 km; cables submarinos con casi todo el tráfico entre continentes; vapor en el aire, 8 a 10 días; reserva de oxígeno para miles de años; sal mesiniense de más de 1 km; la mayoría de los volcanes son submarinos.
+**Confirmado después, con fuente**
+- Titanic, unos 3,800 m; dorsal oceánica, más de 65,000 km (NOAA). Cables submarinos: 95–99 % del tráfico entre continentes.
+- Estrecho de Bering: profundidad media de 30 a 50 m, máxima de unos 90 m. El cruce caminando a los 20 minutos (−50 m) es aproximado.
+- Vapor de agua en el aire: 8 a 10 días (Hydrology and Earth System Sciences, 2017).
+- Oxígeno: sin fotosíntesis alcanzaría para miles de años o más (Phys.org, 2021).
+- Sal del Mediterráneo: de 1 a 2 km bajo el fondo (Springer, 2023).
+- Volcanes: cerca de tres cuartas partes de la actividad volcánica ocurre bajo el mar (NOAA Ocean Explorer).
 
 **Cálculo nuestro** (vaciado parejo, curva de profundidades del océano)
 - Nivel: 20 min −50 m; 1 h −160; 3 h −500; 6 h −1,000; 12 h −2,100; 15 h −2,700; 20 h −3,800; 23 h −4,900.
