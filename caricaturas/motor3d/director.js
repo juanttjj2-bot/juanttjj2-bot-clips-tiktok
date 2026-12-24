@@ -2,6 +2,7 @@
 import { THREE, V, C, lim, mez, paso } from './motor3d.js'
 import { REPARTO } from './reparto.js'
 import { abajo } from './poses.js'
+import { costado } from './toques.js'
 import { sientalo, asiento, enPiel, yema, cajas, medidas } from './contacto.js'
 export { enPiel, yema, cajas, medidas }
 export let T = 0; export const fijaT = t => T = t
@@ -29,9 +30,15 @@ export const sienta = { D: { en: V(-.13, .09, .32), giro: [0, -.2, 0] }, I: { en
 export const mejilla = q => ({ ...enCara(q), en: V(q * .20, 1.04, .22), d: V(-q * .12, .95, -.12), dedos: g4(.12, .15, .1), apoya: 1 })                                    // mano abierta sobre la mejilla
 export const regazo = (q, a) => br(V(q * .15, a.yc + a.rm + .035, a.L1 * .42), V(-q * .22, -.12, 1), V(-q, .05, 0), V(q * .9, -.3, -.9), { abre: .04, dedos: g4(.1, .15, .1), pulgar: [0, .25, .1, .1], apoya: 1, sinTorso: 1 })   // manos sobre los muslos
 export const baja = (A, b) => ({ ...b, en: b.en.clone().add(A.sube) })   // un gesto de pie, llevado al cuerpo sentado (pon lo hace solo si se le da el gesto directo)
-export const mezclaB = (a, b, k) => { if (k >= 1) return b; if (k <= 0) return a; const v = n => (a[n] || b[n]).clone().lerp(b[n], k), l = (x, y) => x.map((c, i) => Array.isArray(c) ? l(c, y[i]) : mez(c, y[i], k)); return { en: v('en'), d: v('d'), s: v('s'), codo: v('codo'), abre: mez(a.abre || 0, b.abre || 0, k), dedos: l(a.dedos, b.dedos), pulgar: l(a.pulgar, b.pulgar), sinTorso: b.sinTorso } }   // pasa de un gesto a otro
+export const mezclaB = (a, b, k) => { if (k >= 1) return b; if (k <= 0) return a; const v = n => (a[n] || b[n]).clone().lerp(b[n], k), l = (x, y) => x.map((c, i) => Array.isArray(c) ? l(c, y[i]) : mez(c, y[i], k)); return { en: v('en'), d: v('d'), s: v('s'), codo: v('codo'), abre: mez(a.abre || 0, b.abre || 0, k), dedos: l(a.dedos, b.dedos), pulgar: l(a.pulgar, b.pulgar), sinTorso: b.sinTorso, meta: b.meta || a.meta, km: b.meta ? k * (b.km ?? 1) : a.meta ? (1 - k) * (a.km ?? 1) : undefined } }   // pasa de un gesto a otro
 export const aprieta = (q, punta, d = V(-q * .10, -.62, .78)) => br(V(q * .12, .95, .36), d, V(-q * .9, .2, .3), V(q, -.7, -.2), { abre: .02, dedos: [[.10, .14, .10], pu, pu, pu], pulgar: [.9, -.1, .7, .8], punta })   // el indice en un boton: punta en el mundo
 export const toma = (q, c, r, h = .12) => br(V(q * .22, .9, .3), V(-q * .25, .12, .95), V(-q * .05, 1, 0), V(q * .35, -1, -.7), { abre: .02, dedos: g4(.2), pulgar: [.3, .1, .2, .2], vaso: { c, r, h } })   // rodea un vaso de centro c (mundo)
+// agarrar, y tocar a otro (los resuelve toques.js al final del cuadro).  P: el personaje que agarra;  gQ: su giro
+const lado = (g, x, z) => V(x, 0, z).applyAxisAngle(V(0, 1, 0), g)
+export const coge = (q, o, g = 0, { alto = .4, en = V(q * .22, .72, .36) } = {}) => br(en, V(-q * .12, -.12, 1), V(0, 1, .12), V(q * .9, -.8, -.6), { abre: .07, dedos: g4(.10, .15, .10), pulgar: [0, .30, .05, .05], sinTorso: 1, meta: () => costado(o, lado(g, q, .05), alto) })   // las dos manos a los lados de una cosa: D: coge(-1, X.cub, g), I: coge(1, X.cub, g)
+export const hombro = (q, M, l) => br(V(q * .30, 1.05, .30), V(q, -.10, -.15), V(0, .1, 1), V(q * .6, -1, -.4), { abre: .05, dedos: g4(.12, .18, .12), pulgar: [0, .3, .1, .1], meta: () => { const b = M.H['brazo' + l].getWorldPosition(V(0, 0, 0)), a = M.H['ante' + l].getWorldPosition(V(0, 0, 0)), e = M.G.getWorldScale(V(0, 0, 0)).x; return [b.lerp(a, .12).add(V(0, medidas(M).ante * e * 1.25, 0)), V(0, 1, 0)] } })   // la palma en el hombro del otro
+export const brazoDe = (q, M, l, g = 0) => br(V(q * .16, .95, .40), V(-q * .10, .25, 1), V(0, 1, -.2), V(q * .8, -1, -.3), { abre: .05, dedos: g4(.12, .18, .12), pulgar: [0, .3, .1, .1], sinTorso: 1, meta: () => { const b = M.H['brazo' + l].getWorldPosition(V(0, 0, 0)), a = M.H['ante' + l].getWorldPosition(V(0, 0, 0)), n = lado(g, q, -.35).normalize(); return [b.lerp(a, .55).addScaledVector(n, medidas(M).ante * M.G.getWorldScale(V(0, 0, 0)).x * 1.15), n] } })   // la mano en el brazo del otro (para quien es mas alto, en vez de hombro)
+export const chocala = (q, w, n) => br(V(q * .12, 1.15, .40), V(0, 1, .15), V(-q, 0, 0), V(q * .6, -1, -.3), { abre: .10, dedos: g4(.04, .06, .04), pulgar: [0, .35, .05, .05], suelta: 1, meta: () => [w, n] })   // choque de palmas: mismo punto w, normales opuestas
 // ---- caras
 export const K2 = (a, b) => [[a, b], [a, b]]
 export const EX = { feliz: { lid: [.12, .12], ceja: K2(.6, .05), boca: { abre: 0, risa: 1, lado: .1 } }, gozo: { lid: [.05, .05], pupila: 1.12, ceja: K2(1.1, .05), boca: { abre: .5, risa: 1.05, ancho: 1.05, lado: 0 } }, picaro: { lid: [.34, .14], ceja: [[-.25, -.14], [1.1, 0]], boca: { abre: 0, risa: .9, lado: .4 } }, susto: { lid: [0, 0], pupila: .58, ceja: K2(1.25, .16), sudor: 1, boca: { abre: .28, ancho: .7, risa: -.6, lado: 0 } },

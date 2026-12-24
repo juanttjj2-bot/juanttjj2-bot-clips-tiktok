@@ -25,3 +25,10 @@ Las manos se detienen solas en la cara, el torso y los muslos; también en los m
 - Botón: `I: aprieta(1, punto)`, el punto en el mundo; la yema cae ahí. Hundir el botón y el punto a la vez.
 - Taza o vaso: `I: toma(1, centro, radio, alto)`; los dedos lo rodean.
 - Detector: `CHOCA.avisa = []` junta lo que aún traspasa (`mide: true` mide sin corregir). Muestra: `../contacto/prueba.js`.
+
+## Toques (`toques.js`)
+Segunda pasada al final de cada cuadro: `toques(Object.values(N), cosas, f, toma)`, con todo ya en su lugar. Compara cada mano con la malla real de los objetos y con el cuerpo de los demás, la saca y cierra los dedos hasta tocar.
+- Cargar algo con las dos manos: `D: coge(-1, cosa, g), I: coge(1, cosa, g)`; `g` es el giro del personaje.
+- Tocar a otro: `hombro(q, M, l)`, `brazoDe(q, M, l, g)` si es más alto, `chocala(q, punto, normal)` para el choque de palmas.
+- `cosa.userData.aire = 1` si no es sólida (agua, humo). `suelta: 1` en la pose para no cerrar los dedos.
+- Avisos en `CHOCA.avisa`: `traspasa`, `se enciman`, `cabezas encimadas`, `brinca`. Muestra: `../contacto/prueba2.js`. Necesita `three-mesh-bvh` junto a `three`.

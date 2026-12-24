@@ -97,7 +97,7 @@ export async function personaje(url, paleta = PALETA) {
         const b = H[`d${l}${i}${j}`]; b.quaternion.setFromAxisAngle(eje, a - .10); if (!j && R.abre) b.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(n0, lado * R.abre * (1.5 - i)))
       }
       brazo(en0); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) dobla(i, j, R.dedos[i][j]); dobla(4, 0, R.pulgar || [0, 0, 0, 0])
-      G.updateMatrixWorld(true); resuelve(N, l, P, { ...R, en0 }, brazo, dobla)
+      const ang = R.dedos.map(d => [...d]), guarda = (i, j, x) => { if (i < 4) ang[i][j] = x; dobla(i, j, x) }, fin = { R: { ...R, en0 }, brazo, dobla, ang, en: null }; (N.toca ||= {})[l] = fin; G.updateMatrixWorld(true); resuelve(N, l, P, { ...R, en0, fin }, brazo, guarda)
     }
     dibujaCara(P.cara || {}); G.updateMatrixWorld(true)
   }
