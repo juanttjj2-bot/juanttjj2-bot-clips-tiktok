@@ -1,0 +1,42 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si toda el agua del mundo fuera Coca-Cola?
+2. BROTE (eufórico): ¡A huevo! ¡Me voy a echar un clavado al mar!
+3. DOÑA TUNA (regañona): ¡Salte de ahí, menso, que vas a quedar como paleta!
+4. NARRADORA (ágil): Primer día: pura fiesta. Pero tomar dos litros son cincuenta cucharaditas de azúcar.
+5. VALE (asqueada): Y báñate con eso. Ya traigo a todas las hormigas de la colonia.
+6. BROTE (preocupado): Oigan, ¿y el agua que traigo adentro?
+7. PROFE FOCO (alarmado): ¡Si esa también cambia, no acabas ni la frase!
+8. NARRADORA (seria, rápida): Segundo día: los peces se quedan sin oxígeno, y el ácido se come los corales.
+9. BROTE (débil, asustado): ¿Y a mí por qué se me caen las hojas?
+10. DOÑA TUNA (apenada, gruñona): Porque te regué, chamaco. El azúcar no te da agua, ¡te la chupa!
+11. NARRADORA (seria): Y sin plantas no hay maíz. Y sin maíz, no hay tortillas.
+12. VALE (resignada): No, pues ahora sí, ya valió.
+13. PROFE FOCO (muy alarmado): ¡Y falta lo peor, el gas! ¡Ese mar trae más gas que todo el aire del planeta!
+14. BROTE (incrédulo): ¿O sea que nos va a acabar un eructo?
+15. PROFE FOCO (gritando): ¡Un eructo mundial! ¡Y nos deja sin aire!
+16. VALE (traviesa): ¿Y si le aviento una pastilla de menta?
+17. DOÑA TUNA (gritando, asustada): ¡Ni se te ocurra, mija!
+18. NARRADORA (misteriosa): Pero pasa algo rarísimo. Cuando el sol calienta ese mar, el azúcar no sube. Solo sube el agua.
+19. BROTE (con esperanza): Entonces, ¿las nubes no son de refresco?
+20. PROFE FOCO (emocionado): ¡Son de agua! ¡Vuelve a llover agua!
+21. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? Un día de fiesta, y adiós a casi todo. Hasta que la lluvia, gota a gota, nos regrese lo más chido del mundo: un vaso de agua.
+22. DOÑA TUNA (firme): Y ciérrale a la llave, que no es gratis.
+23. BROTE (apurado, y se corta de golpe a mitad de la última palabra): Suscríbete, güey, que ya me anda del ba
