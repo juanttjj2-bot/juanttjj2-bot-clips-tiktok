@@ -1,0 +1,41 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si mañana ya no existieran los hombres?
+2. BROTE (aterrado y luego aliviado): ¡No manches! ¿Y yo qué? ¡Ah, no, yo soy planta!
+3. NARRADORA (ágil): Primer minuto: miles de camiones y aviones se quedan sin quién los maneje.
+4. VALE (gritando): ¡Frénale, Brote, que nadie va manejando!
+5. NARRADORA (misteriosa, rápida): Primera noche: se va la luz, y casi nadie sabe arreglarla.
+6. PROFE FOCO (alarmado): En Estados Unidos, noventa y seis de cada cien electricistas son hombres. ¡Noventa y seis!
+7. BROTE (desesperado): ¿Y mi celular, con qué lo cargo, güey?
+8. DOÑA TUNA (regañona): Con tus lágrimas, chillón. Pásame las pinzas.
+9. NARRADORA (seria, rápida): Primer mes: está de la fregada. Falta gas, falta comida, y sobra basura.
+10. VALE (decidida): Pues órale, a aprender. ¿Rojo con rojo?
+11. DOÑA TUNA (gritando, asustada): ¡Ese no, mija, ese no!
+12. NARRADORA (optimista): Pero aprenden. En unos años ya hay luz, hay camiones, y hay tacos.
+13. BROTE (feliz): ¿Ya ven? ¡Final feliz!
+14. PROFE FOCO (regañón): ¡Cuál feliz, chamaco! Sin hombres no hay bebés. En unos cien años, ya no queda nadie.
+15. BROTE (con miedo): ¿Nadie, nadie? ¿Ni quien me riegue?
+16. PROFE FOCO (emocionado, explicando rápido): ¡Tranquilo! Hay bancos con muestras congeladas, que aguantan décadas. Y como la mitad de esos bebés serían niños.
+17. VALE (sarcástica): O sea que los hombres regresan. Ni modo.
+18. PROFE FOCO (asombrado): ¡Y hay más! En Japón, en dos mil cuatro, nació en un laboratorio una ratona con dos mamás y sin papá.
+19. BROTE (espantado): ¿Dos mamás? ¡Doble chancla!
+20. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? El mundo se apaga, aprende, y vuelve a prender. Porque nadie nace sabiendo, y nadie sale sobrando.
+21. DOÑA TUNA (firme): Y el que ensucia, lava. Eso no cambia.
+22. BROTE (suplicando, y se corta de golpe a mitad de la última palabra): Suscríbete, güey, que ahí viene la chan

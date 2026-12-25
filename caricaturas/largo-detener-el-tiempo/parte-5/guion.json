@@ -1,0 +1,262 @@
+{
+ "titulo": "Parte 5: cincuenta y dos años",
+ "formato": "16:9",
+ "cola": 0.7,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "El primer mes gritas. El segundo, lloras. El tercero, le cuentas chistes al profe, y te enojas porque no se ríe.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "02",
+   "quien": "NICO",
+   "texto": "¿Qué le dijo un pez a otro pez? Nada. ¿Entiende? Nada.",
+   "dur": 2,
+   "pausa": 0.8
+  },
+  {
+   "id": "03",
+   "quien": "NARRADOR",
+   "texto": "En un mundo en silencio total, lo único que escuchas es tu propio corazón. Y cada latido te recuerda lo mismo: el único que sigue gastando tiempo eres tú.",
+   "dur": 2,
+   "pausa": 0.3
+  },
+  {
+   "id": "04",
+   "quien": "NARRADOR",
+   "texto": "Entonces recuerdas la biblioteca. Dos mil libros, y ninguno explica cómo funciona un reloj mágico. Vas a tener que aprenderlo tú. Lo desarmas pieza por pieza.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "05",
+   "quien": "NARRADOR",
+   "texto": "Diez años. Ya sabes para qué sirve cada engranaje. Veinte años. Fabricas un resorte nuevo, y se rompe. Treinta años. Fabricas otro, y se rompe también.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "06",
+   "quien": "NARRADOR",
+   "texto": "Cada noche le cuentas tu día a Lola. Ella nunca contesta. Pero tú le guardas el sitio, por si acaso.",
+   "dur": 2,
+   "pausa": 0.6
+  },
+  {
+   "id": "07",
+   "quien": "NARRADOR",
+   "texto": "Cuarenta años. Cincuenta. Te tiemblan las manos. Y una tarde, que en realidad es la misma tarde de siempre, colocas la última pieza.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "08",
+   "quien": "NICO ANCIANO",
+   "texto": "Por favor. Solo quiero que alguien me diga hola.",
+   "dur": 2,
+   "pausa": 0.7
+  },
+  {
+   "id": "09",
+   "quien": "NARRADOR",
+   "texto": "Clic.",
+   "dur": 2,
+   "pausa": 0.6
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "La mosca sale volando. El reloj de la pared hace tic. Y Lola, por fin, se come su bocado de pastel. Para ella ha pasado un segundo. Para ti, cincuenta y dos años.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "11",
+   "quien": "LOLA",
+   "texto": "Disculpe, señor... ¿por qué lleva puesta la ropa de Nico?",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "triste"
+  ],
+  [
+   "04",
+   "misterio"
+  ],
+  [
+   "06",
+   "triste"
+  ],
+  [
+   "07",
+   "misterio"
+  ],
+  [
+   "09",
+   "emocion"
+  ],
+  [
+   "11",
+   "traviesa"
+  ]
+ ],
+ "efectos": [
+  [
+   "whoosh",
+   "01",
+   -0.1,
+   0.2
+  ],
+  [
+   "golpe",
+   "01@segundo",
+   0,
+   0.3
+  ],
+  [
+   "pop",
+   "01@chistes",
+   0,
+   0.3
+  ],
+  [
+   "latido",
+   "03",
+   0.2,
+   0.9
+  ],
+  [
+   "latido",
+   "03@corazón",
+   0,
+   0.9
+  ],
+  [
+   "latido",
+   "03@latido",
+   0.4,
+   0.8
+  ],
+  [
+   "golpe",
+   "04@reloj",
+   0,
+   0.3
+  ],
+  [
+   "engranajes",
+   "04@desarmas",
+   0,
+   0.7
+  ],
+  [
+   "engranajes",
+   "05",
+   0.4,
+   0.5
+  ],
+  [
+   "campana",
+   "05@diez",
+   0,
+   0.4
+  ],
+  [
+   "campana",
+   "05@veinte",
+   0,
+   0.4
+  ],
+  [
+   "resorte-roto",
+   "05@rompe",
+   0,
+   0.8
+  ],
+  [
+   "campana",
+   "05@treinta",
+   0,
+   0.4
+  ],
+  [
+   "resorte-roto",
+   "05@también",
+   -0.4,
+   0.8
+  ],
+  [
+   "whoosh",
+   "06",
+   -0.1,
+   0.2
+  ],
+  [
+   "campana",
+   "07@cuarenta",
+   0,
+   0.4
+  ],
+  [
+   "campana",
+   "07@cincuenta",
+   0,
+   0.4
+  ],
+  [
+   "engranajes",
+   "07@colocas",
+   0,
+   0.6
+  ],
+  [
+   "clic",
+   "09@clic",
+   0,
+   1
+  ],
+  [
+   "descongelar",
+   "09@clic",
+   0.05,
+   0.9
+  ],
+  [
+   "mosca",
+   "10",
+   0,
+   0.5
+  ],
+  [
+   "tic",
+   "10@tic",
+   0,
+   1
+  ],
+  [
+   "pop",
+   "10@come",
+   0.2,
+   0.5
+  ],
+  [
+   "golpe",
+   "10@cincuenta",
+   0,
+   0.6
+  ],
+  [
+   "whoosh",
+   "11",
+   -0.1,
+   0.3
+  ]
+ ]
+}

@@ -1,0 +1,143 @@
+Genera un solo audio en español MEXICANO con 8 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de unos 6 minutos. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números de línea ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+- DON CHON: usa siempre la voz «Alnilam». Señor de la época de la Revolución, bigotón, galán anticuado y muy confiado.
+- UGA: usa siempre la voz «Fenrir». Cavernícola joven, ronco, emocionado por todo.
+- ABUELA: usa siempre la voz «Sulafat». Viejita dulce y calientita, con carácter, de las que regañan con cariño.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si todas las personas que han existido volvieran hoy?
+2. NARRADORA (tranquila): Todas. Tu bisabuelo, Cleopatra, y el cavernícola que rayaba las paredes.
+3. BROTE (emocionado): Profe, ¿neta esta máquina regresa a la gente?
+4. PROFE FOCO (nervioso): ¡A una sola persona, chamaco! ¡Y ni la he probado!
+5. BROTE (con ternura): Yo nomás quiero ver a mi abuelita. Cinco minutitos.
+6. PROFE FOCO (alarmado): ¡No recargues el codo ahí, animal!
+7. BROTE (asustado): Profe, aquí dice: regresar a todos.
+8. NARRADORA (seca): Y así, por un codo, valió todo.
+9. NARRADORA (ágil): Primero, las cuentas. Desde que hay humanos han nacido unos ciento diecisiete mil millones.
+10. NARRADORA (con humor seco): De esos, hoy quedamos como ocho mil millones. Los demás ya colgaron los tenis.
+11. BROTE (confundido): ¿Y eso cuántos me tocan a mí?
+12. NARRADORA (rápida): Como trece. A ti solito.
+13. BROTE (gritando): ¡Trece! ¡Si en mi casa ni cabemos los que somos!
+14. VALE (sin emoción): Brote, hay un señor con armadura en mi baño.
+15. BROTE (apurado): ¡Dile que le jale!
+16. NARRADORA (intrigante): Primera bronca: ¿dónde metes a tanta gente?
+17. PROFE FOCO (emocionado, explicando rápido): ¡Parados y bien apretados, como en el Metro, caben todos en Puebla!
+18. BROTE (incrédulo): ¿Toda la humanidad? ¿En Puebla?
+19. PROFE FOCO (orgulloso): ¡Toda! ¡De la primera a la última persona!
+20. VALE (seca): Pobres poblanos.
+21. PROFE FOCO (explicando rápido): Pero si los repartes por todo el planeta, no queda ni un lugar vacío.
+22. NARRADORA (ágil): El Sahara, la selva y hasta la Antártida quedarían tan llenos como el Estado de México.
+23. BROTE (horrorizado): ¡No! ¡Todo el mundo es Ecatepec!
+24. NARRADORA (rápida): Segunda bronca: nadie se entiende.
+25. BROTE (amable): Buenas, jefe. ¿No ha visto a mi abuelita? Es chaparrita, de lentes.
+26. UGA (emocionado): ¡Uga! ¡Uga buga!
+27. BROTE (resignado): Este ya venía de fiesta.
+28. PROFE FOCO (regañón): ¡Respete! ¡Es su tatara, tatara, tatarabuelo!
+29. NARRADORA (tranquila): Casi la mitad de los que han existido nació antes de Cristo.
+30. NARRADORA (ágil): El español ni existía. Oirías miles de lenguas que ya nadie recuerda.
+31. PROFE FOCO (emocionado): ¡Imagínese! ¡Podríamos preguntarles cómo levantaron las pirámides!
+32. UGA (muy serio, como dando una explicación): Uga, uga. Buga.
+33. PROFE FOCO (tomando nota, rápido): Ajá. Ajá. No le entendí ni madres.
+34. BROTE (sorprendido): ¿O sea que ni con traductor?
+35. VALE (sarcástica): Menso, si no entiendes ni a tu maestra de inglés.
+36. NARRADORA (cálida, más despacio): Y hay algo que casi nadie se imagina. Durante casi toda la historia, cerca de la mitad de los niños no llegó a grande.
+37. NARRADORA (cálida): Así que miles de millones de los que vuelven serían niños.
+38. BROTE (conmovido, en voz baja): Órale. Entonces hay un buen de chavitos buscando a su mamá.
+39. VALE (seria, suave): Pues ayúdales, güey. Ya que hiciste el desmadre.
+40. BROTE (gritando muy fuerte): ¡Abuelita! ¡Abue!
+41. NARRADORA (con humor seco): Y voltearon miles de millones de abuelitas.
+42. BROTE (derrotado): Ay, no manches.
+43. PROFE FOCO (haciendo cuentas, rápido): Si saludas a una persona por segundo, sin dormir y sin ir al baño, acabas en tres mil cuatrocientos años.
+44. VALE (sarcástica): Pues vete apurando, mijo.
+45. NARRADORA (rápida): Tercera bronca: todos traen hambre. Hambre de siglos.
+46. DOÑA TUNA (enojada, gritando): ¡A ver, fórmense! ¡Un taco por persona, y sin meterse!
+47. UGA (con la boca llena, feliz): ¡Uga, uga, uga!
+48. DOÑA TUNA (indignada): ¡Que uno, dije! ¡Ese ya lleva catorce!
+49. PROFE FOCO (alarmado, rápido): Si repartes toda la comida que hay hoy, le tocan unas tres tortillas al día a cada quien.
+50. BROTE (esperanzado): ¿Tres? ¿Con guisado?
+51. PROFE FOCO (seco): Solas.
+52. BROTE (dramático): ¡Mándelos de regreso!
+53. NARRADORA (seria): ¿Y las reservas de grano de todo el planeta? Ni dos semanas.
+54. DON CHON (galán, confiado): Qué chula sigues, Tunita. ¿Me extrañaste?
+55. DOÑA TUNA (impactada): ¡Ay, Diosito! ¿Chon?
+56. DON CHON (ofendido): ¿Y ese señor que está en mi sillón quién es?
+57. DOÑA TUNA (nerviosa): Mi segundo marido. Y el de atrás es el tercero.
+58. VALE (divertida): Esto está mejor que la novela.
+59. DON CHON (muy digno): Pues yo quiero mi casa. ¡Aquí traigo mis papeles!
+60. NARRADORA (con humor seco): Y ojo: la ley mexicana dice que si te declaran ausente y luego apareces, recuperas tus bienes.
+61. NARRADORA (ágil): Ahora imagina a ciento nueve mil millones de ausentes haciendo fila en el juzgado.
+62. BROTE (harto): ¡Y no hay sistema, güey!
+63. NARRADORA (intrigante): ¿Y quién manda? Porque también volvieron todos los reyes, los emperadores y los dictadores. Juntos.
+64. DON CHON (gritando con orgullo): ¡Que viva la Revolución, hijos de la tostada!
+65. BROTE (confundido): Don Chon, esa ya acabó.
+66. DON CHON (sorprendido): ¡Ah, caray! ¿Y quién ganó?
+67. VALE (seca): Seguimos checando.
+68. NARRADORA (ágil): Y si hubiera una votación, los que hoy estamos aquí seríamos apenas siete de cada cien.
+69. PROFE FOCO (alarmado): ¡Perderíamos todas las elecciones, contra gente que nunca ha visto un foco!
+70. UGA (maravillado): ¡Oooh! ¡Uga!
+71. PROFE FOCO (nervioso): ¡No me agarre la cabeza, señor, que está caliente!
+72. NARRADORA (rápida): Cuarta bronca. Y esta huele.
+73. UGA (con mucho esfuerzo): ¡Ugaaa!
+74. DOÑA TUNA (furiosa): ¡En mis macetas no, cochino!
+75. PROFE FOCO (rápido, asqueado): Con tanta gente, el planeta haría quince millones de toneladas de popó al día.
+76. BROTE (asqueado): ¿Y eso cuánto es, profe?
+77. PROFE FOCO (dramático): Más de dos pirámides de Egipto. ¡Diarias!
+78. VALE (seca): Y el faraón, feliz.
+79. NARRADORA (seria, intrigante): Quinta bronca, y es la peor. No vienen solos.
+80. PROFE FOCO (grave): Si regresan con lo que traían, regresa la viruela. ¡La única enfermedad humana que hemos borrado del mapa!
+81. NARRADORA (seria): Solo en el siglo veinte se llevó a unos trescientos millones de personas.
+82. BROTE (nervioso): Pero hay vacuna, ¿no?
+83. PROFE FOCO (preocupado): La dejaron de poner hace más de cuarenta años.
+84. BROTE (asustado): Ya valimos.
+85. NARRADORA (ágil): Y al revés también. Para ellos, tu simple gripa sería una enfermedad desconocida.
+86. UGA (estornuda y se queja): ¡Achú! Uga.
+87. BROTE (apenado): Perdón, carnal.
+88. VALE (seria): Brote, ya estuvo. Apaga la máquina.
+89. BROTE (desesperado): ¡No! ¡Todavía no la encuentro!
+90. NARRADORA (cálida, más despacio): Porque entre ciento diecisiete mil millones, Brote buscaba a una sola.
+91. ABUELA (dulce): ¿Y tú por qué andas tan flaco, mijo?
+92. BROTE (con la voz quebrada): ¿Abue?
+93. ABUELA (cariñosa): Ven para acá, mi retoño.
+94. BROTE (llorando): Te extrañé un chingo.
+95. ABUELA (regañando con cariño): ¡Esa boquita!
+96. BROTE (entre risa y llanto): No sabes, abue. Ya hay internet, fui al espacio y reprobé matemáticas.
+97. ABUELA (seria): Lo de matemáticas sí me lo contaron.
+98. BROTE (entre lágrimas): Profe, ¿se puede quedar?
+99. PROFE FOCO (suave): No, muchacho. Nadie puede. Cuando el cerebro se queda sin oxígeno, en minutos empieza a dañarse. Y eso no tiene reversa.
+100. VALE (curiosa): ¿Pero a poco nadie ha regresado nunca?
+101. PROFE FOCO (emocionado): ¡Casi! En mil novecientos noventa y nueve, una doctora quedó atrapada bajo el hielo, en Noruega.
+102. PROFE FOCO (intrigante, rápido): Su cuerpo bajó a menos de catorce grados. Su corazón estuvo parado durante horas.
+103. BROTE (asombrado): ¿Y qué pasó?
+104. PROFE FOCO (triunfal): ¡La calentaron poco a poco, y volvió! El frío protegió su cerebro.
+105. NARRADORA (tranquila): Los doctores tienen un dicho: nadie se ha ido hasta que está calientito y se ha ido.
+106. BROTE (triste): Pero mi abue no se fue en el hielo.
+107. ABUELA (tierna, muy tranquila): Ay, mijo. ¿Y quién te dijo que me fui?
+108. NARRADORA (cálida, con asombro): Aquí viene lo más loco. Tus átomos no son nuevos. Ya fueron estrella, mar, dinosaurio, y también otras personas.
+109. NARRADORA (cálida): Es casi seguro que hoy respiraste átomos que también respiró Cleopatra.
+110. BROTE (asombrado, en voz baja): ¿O sea que mi abue anda en el aire?
+111. ABUELA (dulce): En el aire, en la tierra, y en esa hojita que traes en la cabeza.
+112. BROTE (conmovido): Gracias, abue.
+113. ABUELA (con autoridad cariñosa): Ándale, aprieta ese botón. Y come bien.
+114. BROTE (respirando hondo): Adiós, abue.
+115. NARRADORA (clara, con energía): Entonces, ¿qué pasaría? Cabrían todos, pero no habría comida, ni baños, ni quién los entendiera.
+116. NARRADORA (cálida): Y además, no hace falta que regresen. Una parte de ellos ya está en ti.
+117. VALE (suave, sarcástica): ¿Estás llorando, güey?
+118. BROTE (sorbiendo la nariz): Se me metió Cleopatra en el ojo.
+119. DON CHON (confundido): Oigan, ¿y a mí quién me regresa?
+120. DOÑA TUNA (gritando): ¡Brote! ¡Se te olvidó uno!
+121. NARRADORA (rápida y divertida): Suscríbete, güey. Y si tuvieras cinco minutitos, cuéntame en los comentarios: ¿a quién traerías?

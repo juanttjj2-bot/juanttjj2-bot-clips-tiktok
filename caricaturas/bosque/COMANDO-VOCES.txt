@@ -1,0 +1,219 @@
+Genera el audio en español MEXICANO con 5 voces distintas. Es una animación de comedia, aventura y ciencia para jóvenes y adultos, muy dinámica, de unos 12 minutos. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+ENTREGA
+- Dos archivos WAV, cada uno de 30 MB como máximo:
+  - bosque_parte1.wav: líneas 1 a 94.
+  - bosque_parte2.wav: líneas 95 a 189.
+- Las voces deben sonar idénticas en los dos archivos.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di el caló tal como está escrito, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos. Que se entienda cada palabra. En las líneas que dicen «despacio», «suave» o «bajito», baja el ritmo y deja sentir la emoción.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Los aullidos y gruñidos los hace la misma voz de BROTE, como un chavo imitando a un lobo, no como un animal real.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 189.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de «con los ANIMALES» y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana, ni calmada, ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, impactante, como tráiler de película): ¿QUÉ PASARÍA si te CRIARAS... con los ANIMALES del BOSQUE?
+2. NARRADORA (firme, directa): Podrías sobrevivir. Pero el bosque te cobra tres cosas: tu cuerpo, tus palabras, y una tercera que ya nadie te regresa.
+3. NARRADORA (intrigante): Y no es puro cuento. Un señor dijo que vivió doce años entre lobos. Lo rescataron... y él se quería regresar.
+4. BROTE (incrédulo): ¿Regresar con los lobos? ¿Pues qué le hicieron acá?
+5. NARRADORA (misteriosa): Eso te lo digo al final. Porque primero te toca a ti.
+6. PROFE FOCO (orgulloso): ¡Mi simulador! ¡Diecinueve años en el bosque, en diez minutos! ¡Ponte el casco!
+7. BROTE (desconfiado): ¿Y esto ya lo probó alguien?
+8. PROFE FOCO (rápido, evasivo): ¡Tú! ¡Ahorita!
+9. NARRADORA (ágil): Día uno. Tienes ocho meses. Estás en un picnic en la Sierra Madre, y te cuida Doña Tuna.
+10. DOÑA TUNA (muy segura): Yo se los cuido. ¿Qué puede pasar?
+11. NARRADORA (seca): Doña Tuna voltea tres segundos. Por un chisme.
+12. DOÑA TUNA (emocionada, en secreto): ¿Con el compadre? ¡No me digas!
+13. NARRADORA (rápida): Y tu carriola agarra camino.
+14. BROTE (gritando): ¡Doña! ¡Doña! ¡Esta cosa no tiene freno!
+15. NARRADORA (con humor seco): Eso es lo que piensas. Lo que sale de tu boca es esto.
+16. BROTE (como bebé, sin ganas): Agú.
+17. NARRADORA (tranquila): Caes en medio del bosque. Tú, tu cobija roja... y nadie más.
+18. BROTE (tratando de calmarse): Bueno. Un bebé solo aguanta. ¿No?
+19. PROFE FOCO (regañón): ¡No! ¡Sin leche y sin calor, un bebé dura muy pocos días!
+20. PROFE FOCO (acelerado): ¡Y en frío es peor! ¡Los niños pierden calor más rápido que los adultos!
+21. VALE (seca): O sea que ya perdiste.
+22. NARRADORA (seca): Fin del juego. Duraste dos noches.
+23. BROTE (indignado): ¡Ni siquiera me dieron chance!
+24. NARRADORA (intrigante): Entonces necesitas algo que casi nunca pasa. Que alguien del bosque te adopte.
+25. BROTE (escéptico): Ajá. Un animal con dientes me va a cambiar el pañal.
+26. PROFE FOCO (emocionado): ¡Pues ha pasado! ¡No con humanos, pero ha pasado!
+27. PROFE FOCO (contando rápido): ¡En Kenia, una leona adoptó a una cría de antílope! ¡Y luego a otra! ¡Lo hizo varias veces!
+28. VALE (sorprendida): ¿A su propia comida?
+29. PROFE FOCO (bajando la voz): Una explicación es la oxitocina. La hormona que hace que una madre quiera a su cría... a veces apunta mal.
+30. BROTE (con esperanza): O sea que necesito una mamá... con mala puntería.
+31. NARRADORA (más despacio): Segundo intento. Es de noche. Algo se acerca y huele tu cobija.
+32. BROTE (susurrando, aterrado): No me coma. Soy pura agua.
+33. NARRADORA (con suspenso): Es una loba mexicana. Abre el hocico...
+34. NARRADORA (suave): Y te lame la cara.
+35. BROTE (con asco y alivio): Ay, güey. Huele a caño. Pero gracias.
+36. VALE (leyendo): Oiga, Profe. Aquí dice que el lobo mexicano casi desapareció.
+37. PROFE FOCO (serio): Todos los que quedan vienen de siete. ¡Siete lobos! En la sierra de Chihuahua hay unas cuantas decenas.
+38. NARRADORA (ágil): Ya tienes mamá. Ahora falta desayunar.
+39. PROFE FOCO (explicando rápido): ¡Leche de perra, que es prima hermana de la loba! ¡El doble de grasa que la leche humana! ¡Y unas siete veces más proteína!
+40. BROTE (presumido): O sea que voy a salir bien mamado.
+41. VALE (seca): Vas a salir con diarrea.
+42. NARRADORA (seca): Y el restaurante cierra pronto. A las siete u ocho semanas, los lobitos ya comen carne.
+43. NARRADORA (con humor seco): Tú a esa edad no sabes ni sentarte.
+44. BROTE (confundido): ¿Y entonces qué ceno?
+45. NARRADORA (tranquila): Lo mismo que tus hermanos. Mamá se come el venado, regresa a la cueva... y lo vomita calientito.
+46. BROTE (muy serio): Quiero hablar con el gerente.
+47. VALE (sarcástica): Es comida de mamá. Te la acabas.
+48. NARRADORA (ágil): Año uno. Tu hermano lobo ya casi tiene tamaño de adulto. Tú apenas te sueltas a caminar.
+49. PROFE FOCO (acelerado): ¡Un lobo puede dejar su casa desde los nueve meses! ¡El humano es otra cosa!
+50. PROFE FOCO (contando con gusto): ¡En pueblos cazadores, un hijo come más de lo que consigue hasta los veinte años!
+51. BROTE (cínico): Yo tengo dieciocho. Todavía me quedan dos.
+52. DOÑA TUNA (desde lejos, regañona): ¡A ti te faltan como cuarenta!
+53. NARRADORA (cálida): Y aquí viene lo primero que el bosque sí te da. Una familia.
+54. BROTE (echando pecho): Y yo voy a ser el alfa.
+55. PROFE FOCO (harto): ¡Ese cuento ya se cayó! ¡Lo tumbó el mismo científico que lo hizo famoso!
+56. PROFE FOCO (más tranquilo): David Mech. Estudió lobos en libertad y vio que la manada no es una pandilla con jefe. Son papá, mamá y los hijos.
+57. VALE (seca): O sea que el macho alfa es... un papá.
+58. BROTE (decepcionado): ¿Y todos esos del gimnasio?
+59. VALE (muy seca): Solteros.
+60. NARRADORA (intrigante): Año tres. Una noche se escucha algo raro. Viene de muy lejos, del valle.
+61. DOÑA TUNA (gritando muy lejos, con eco): ¡Brooote! ¡Ya está la comidaaa!
+62. NARRADORA (bajito): Los lobos levantan las orejas. Tú también. No sabes qué animal hace eso.
+63. NARRADORA (misteriosa): Guárdate ese sonido. Porque ahora el bosque empieza a cobrar.
+64. NARRADORA (firme): Primer cobro: tu cuerpo.
+65. NARRADORA (ágil): Año cinco. Las plantas de tus pies ya parecen llanta.
+66. PROFE FOCO (emocionado): ¡Lo midieron en Kenia! ¡Quien vive descalzo tiene el callo como treinta por ciento más grueso! ¡Y siente el suelo igual!
+67. NARRADORA (tranquila): El señor de los lobos contaba que patear una piedra era como patear un balón.
+68. BROTE (adolorido, saltando): ¡Ay! ¡No! ¡A mí todavía me falta callo!
+69. NARRADORA (intrigante): Luego se te despierta la nariz.
+70. PROFE FOCO (rápido): ¡En Berkeley pusieron a treinta y dos personas a gatas, con los ojos tapados, a seguir un rastro de chocolate!
+71. VALE (incrédula): ¿En la universidad?
+72. PROFE FOCO (orgulloso): ¡Dos de cada tres llegaron al final! ¡Olfateando en zigzag, como perros! ¡Y con unos días de práctica, al doble de velocidad!
+73. BROTE (olfateando): Huelo... venado. Huelo lluvia. Huelo... ¿quién fue?
+74. VALE (seca): Fuiste tú.
+75. NARRADORA (ágil): Año siete. Sales de cacería. Un lobo solo casi nunca puede con un venado grande.
+76. PROFE FOCO (dando el dato): ¡En Yellowstone, un lobo solo tumba a un alce adulto dos de cada cien veces! ¡Por eso cazan en familia!
+77. BROTE (jadeando): ¿Y yo cuántas de cada cien?
+78. NARRADORA (seca): Tú traes dientes de leche.
+79. BROTE (chimuelo, digno): Se me cayó uno ayer.
+80. NARRADORA (rápida): Al final consiguen carne. Cruda. Con pelo. Y con inquilinos.
+81. BROTE (masticando con asco): Esto se está moviendo.
+82. PROFE FOCO (serio): En Alemania encuestaron a más de quinientas personas que comían casi todo crudo. Los hombres bajaron casi diez kilos.
+83. PROFE FOCO (más serio): Y a tres de cada diez mujeres jóvenes se les descompuso o se les fue la regla. El cuerpo se puso en modo ahorro.
+84. VALE (pensativa): O sea que cocinar no es un lujo.
+85. PROFE FOCO (solemne): Hay quien piensa que el fuego nos hizo humanos. Más energía, menos masticar... y más cerebro.
+86. NARRADORA (intrigante): Y llega el invierno. Ese no perdona a nadie.
+87. BROTE (temblando): No siento los dedos. Ni los de los pies. Ni los del vecino.
+88. NARRADORA (cálida): Entonces la manada se te echa encima. Seis cobijas con pulgas.
+89. NARRADORA (más despacio): Suena a cuento. Pero en Rusia, en los noventa, un niño llamado Iván pasó dos años en la calle con una jauría.
+90. NARRADORA (suave): Él les conseguía comida. Ellos lo rodeaban para dormir. A veces, a treinta grados bajo cero.
+91. PROFE FOCO (conmovido): La policía tardó en acercarse. Los perros lo defendían.
+92. BROTE (conmovido): Eso no lo hace ni mi compadre.
+93. VALE (burlona): Tu compadre te debe trescientos pesos.
+94. DOÑA TUNA (mirando a la cámara, mandona): Y tú, el que está viendo: suscríbete. Que en el bosque no hay señal.
+95. NARRADORA (firme): Segundo cobro: tus palabras.
+96. NARRADORA (ágil): Año ocho. Quieres decir «mamá, tengo hambre». Y te sale esto.
+97. BROTE (aullando, y luego preocupado): ¡Auuuu! ... Oigan. Eso no fue lo que pensé.
+98. PROFE FOCO (explicando): ¡Un niño no nace hablando! ¡Copia lo que tiene enfrente! ¡Y tú tienes enfrente puro lobo!
+99. NARRADORA (intrigante): Hay un experimento que hoy nadie permitiría. En mil novecientos treinta y uno, un psicólogo metió a su casa a una chimpancé.
+100. PROFE FOCO (contando con ganas): ¡Winthrop Kellogg! ¡La crió con su propio bebé, como hermanos! ¡Pañales, besos y la misma cuchara! ¡Quería ver si la chimpancé se hacía humana!
+101. VALE (intrigada): ¿Y sí?
+102. NARRADORA (seca): A los nueve meses, el que pedía comida con gruñidos de chimpancé... era el niño.
+103. BROTE (en shock): ¡No mames!
+104. NARRADORA (seca): Se acabó el experimento.
+105. BROTE (preocupado): ¿Y si me rescatan ya? ¿Aprendo a hablar?
+106. PROFE FOCO (grave): Depende de cuándo llegaste al bosque. Eso es lo más importante de todo.
+107. NARRADORA (seria): Francia, año mil ochocientos. De un bosque sale un niño de unos doce años. Desnudo. No habla. Le ponen Víctor.
+108. PROFE FOCO (asombrado): ¡Decían que agarraba papas hirviendo con la mano! ¡Y que corría desnudo en la nieve, feliz!
+109. NARRADORA (tranquila): Un médico joven, Jean Itard, lo educó durante cinco años. Con toda la paciencia del mundo.
+110. BROTE (esperanzado): ¿Y qué aprendió a decir?
+111. NARRADORA (suave): «Leche». Y «Dios mío».
+112. BROTE (en voz baja): ¿Nada más?
+113. PROFE FOCO (serio, con calma): Entendía palabras escritas. Pero hablar, casi nada. Llegó demasiado tarde.
+114. NARRADORA (ágil): En cambio Oxana, en Ucrania, vivió entre perros de los tres a los ocho años, más o menos. Ladraba y andaba en cuatro patas.
+115. NARRADORA (cálida): Y con ayuda, volvió a hablar. Quizá porque antes de los tres ya había oído palabras.
+116. VALE (pensativa): Entonces hay una puerta que se cierra.
+117. PROFE FOCO (solemne): Y la vieron cerrarse. En Bucarest siguieron a ciento treinta y seis niños que crecían en orfanatos, casi sin cariño.
+118. PROFE FOCO (con calma): A la mitad les buscaron una familia. Los que llegaron antes de los dos años casi alcanzaron a los demás en el lenguaje. Los que llegaron después, no.
+119. BROTE (serio): Los primeros dos años.
+120. PROFE FOCO (suave): No era solo comida. Les hacía falta alguien que les contestara.
+121. NARRADORA (más despacio): Quédate con esa palabra: contestar.
+122. VALE (sospechosa): Espérese, Profe. ¿Y las niñas lobo de la India? Esas salen en todos lados. Hasta con fotos.
+123. PROFE FOCO (furioso): ¡Puro cuento! ¡Las fotos se tomaron cuando las niñas ya no vivían! ¡Eran otras dos, posando!
+124. NARRADORA (seca): Un investigador francés revisó los papeles. El dueño del orfanato necesitaba donativos.
+125. BROTE (ofendido): ¿O sea que me trajeron al bosque con información falsa?
+126. PROFE FOCO (serio): De casi todos estos casos hay que dudar. Nadie ha visto, con sus propios ojos, a un lobo criando a un niño.
+127. NARRADORA (intrigante): Casi todos. Pero falta uno. Y ese contó su historia hasta este mismo año.
+128. NARRADORA (suspenso): Antes, te falta crecer. Año diez. Aúllas perfecto. Cazas. Lees el viento.
+129. NARRADORA (suave): Y tu mamá loba... ya camina despacito.
+130. BROTE (preocupado): ¿Qué tiene?
+131. PROFE FOCO (bajito): Años, mijo. En Yellowstone, la mitad de los lobos no pasa de los cinco.
+132. BROTE (con la voz quebrada): Pero si yo apenas tengo diez.
+133. NARRADORA (muy suave): Ese es el detalle que no sale en las películas. Tú creces lento. Ellos se van rápido.
+134. NARRADORA (más despacio): Una mañana, le pones encima tu cobija roja. Y ese día te toca aullar a ti solo.
+135. BROTE (aullido triste, bajito): Auuuu...
+136. VALE (disimulando que llora): Este casco... echa mucho polvo.
+137. NARRADORA (suave): Y esa noche, desde el valle, vuelve aquel animal raro.
+138. DOÑA TUNA (muy lejos, con la voz más cansada): ¡Brooote! ¡Ya está la comidaaa!
+139. NARRADORA (intrigante): Lleva años gritando lo mismo. Y tú sigues sin entender ni una palabra.
+140. NARRADORA (ágil): Año diecinueve. Te encuentran tres policías a caballo.
+141. BROTE (gruñendo): ¡Grrr!
+142. VALE (leyendo): Dice que les gruñó, los mordió, y se le subió a un pino.
+143. NARRADORA (firme): Y llega el último cobro. El que nadie te regresa.
+144. NARRADORA (más despacio): Esto sí le pasó a alguien. Se llamaba Marcos Rodríguez Pantoja. España, mil novecientos sesenta y cinco.
+145. NARRADORA (seria): A los siete años se quedó solo en la Sierra Morena, cuidando cabras. Lo bajaron a los diecinueve.
+146. PROFE FOCO (con respeto): Un antropólogo, Gabriel Janer, lo entrevistó durante seis meses para comprobar su historia. Los detalles nunca cambiaron.
+147. PROFE FOCO (honesto): Lo de los lobos solo lo sabemos por él. Los años que pasó aislado, quienes investigaron su caso los dan por buenos.
+148. NARRADORA (ágil): Lo sientan con un peluquero. Se ve en un espejo y no sabe quién es ese.
+149. NARRADORA (rápida): Oye un radio y cree que hay gente atrapada adentro. Lo rompe contra la pared para salvarlos.
+150. BROTE (preocupado): ¿Y los salvó?
+151. VALE (suave): Brote.
+152. NARRADORA (tranquila): Entra a un restaurante, come muy a gusto, y se sorprende: hay que pagar.
+153. BROTE (solidario): Eso también me pasa a mí.
+154. NARRADORA (más seria): Trabajó de todo. Le pagaban de menos, porque no sabía cuánto valía un billete. Le robaron. Se burlaron.
+155. NARRADORA (despacio): Y dijo algo que duele: que hambre pasó aquí, entre la gente. Allá en la sierra, no.
+156. BROTE (enojado): Pues que se regrese con sus lobos y ya.
+157. NARRADORA (muy suave): Lo intentó.
+158. NARRADORA (con suspenso): Volvió al monte. Los llamó, aullando, como antes. Y los lobos... le contestaron.
+159. BROTE (emocionado): ¡Eso!
+160. NARRADORA (bajito): Pero ninguno se acercó. Él decía que ya olía a gente.
+161. BROTE (roto): No manches.
+162. NARRADORA (seria): Ese es el tercer cobro: tu lugar. Para la gente eras el lobo. Y para los lobos ya eras gente.
+163. PROFE FOCO (con calma): Y eso duele de verdad. En la UCLA vieron que cuando te excluyen, se prende una zona del cerebro que también responde al dolor físico.
+164. VALE (pensativa): O sea que lo peor no son los colmillos.
+165. NARRADORA (despacio): No. Lo peor es llamar... y que nadie venga.
+166. NARRADORA (suspenso): En el simulador, tú también corres de regreso al monte. Aúllas. Nadie.
+167. BROTE (aullando con todo): ¡Auuuu!
+168. NARRADORA (muy suave): Y entonces, desde el valle...
+169. DOÑA TUNA (cansada, con cariño): ¡Brooote! ¡Ya está la comida!
+170. NARRADORA (bajito): No entiendes las palabras. Pero conoces ese sonido desde los tres años.
+171. BROTE (quebrándose): No era un animal.
+172. NARRADORA (conmovida, serena): Era Doña Tuna. Diecinueve años saliendo a la misma ladera. A la misma hora. Con el plato servido.
+173. BROTE (llorando): Me estaba aullando a mí.
+174. NARRADORA (cálida): Entonces, ¿qué pasaría si te criaras con los animales del bosque?
+175. NARRADORA (firme, clara): De bebé, casi seguro no la cuentas. Más grandecito, podrías vivir. Con pies de llanta, buena nariz, y muy pocas palabras.
+176. PROFE FOCO (serio, con calma): Porque un humano no se hace con sangre. Se hace con gente que le contesta, sobre todo en los primeros años.
+177. NARRADORA (cálida, despacio): Marcos lo dijo mejor que todos los libros: la sangre no vale nada. Es el cariño lo que necesitamos.
+178. NARRADORA (suave): Se fue este agosto, a los ochenta años. En un pueblito donde, por fin, la gente lo cuidaba.
+179. NARRADORA (ágil): Y tú te quitas el casco.
+180. BROTE (desesperado): ¡Doña! ¡Doña Tuna! ¡Perdóneme por no contestarle!
+181. DOÑA TUNA (confundida): ¿Y a ti qué te pasa? ¡Suéltame, que traigo la olla!
+182. BROTE (chillando): Ya no me voy a tardar cuando me llame a comer.
+183. DOÑA TUNA (enternecida, disimulando): Ay, mocoso. Pues lávate las patas y siéntate.
+184. VALE (seca): Está oliendo la silla.
+185. BROTE (digno): Es una costumbre.
+186. NARRADORA (cálida): Si hoy alguien te grita que ya está la comida, contéstale.
+187. PROFE FOCO (emocionado): ¡Siguiente simulación! ¡Criado por pulpos!
+188. BROTE (gruñendo): ¡Grrr!
+189. VALE (muy seca): Yo le haría caso, Profe. Ya le aprendió a morder.

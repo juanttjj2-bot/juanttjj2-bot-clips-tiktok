@@ -1,0 +1,197 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia, aventura y ciencia para jóvenes y adultos, muy dinámica, de unos 10 minutos. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números de línea ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, salvo donde hay puntos suspensivos. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la última línea.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme. Le habla de tú al espectador.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO: es la frase más importante. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de la última idea y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, como tráiler): ¿Qué pasaría si los OCÉANOS se SECARAN… en VEINTICUATRO HORAS?
+2. NARRADORA (seca, como chisme): Y peor: ¿qué pasaría si fuera por tu culpa?
+3. NARRADORA (tranquila): Tú eres este. Estás en Acapulco, echadote en la arena, con tu flotador de patito.
+4. BROTE (relajado): Esto es vida, no mamadas.
+5. NARRADORA (intrigante): De la arena sale una cadenita. Chiquita. Como de ventilador.
+6. BROTE (curioso): ¿Y esto qué prende?
+7. NARRADORA (rápida): La jalas.
+8. NARRADORA (seca): No pasa nada.
+9. DOÑA TUNA (regañona): ¡Mocoso! ¿Qué andas jalando?
+10. BROTE (nervioso): ¡Nada, doña! ¡Rascándome!
+11. NARRADORA (con humor seco): Acabas de vaciar el planeta. Pero todavía no lo sabes.
+12. NARRADORA (ágil): Hora uno. Te metes a nadar y das un clavado precioso. En la arena.
+13. BROTE (adolorido): ¡Ay, mi jeta!
+14. VALE (seca): Brote, ¿dónde está el mar?
+15. BROTE (haciéndose menso): ¿Cuál mar?
+16. NARRADORA (rápida): El agua ya bajó ciento sesenta metros. Es como un edificio de cincuenta pisos. En una hora.
+17. PROFE FOCO (alarmado, corriendo): ¡Se está yendo! ¡Se está yendo por un hoyo!
+18. PROFE FOCO (acelerado): ¡Para vaciarse en un día, tiene que salir la fuerza de setenta millones de ríos Amazonas!
+19. BROTE (tragando saliva): ¿Setenta millones? ¿Por una cadenita?
+20. VALE (sospechosa): ¿Cuál cadenita?
+21. BROTE (rápido): ¡Que qué bonita! ¡La arena! ¡Qué bonita!
+22. NARRADORA (tranquila): Y mientras tú sudas, el mapa del mundo ya se descompuso.
+23. NARRADORA (ágil): En veinte minutos ya se podía ir caminando de Alaska a Rusia.
+24. NARRADORA (rápida): Inglaterra dejó de ser isla. Y miles de barcos quedaron atorados en el lodo.
+25. VALE (seca): Ahí viene todo lo que pediste por internet.
+26. BROTE (dolido): ¡Mi funda del celular!
+27. PROFE FOCO (urgente): ¡Oigan bien! ¡El hoyo tiene que estar en lo más hondo! ¡Frente a Acapulco hay una fosa de cinco kilómetros!
+28. PROFE FOCO (solemne): ¡Hay que bajar por el fondo del mar y ponerle un tapón!
+29. VALE (incrédula): ¿Bajar en qué?
+30. PROFE FOCO (orgulloso): ¡En mi combi!
+31. NARRADORA (seca): La combi no pasa ni la verificación.
+32. DOÑA TUNA (mandona): Llévense mi hielera. Pero me la regresan con todo y hielo, ¿eh?
+33. BROTE (confundido): Doña, ¿y pa' qué queremos hielo?
+34. DOÑA TUNA (regañona): ¡Tú llévatela y no estés jodiendo!
+35. VALE (seca): ¿Y vas a ir con el flotador puesto?
+36. BROTE (digno): Uno nunca sabe.
+37. VALE (sarcástica): Ya no hay mar, menso.
+38. NARRADORA (tranquila): Acuérdate del flotador. Y del hielo. Y sobre todo, de la cadenita.
+39. NARRADORA (ágil): Hora tres. Quinientos metros abajo. Manejas por donde ayer nadaban tiburones.
+40. BROTE (asombrado): ¡No mames, qué chulada! ¡Montañas!
+41. PROFE FOCO (emocionado): ¡Cañones! ¡Volcanes! ¡La mayoría de los volcanes del planeta están aquí abajo, y nadie los veía!
+42. NARRADORA (bajando la voz): De pronto, algo brinca en un charquito.
+43. BROTE (con ternura): Miren. Un pececito.
+44. VALE (seca): No.
+45. BROTE (suplicando): Ándale. Se llama Paco.
+46. VALE (seca): No le pongas nombre, que luego te encariñas.
+47. NARRADORA (tranquila): Paco viaja en la cubeta. Adelante. Con cinturón.
+48. NARRADORA (seria, más despacio): Pero Paco tuvo suerte. Más de tres mil millones de personas comen gracias al mar. Y el mar se está quedando vacío.
+49. BROTE (en voz baja): ¿Tres mil millones?
+50. VALE (seca): ¿Por qué sudas tanto?
+51. BROTE (nervioso): ¡Es Paco! ¡Me salpica!
+52. NARRADORA (ágil): Hora seis. Mil metros. Aquí nunca había llegado la luz del sol. Jamás.
+53. PROFE FOCO (susurrando emocionado): Somos los primeros en ver esto de día.
+54. NARRADORA (asombrada): Bichos con foco en la cabeza. Bichos transparentes. Bichos que ni nombre tienen.
+55. BROTE (coqueto): Profe, esa trae foco. Preséntese.
+56. PROFE FOCO (ofendido): ¡Respete! ¡Es un pez abisal!
+57. VALE (seca): Está más arreglada que usted.
+58. NARRADORA (rápida): Entonces la combi pega un brinco.
+59. BROTE (asustado): ¡Atropellé una manguera!
+60. PROFE FOCO (gritando): ¡No es manguera! ¡Es un cable de internet!
+61. NARRADORA (ágil): Casi todo el internet entre continentes viaja por cables así. Tirados en el fondo del mar.
+62. VALE (furiosa y tranquila): Brote. Se fue el Wi-Fi.
+63. BROTE (asustado): Perdón.
+64. VALE (muy seria): Ahora sí es el fin del mundo.
+65. DOÑA TUNA (regañando a la cámara): Y tú, el que está viendo: suscríbete, que el hielo no sale gratis.
+66. NARRADORA (intrigante): Hora doce. Dos kilómetros abajo. Y aquí empieza lo que nadie se imagina.
+67. NARRADORA (ágil): Se fue el agua. ¿Y qué crees que llenó ese hoyo?
+68. BROTE (dudoso): ¿Popó?
+69. PROFE FOCO (regañón): ¡Aire, animal! ¡El aire también se cae al hoyo!
+70. NARRADORA (rápida): El aire de todo el mundo se está escurriendo hacia el fondo del mar. Y allá arriba queda poquito.
+71. DOÑA TUNA (por teléfono, sin aire): Mijo… subí dos escalones… y ya vi lucecitas.
+72. PROFE FOCO (acelerado): ¡En veinticuatro horas, en la playa se va a respirar como a tres mil metros de altura!
+73. VALE (preocupada): ¿Y en la Ciudad de México?
+74. PROFE FOCO (grave): Como a cinco mil. Casi como en el campamento del Everest.
+75. BROTE (sorprendido): ¿Mi tío en Iztapalapa va a vivir en el Everest?
+76. VALE (seca): Y sin elevador.
+77. NARRADORA (con humor seco): Se voltea todo. Las ciudades se quedan sin aire, y el mejor lugar para respirar es el fondo del mar.
+78. BROTE (emocionado): ¡Pues nos mudamos! ¡Terreno gratis!
+79. PROFE FOCO (gritando): ¡Tampoco! ¡Por cada kilómetro que bajas, el aire puede calentarse hasta diez grados!
+80. BROTE (asustado): ¿Y cuántos vamos a bajar?
+81. PROFE FOCO (en voz baja): Cinco.
+82. NARRADORA (seca): Haz la cuenta. Treinta de la playa, más cincuenta.
+83. BROTE (horrorizado): ¡Ochenta grados! ¡Voy a llegar al vapor, como tamal!
+84. VALE (abriendo la hielera): Con razón la doña mandó hielo.
+85. NARRADORA (ágil): Hora quince. Traes una bolsa de hielo en la cabeza y otra donde no te da el sol.
+86. NARRADORA (asombrada): Y del suelo sale la cordillera más larga del mundo. Sesenta y cinco mil kilómetros. Siempre estuvo ahí, tapada.
+87. PROFE FOCO (llorando de emoción): ¡Es hermosa!
+88. NARRADORA (ágil): Pero arriba, en tierra firme, el cielo se ve raro. Ya casi no se forman nubes.
+89. PROFE FOCO (explicando rápido): ¡De cada diez gotas que suben al cielo, casi nueve salen del mar!
+90. BROTE (preocupado): ¿Y si no hay mar?
+91. PROFE FOCO (serio): En unos diez días cae la última lluvia. Y ya.
+92. NARRADORA (seria): Los ríos se hacen flacos. Los campos se secan. Y los bosques se vuelven leña.
+93. BROTE (asustado): ¿Y el oxígeno? ¿No que sale del mar?
+94. PROFE FOCO (acelerado): ¡La mitad! ¡Pero el aire tiene guardado para miles de años!
+95. BROTE (aliviado): ¡Ah, entonces no nos ahogamos!
+96. PROFE FOCO (alegre): ¡No! ¡Primero nos da sed y hambre!
+97. VALE (seca): Qué bonito da las noticias.
+98. NARRADORA (intrigante): Y no creas que esto es puro cuento. Ya pasó. En chiquito.
+99. NARRADORA (ágil): Hace casi seis millones de años, el mar Mediterráneo se quedó encerrado y se secó casi todo.
+100. PROFE FOCO (emocionado): ¡Quedó un desierto de sal! ¡Con capas de más de un kilómetro!
+101. BROTE (intrigado): ¿Y cómo se volvió a llenar?
+102. NARRADORA (épica): Un día, el Atlántico rompió la pared. Y entró la inundación más bestia que se conoce.
+103. PROFE FOCO (asombrado): ¡Dicen que se llenó en unos cuantos años!
+104. VALE (pensativa): O sea que sí se puede llenar otra vez.
+105. NARRADORA (seca): Guárdate esa frase.
+106. NARRADORA (ágil): Hora veinte. Casi cuatro kilómetros abajo. Del otro lado del mundo, el Titanic vuelve a ver el sol.
+107. NARRADORA (asombrada): Y no está solo. Se calcula que hay tres millones de barcos hundidos.
+108. BROTE (ambicioso): ¿Con tesoros?
+109. VALE (seca): No te bajes de la combi.
+110. BROTE (ya lejos, gritando): ¡Ya me bajé!
+111. NARRADORA (rápida): Encuentras un cofre. Pesadísimo. Lo abres.
+112. BROTE (decepcionado): Son tópers.
+113. VALE (seria): De los de tu mamá.
+114. BROTE (aterrado): Con razón nunca aparecieron.
+115. NARRADORA (tensa): Hora veintitrés. Cinco kilómetros. Casi ochenta grados. El hielo, casi agua.
+116. NARRADORA (más despacio): Y ahí, en lo más hondo, está lo que queda de todos los océanos.
+117. BROTE (en voz baja): Es una laguna.
+118. NARRADORA (con ternura): Adentro, apretados, están todos. Las ballenas, los delfines, los pulpos. Todos en el último charco del planeta.
+119. BROTE (conmovido): Paco. Mira. Tu familia.
+120. NARRADORA (bajito): Y Paco, en su cubeta, ya casi no se mueve. El agua está hirviendo de caliente.
+121. BROTE (desesperado): ¡Vale! ¡Pásame el hielo!
+122. VALE (preocupada): Es el último, Brote. Es el tuyo.
+123. BROTE (decidido): Que me lo pases.
+124. NARRADORA (tranquila): Le echas tu último hielo. Uno. Dos. Tres segundos.
+125. NARRADORA (aliviada): Y Paco mueve la cola.
+126. PROFE FOCO (gritando de lejos): ¡Lo encontré! ¡Encontré el hoyo! ¡Traigan el tapón!
+127. VALE (preocupada): Profe, ese hoyo mide como tres estadios.
+128. PROFE FOCO (apenado): Yo traje uno de lavabo.
+129. NARRADORA (seca): Y junto al hoyo hay un letrero.
+130. VALE (leyendo): Para vaciar, jale la cadenita. Para llenar… jálela otra vez.
+131. VALE (muy despacio): Antes de veinticuatro horas.
+132. NARRADORA (seca): Silencio.
+133. VALE (tranquila, peligrosa): Brote. ¿Cuál cadenita?
+134. NARRADORA (tranquila): Ahí tienes dos opciones. Hacerte menso, como siempre…
+135. BROTE (quebrándose): Fui yo.
+136. BROTE (rápido y culpable): Estaba en la arena, yo pensé que era de un ventilador, la jalé, ¡y me dio un chingo de miedo decirles!
+137. PROFE FOCO (furioso): ¡Veintitrés horas! ¡Veintitrés horas manejando!
+138. VALE (seca): ¿Dónde está la cadenita?
+139. BROTE (bajito): En la playa.
+140. NARRADORA (tensa): A cinco kilómetros para arriba. Y quedan diez minutos.
+141. BROTE (con esperanza): ¡Doña Tuna! ¡Doña Tuna sigue en la playa!
+142. NARRADORA (rápida): Marcas. Una rayita de señal. Contesta.
+143. DOÑA TUNA (sin aire): ¿Bueno? ¿Y mi hielera?
+144. BROTE (gritando): ¡Doña! ¡En la arena hay una cadenita! ¡Jálela!
+145. DOÑA TUNA (digna): Yo no ando jalando cosas ajenas.
+146. BROTE (suplicando): ¡Doña, por favor! ¡Es que fui yo! ¡Yo vacié el mar!
+147. DOÑA TUNA (tranquila): Ya sé, mijo. Yo te vi.
+148. BROTE (impactado): ¿Y por qué no dijo nada?
+149. DOÑA TUNA (con cariño gruñón): Porque eso te tocaba decirlo a ti.
+150. NARRADORA (tensa, rápida): Cinco segundos. Cuatro. Tres. Dos.
+151. DOÑA TUNA (haciendo fuerza): ¡Ay, mi espalda!
+152. NARRADORA (seca): Clic.
+153. NARRADORA (bajito): No pasa nada.
+154. BROTE (susurrando): Así empezó la otra vez.
+155. PROFE FOCO (gritando): ¡Corran!
+156. NARRADORA (épica): El mar regresa. Todo. De golpe. Y tú estás en el fondo.
+157. VALE (gritando): ¡La combi no flota!
+158. BROTE (triunfal): ¡Pero el patito sí!
+159. NARRADORA (rápida): Se agarran los tres. Suben cinco kilómetros montados en un pato.
+160. BROTE (gritando feliz): ¡Uno nunca sabe!
+161. NARRADORA (tranquila): Y a medio camino, abres la mano. Paco te da una vuelta. Dos. Y se va con los suyos.
+162. BROTE (con la voz quebrada): Cuídate, Paco.
+163. VALE (llorando en secreto): Me entró agua en el ojo.
+164. NARRADORA (cálida): En la vida real no hay cadenita. Tampoco hay forma de llenarlo otra vez.
+165. PROFE FOCO (serio, con calma): Con todos los ríos del mundo, tardarían más de treinta mil años.
+166. NARRADORA (cálida, más despacio): El mar te da la lluvia, la mitad del oxígeno, y hasta el clima en el que vives. Aunque nunca lo hayas pisado.
+167. BROTE (sincero): Y yo que nomás venía a hacer pipí ahí.
+168. VALE (asqueada): ¡Brote!
+169. DOÑA TUNA (regañona): ¿Y mi hielera?
+170. BROTE (nervioso): Este… en el fondo del mar, doña.
+171. DOÑA TUNA (amenazante): Pues ahorita mismo bajas por ella.
+172. NARRADORA (tranquila): Si tú también la hubieras jalado, suscríbete. Aquí no juzgamos.
+173. NARRADORA (intrigante): Al día siguiente, el Profe se recarga en una palmera. Y de la palmera cuelga otra cadenita.
+174. PROFE FOCO (curioso): ¿Y esta qué apaga?
+175. BROTE (gritando): ¡No la jale!
+176. NARRADORA (seca): Clic. Y se apagó el sol.

@@ -1,0 +1,47 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si toda la humanidad viviera en un solo edificio?
+2. BROTE (emocionado): ¡Vecinos! ¡Ocho mil millones de vecinos!
+3. VALE (seca): Y ninguno sabe cerrar el pinche zaguán.
+4. PROFE FOCO (acelerado, presumiendo): ¡Hice las cuentas! Es un cubo de ocho kilómetros por lado. ¡Casi del tamaño del Everest!
+5. NARRADORA (asombrada): Dos mil seiscientos pisos, y en cada piso, tres millones de personas.
+6. BROTE (asomándose, extrañado): ¿Y a mí cuánto me toca?
+7. PROFE FOCO (como vendedor): Veinte metros cuadrados. ¡Con todo y pasillos!
+8. VALE (indignada): ¡No manches, es un cuarto de azotea!
+9. NARRADORA (curiosa): Y aun así, cabría más de veinte veces en la Ciudad de México.
+10. DOÑA TUNA (gritando por la escalera): ¡El del piso dos mil! ¡Bájale a tu desmadre!
+11. NARRADORA (divertida, rápida): El elevador más rápido del mundo tardaría casi siete minutos en subir, sin paradas.
+12. BROTE (nervioso, apretando las piernas): ¿Y si ya me anda del baño?
+13. PROFE FOCO (entusiasmado): ¡Uy! ¡Cada día juntaríamos cinco mil albercas olímpicas de pipí!
+14. DOÑA TUNA (asqueada): ¡Ay, no, qué cochinada!
+15. NARRADORA (seria): Hasta arriba, el aire tiene como la tercera parte del oxígeno. Sin tanque, te desmayas.
+16. NARRADORA (misteriosa, más despacio): Pero lo que de verdad te mata es otra cosa.
+17. BROTE (preocupado): ¿Los vecinos?
+18. PROFE FOCO (alarmado): ¡Su calor! Cada cuerpo calienta como un foco de cien watts. ¡Y somos ocho mil millones de focos!
+19. NARRADORA (grave, rápida): Sin un enfriamiento gigantesco, el edificio se vuelve un horno, prendido por nosotros mismos.
+20. DOÑA TUNA (abanicándose, sofocada): ¡Ya me estoy haciendo caldo de nopal!
+21. NARRADORA (suave, asombrada): Y mientras tanto, allá afuera, el planeta entero en silencio.
+22. VALE (bajito, conmovida): Mira, güey. Ya regresaron los venados.
+23. BROTE (tranquilo, y luego con hambre): Qué bonito. Oye, ¿y quién hace la comida?
+24. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? De caber, cabemos todos. Pero para comer, respirar y no cocernos, necesitamos el planeta completo.
+25. DOÑA TUNA (regañona): ¡Brote! ¡Te toca ir por las tortillas!
+26. BROTE (derrotado): ¿Desde el piso dos mil seiscientos? ¡No mames!
+27. VALE (burlona): Y se descompuso el elevador, menso.
+28. BROTE (jadeando, rápido): Suscríbete, güey, que apenas voy en el piso tres.
