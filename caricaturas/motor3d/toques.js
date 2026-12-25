@@ -11,7 +11,7 @@ const aire = o => { for (let q = o; q; q = q.parent) if (q.userData.aire || !q.v
 // mallas solidas de una cosa, ya en el mundo
 function solido(o) {
   o.updateMatrixWorld(true); const s = []
-  o.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || m.isInstancedMesh || m.isSprite || m.userData.linea || m.material?.side === THREE.BackSide || m.material?.transparent || aire(m) || m.geometry.type === 'PlaneGeometry' || !m.geometry.attributes.position) return
+  o.traverse(m => { if (!m.isMesh || m.isSkinnedMesh || m.isInstancedMesh || m.isSprite || m.userData.linea || m.material?.side === THREE.BackSide || m.material?.transparent || aire(m) || m.geometry.type === 'PlaneGeometry' || m.geometry.type === 'ShapeGeometry' || !m.geometry.attributes.position) return
     m.geometry.boundingSphere || m.geometry.computeBoundingSphere(); const b = m.geometry.boundingSphere.clone().applyMatrix4(m.matrixWorld); if (b.radius > 6 || !(b.radius > .004)) return
     s.push({ b, bvh: arbol(m), mat: m.matrixWorld.clone(), inv: m.matrixWorld.clone().invert(), nombre: o.name || m.geometry.type }) })
   return s
