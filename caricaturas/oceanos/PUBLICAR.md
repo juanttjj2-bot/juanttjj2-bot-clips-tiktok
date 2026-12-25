@@ -4,7 +4,7 @@
 3. Bajé al fondo del MAR SECO: esto fue lo que encontré #QuePasariaSi #Ciencia
 
 # Miniatura
-Usa la A («24 HORAS»). La B («¿FUI YO?») sirve para la prueba de miniaturas de YouTube.
+Usa la C («YO NO FUI», estilo de la referencia; se hace con miniatura-toi.js). La A es «24 HORAS». La B («¿FUI YO?») sirve para la prueba de miniaturas de YouTube.
 
 # Descripción
 ¿Qué pasaría si los océanos se secaran en 24 horas? Hora por hora, Brote, Vale y el Profe Foco bajan en combi hasta el fondo del mar vacío: el Titanic al sol, un aire que se cae al hoyo, 80 grados… y un secreto que Brote no quiere contar.
