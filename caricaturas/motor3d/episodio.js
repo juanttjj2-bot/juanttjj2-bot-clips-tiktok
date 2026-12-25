@@ -49,6 +49,7 @@ async function prepara(W, H) {
 }
 // cuadros para revisar: 'tomas' = inicio, pico y final de cada una;  'pico' = uno por toma;  'cada6' o 'cada6:0/2' = todo el video de 6 en 6 (parte 0 de 2)
 function lista(c) {
+  if (c.includes('@')) { const [q, r] = c.split('@'), [a, b] = r.split('-').map(Number); return lista(q).filter(f => f >= a * 30 && f < b * 30) }   // 'pico@0-60': solo ese tramo, en segundos
   const F = TOMAS.map((s, i) => [s.t0, TOMAS[i + 1]?.t0 ?? DUR]); if (c === 'pico') return F.map(([a, b]) => Math.floor((a + (b - a) * .72) * 30)); if (c === 'tomas') return [...new Set(F.flatMap(([a, b]) => [.12, .5, .92].map(k => Math.floor((a + (b - a) * k) * 30))))]
   const [, n, p = 0, q = 1] = c.match(/cada(\d+)(?::(\d+)\/(\d+))?/); const R = []; for (let f = 0, i = 0; f < DUR * 30 - .5; f += +n, i++) if (i % q == p) R.push(f); return R
 }
