@@ -7,7 +7,7 @@ def K(s, x=0.5, h=1000, **kw):
 
 
 T = "triste"
-NL = (0.54, 0.375)
+NL = (0.553, 0.392)
 ESCENAS = [
     dict(tipo="ruleta", elegido="karely-ruiz", nombre="KARELY RUIZ"),
     dict(at="naces el 28", bg="fondo-casa-humilde", items=[K("mama-karely", h=1000)], label=("ano", "2000")),
