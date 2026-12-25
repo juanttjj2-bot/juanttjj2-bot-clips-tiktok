@@ -5,6 +5,7 @@ import sys, os, re, json, glob, wave, subprocess, unicodedata, difflib, shutil, 
 from concurrent.futures import ProcessPoolExecutor
 SR = 24000; DATOS, MODELO = os.environ['DATOS'], os.environ['MODELO']
 plano = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
+RUIDO = re.compile('a+u+|g?r+|agu')   # aullidos y grunidos: no son palabras, el oido les pone cualquier cosa
 def leer(p): w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
 def guarda(p, z): o = wave.open(p, 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(z, -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
 def a16(s): return np.interp(np.arange(0, len(s), 1.5), np.arange(len(s)), s).astype('float32')
@@ -48,7 +49,7 @@ def alinea(L, S):   # renglones con trozos de audio, en orden; un renglon puede 
             if j and C[i, j - 1] + .6 < C[i, j]: C[i, j] = C[i, j - 1] + .6; de[i, j] = (i, j - 1)
             for k in range(1, 6):
                 if j - k < 0 or C[i - 1, j - k] >= I: continue
-                y = ''.join(B[j - k:j]); q = difflib.SequenceMatcher(None, A[i - 1], y, False).ratio(); c = C[i - 1, j - k] + (1 - q) + .02 * (k - 1)
+                y = ''.join(B[j - k:j]); q = max(difflib.SequenceMatcher(None, A[i - 1], y, False).ratio(), .75 if k == 1 and RUIDO.fullmatch(A[i - 1]) and len(y) < 45 else 0); c = C[i - 1, j - k] + (1 - q) + .02 * (k - 1)
                 if q > .35 and c < C[i, j]: C[i, j] = c; de[i, j] = (i - 1, j - k); sim[i, j, j - k] = q
     R = [None] * n; i, j = n, m
     while i or j:
@@ -79,7 +80,9 @@ if __name__ == '__main__':
             else: g[-1][1] = i
         trozos += [(a, x * 240, (y + 1) * 240) for x, y in g if y - x > 8]
     with ProcessPoolExecutor(min(4, os.cpu_count())) as ex:
-        dichos = list(ex.map(oye, [a[max(0, x - 1200):y + 2600] for a, x, y in trozos])); R = alinea([t[2] for t in T], dichos); trabajos = []; vel = CF.get('velocidad', 1.09)
+        oido = f'{DATOS}/oido_{ep}.json'; firma = [[int(x), int(y)] for _, x, y in trozos]; O = json.load(open(oido)) if os.path.exists(oido) else {}
+        dichos = O['d'] if O.get('f') == firma else list(ex.map(oye, [a[max(0, x - 1200):y + 2600] for a, x, y in trozos])); json.dump({'f': firma, 'd': dichos}, open(oido, 'w'))   # lo ya oido no se repite
+        R = alinea([t[2] for t in T], dichos); trabajos = []; vel = CF.get('velocidad', 1.09)
         for i, r in enumerate(R):
             if r is None: sys.exit(f'FALTA el renglon {i + 1}: {T[i][2]}\nOido: {dichos}')
             if r[2] < .72: print(f'AVISO: el renglon {i + 1} suena distinto ({r[2]:.2f}): «{" ".join(dichos[r[0]:r[1]])}» y el guion dice «{T[i][2]}»')
