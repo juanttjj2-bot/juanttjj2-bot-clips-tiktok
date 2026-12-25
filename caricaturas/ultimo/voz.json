@@ -1,1 +1,1 @@
-{ "velocidad": 1.09, "gancho": 3.6, "lentas": [15], "rapidez": {}, "silencios": { "2": 0.25, "15": 0.35, "24": 0.45 }, "pensados": [] }
+{ "velocidad": 1.17, "gancho": 3.6, "lentas": [], "rapidez": { "22": 1.08 }, "silencios": { "2": 0.25, "15": 0.35, "24": 0.45 }, "pensados": [] }
