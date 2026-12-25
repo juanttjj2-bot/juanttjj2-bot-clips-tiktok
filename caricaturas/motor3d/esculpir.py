@@ -60,6 +60,7 @@ def pelo_largo(P):
     return k
 if len(sys.argv) > 2 and sys.argv[2] == 'largo': pelo = pelo_largo
 PALO = len(sys.argv) > 2 and sys.argv[2] == 'palo'; TIPO = sys.argv[3] if len(sys.argv) > 3 else 'brote'; GR = {'roca': 1.75, 'tuna': 1.25, 'nube': 1.15, 'gota': .95}.get(TIPO, 1); ME = {'roca': 1.62, 'gota': 1.25}.get(TIPO, 1.32)
+import propios; GR = propios.GROSOR.get(TIPO, GR); ME = propios.MANOS.get(TIPO, ME)
 if PALO:   # Brote: palito verde, cabeza redonda, manos completas
     HO = {q: np.array([q * .042 * GR, 0, .985]) for q in (-1, 1)}; BR = {q: [HO[q], HO[q] + .235 * A[q], HO[q] + .455 * A[q]] for q in (-1, 1)}
     def cabeza(P): return une(elip(P, (0, 0, 1.31), (.278, .262, .258)), elip(P, (0, -.03, 1.215), (.236, .215, .165)), .07)
@@ -70,6 +71,7 @@ if PALO:   # Brote: palito verde, cabeza redonda, manos completas
         return k
     def cuerpo(P):
         k = cadena(P, [(0, 0, .655), (0, 0, .82), (0, 0, .985), (0, 0, 1.12)], [.050 * GR, .050 * GR, .043 * GR, .036 * GR], .03)
+        if TIPO in propios.CUERPO: k = propios.CUERPO[TIPO](k, P)
         for q in (-1, 1):
             k = une(k, cadena(P, [BR[q][0], BR[q][1], BR[q][2] - .02 * A[q]], [.036 * GR, .0315 * GR, .0285 * GR ** .8], .01), .03)
             k = une(k, cadena(P, [(q * .030, 0, .655), (q * .080, -.006, .37), (q * .117, .02, .10)], [.038 * GR, .034 * GR, .033 * GR ** .8], .01), .02)

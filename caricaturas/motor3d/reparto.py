@@ -3,6 +3,8 @@ import numpy as np; from formas import *
 def giro(P, c, a):   # plano XZ girado alrededor de c
     x, z = P[..., 0] - c[0], P[..., 2] - c[1]; k, s = np.cos(a), np.sin(a); return np.stack([k * x + s * z, P[..., 1], -s * x + k * z], -1)
 def moldes(t, base, hojas):
+    from propios import MOLDES
+    if t in MOLDES: return MOLDES[t](base, hojas)
     if t == 'brote': return base, {'hojas': (hojas, (-.19, -.09, 1.50), (.24, .09, 1.78), .0029)}
     if t == 'chispa':   # dos rayos como antenas
         def rayo(P):

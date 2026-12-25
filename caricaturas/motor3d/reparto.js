@@ -1,11 +1,13 @@
 // Elenco del mundo de Brote: colores, tamano, accesorios y cara de cada quien.  actor('chispa') -> personaje listo para posar.
-import { THREE, V, toon, borde, personaje, BROTE } from './motor3d.js'
+import { THREE, V, C, toon, borde, personaje, BROTE } from './motor3d.js'
+import { propios } from './propios.js'
 const tono = (piel, o) => ({ ...BROTE, cabeza: piel, cuerpo: piel, manoD: piel, manoI: piel, ...o })
 const pon = (N, h, g, m, p, b = .0045) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; N.pega(o, h, V(...p)); if (b) borde(o, b); return o }
 const lentes = (N, col, r = .112, g = .0095) => { const m = toon(col, { lustre: .5 }), z = N.ojoZ + .050; for (const q of [-1, 1]) { pon(N, 'cabeza', new THREE.TorusGeometry(r, g, 12, 44), m, [q * .113, 1.332, z], .0028).rotation.y = q * .10; const c = new THREE.CatmullRomCurve3([V(q * .222, 0, -.01), V(q * .272, .012, -.09), V(q * .275, .012, -.20)]); pon(N, 'cabeza', new THREE.TubeGeometry(c, 12, g * .8, 8), m, [0, 1.335, z], .0028) } const p = new THREE.TorusGeometry(.024, g, 10, 16, Math.PI); pon(N, 'cabeza', p, m, [0, 1.335, z + .012], .0028) }
 const bufanda = (N, col) => { const m = toon(col); const t = pon(N, 'pecho', new THREE.TorusGeometry(.062, .030, 14, 32), m, [0, 1.005, 0], .005); t.rotation.x = Math.PI / 2; const c = pon(N, 'pecho', new THREE.CapsuleGeometry(.026, .15, 6, 14), m, [.045, .90, .062], .005); c.scale.z = .5; c.rotation.z = .12 }
 const mono = (N, col) => { const m = toon(col, { lustre: .4 }); for (const q of [-1, 1]) { const c = new THREE.ConeGeometry(.036, .070, 20), o = pon(N, 'pecho', c, m, [q * .040, .985, .066], .0045); o.rotation.z = q * Math.PI / 2; o.scale.z = .55 } pon(N, 'pecho', new THREE.SphereGeometry(.018, 16, 12), m, [0, .985, .072], .0045) }
 export const REPARTO = {
+  ...propios({ THREE, V, C, toon, borde, tono, pon, lentes, bufanda, mono }),
   brote: { alto: 1, p: BROTE, cara: { lid: [.12, .12] } },
   chispa: { alto: .96, p: tono('#ffe526', { hojas: '#38e1ff', zapato: '#7a3cff', una: '#fff3a8', ceja: '#8a4a00', iris: ['#8af2ff', '#1fa4dc', '#0c4a86'], rubor: 'rgba(255,120,60,.45)', pest: 1 }), cara: { lid: [0, 0], ceja: [[.6, .05], [.6, .05]] }, extra: N => bufanda(N, '#ff3d8a') },
   nube: { alto: 1.02, p: tono('#9bdcff', { zapato: '#5a6cff', una: '#ffffff', ceja: '#3a5a9a', iris: ['#c9b6ff', '#7a5cd8', '#3b2a86'], rubor: 'rgba(255,150,200,.55)' }), cara: { lid: [.50, .54], ceja: [[.3, .22], [.3, .22]] } },

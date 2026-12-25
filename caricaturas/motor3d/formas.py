@@ -18,6 +18,12 @@ def cadena(P, pts, rad, k=.006):
     for i in range(len(pts) - 1):
         e = cono(P, pts[i], pts[i + 1], rad[i], rad[i + 1]); d = e if d is None else une(d, e, k)
     return d
+def curva(P, pts, rad, k=.012, n=6):   # tubo suave que pasa por los puntos (Catmull-Rom)
+    p = np.array([[*q, r] for q, r in zip(pts, rad)]); p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); o = []
+    for i in range(1, len(p) - 2):
+        a, b, c, d = p[i - 1:i + 3]
+        for t in np.arange(n) / n: o.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    o = np.array([*o, p[-2]]); return cadena(P, o[:, :3].tolist(), np.maximum(o[:, 3], .003).tolist(), k)
 def malla(f, lo, hi, paso):
     ej = [np.arange(l, h, paso, np.float32) for l, h in zip(lo, hi)]
     P = np.stack(np.meshgrid(*ej, indexing='ij'), -1); d = f(P)

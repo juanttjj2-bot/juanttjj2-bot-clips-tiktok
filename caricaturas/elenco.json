@@ -1,0 +1,17 @@
+{
+  "protagonista": "brote",
+  "aviso": "PROVISIONAL: 'brote' solo está para probar. Crear el protagonista con el usuario (referencias/personaje.md) y cambiarlo aquí.",
+  "voces": {
+    "NARRADORA": { "letra": "n", "voz": "Kore" },
+    "BROTE": { "letra": "b", "voz": "Puck", "actor": "brote" },
+    "VALE": { "letra": "v", "voz": "Aoede", "actor": "vale" },
+    "PROFE FOCO": { "letra": "f", "voz": "Rasalgethi", "actor": "foco" },
+    "BRASA": { "letra": "r", "voz": "Algenib", "actor": "brasa" },
+    "CHISPA": { "letra": "h", "voz": "Laomedeia", "actor": "chispa" },
+    "NUBE": { "letra": "u", "voz": "Enceladus", "actor": "nube" },
+    "ROCA": { "letra": "o", "voz": "Charon", "actor": "roca" },
+    "DOÑA TUNA": { "letra": "t", "voz": "Gacrux", "actor": "tuna" },
+    "GOTA": { "letra": "g", "voz": "Leda", "actor": "gota" },
+    "CHAMPI": { "letra": "m", "voz": "Umbriel", "actor": "champi" }
+  }
+}
