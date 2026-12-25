@@ -1,0 +1,38 @@
+name: 5 - Transcribir audios del repo
+
+on:
+  push:
+    paths:
+      - "referencias/audio/*.mp3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transcribir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar
+        run: pip install -q faster-whisper
+      - name: Transcribir los que falten
+        run: |
+          mkdir -p referencias/transcripciones
+          for f in referencias/audio/*.mp3; do
+            n=$(basename "$f" .mp3)
+            out="referencias/transcripciones/$n.txt"
+            [ -f "$out" ] && continue
+            python scripts/transcribir.py "$f" "$out" small es
+          done
+      - name: Guardar
+        run: |
+          git config user.name "clips-bot"
+          git config user.email "clips-bot@users.noreply.github.com"
+          git add referencias/transcripciones/
+          git diff --cached --quiet && exit 0
+          git commit -m "Transcripciones de referencias"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

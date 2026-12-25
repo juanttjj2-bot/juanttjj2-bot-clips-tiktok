@@ -1,0 +1,67 @@
+# Escenas de «Tu vida si fueras Vicente Fernández». Cada una empieza en la frase «at» de texto.txt.
+# La primera es la ruleta de famosos (fotos cara-*.png de recursos/ruleta).
+
+
+def K(s, x=0.5, h=1000, **kw):
+    return dict(s=s, x=x, h=h, **kw)
+
+
+T = "triste"
+JAL = (0.438, 0.525)
+ESCENAS = [
+    dict(tipo="ruleta", elegido="vicente-fernandez", nombre="VICENTE FERNÁNDEZ"),
+    dict(at="naces el 17", bg="fondo-rancho", items=[K("vf-nino-feliz", h=950)], label=("ano", "1940")),
+    dict(at="en huentitan jalisco", bg="mapa-mexico", zoom=(1.1, 1.45), foco=JAL, fx={"pin": (JAL[0], JAL[1], "JALISCO")}),
+    dict(at="y te llamas vicente", bg="fondo-rancho", items=[K("vf-nino-feliz", h=950, enter="none")], zoom=(1.05, 1.25),
+         foco=(0.5, 0.55), label=("nombre", "VICENTE\nFERNÁNDEZ GÓMEZ")),
+    dict(at="creces en un rancho", bg="fondo-rancho", items=[K("vf-nino-caballo", h=950)], label=("tag", "RANCHERO")),
+    dict(at="tu mama te lleva", bg="fondo-cine-antiguo", items=[K("mama-vicente", x=0.32, h=1000), K("vf-nino-feliz", x=0.74, h=800, delay=0.2)]),
+    dict(at="y ves en la pantalla", bg="fondo-cine-antiguo", items=[K("pedro-infante", h=1050)], label=("nombre", "PEDRO INFANTE")),
+    dict(at="al salir le dices", bg="fondo-cine-antiguo", items=[K("vf-nino-cine", h=900)], zoom=(1.0, 1.15)),
+    dict(at="esa promesa todavia", bg="fondo-foco-oscuro", items=[K("vf-nino-cine", h=900, enter="none")], zoom=(1.0, 1.25), foco=(0.5, 0.45)),
+    dict(at="a los ocho anos", bg="fondo-fiesta-pueblo", items=[K("vf-nino-guitarra", h=950, anim="baile")], label=("ano", "8 AÑOS")),
+    dict(at="de joven trabajas", bg="fondo-obra", items=[K("vf-joven-albanil", h=1000)], label=("tag", "ALBAÑIL")),
+    dict(at="de mesero de pintor", bg="fondo-restaurante-mexicano", items=[K("vf-joven-mesero", h=1000)], label=("tag", "MESERO")),
+    dict(at="y en las noches", bg="fondo-restaurante-mexicano", items=[K("vf-joven-cantando", h=1000)], label=("cartel", "POR PROPINAS")),
+    dict(at="te presentas a concursos", bg="fondo-fiesta-pueblo", items=[K("vf-joven-cantando", h=1000, anim="baile")]),
+    dict(at="y en uno de ellos", bg="fondo-fiesta-pueblo", items=[K("vf-joven-trofeo", h=1000)], label=("cartel", "1.ER LUGAR"), fx={"confeti": 1},
+         sfx=[("sfx-aplausos", 0, 0.5)]),
+    dict(at="pero las disqueras", bg="fondo-oficina-disquera", items=[K("ejecutivo-disquera", h=1000)], label=("rojo", "NO"), musica=T),
+    dict(at="te dicen que nadie", bg="fondo-oficina-disquera", items=[K("vf-joven-triste", h=900)], zoom=(1.0, 1.15), musica=T),
+    dict(at="en 1963 te casas", bg="fondo-iglesia", items=[K("cuquita", h=1000)], label=("ano", "1963"), fx={"confeti": 1}),
+    dict(at="y ese mismo ano muere", bg="fondo-casa-noche", items=[K("mama-vicente", h=950, sil=True, anim="none")], zoom=(1.0, 1.15), musica=T),
+    dict(at="en 1966 por fin", bg="fondo-oficina-disquera", items=[K("vf-charro-sombrero", h=1000)], label=("ano", "1966")),
+    dict(at="ese mismo ano muere javier", bg="fondo-foco-oscuro", items=[K("sombrero-charro", h=420, y=1350, enter="drop", anim="none")],
+         label=("cartel", "UNA NUEVA VOZ"), label_at="busca una nueva"),
+    dict(at="y esa voz eres", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("vf-charro-brazos", h=1100)], flash=0, fx={"confeti": 1},
+         sfx=[("sfx-aplausos", 0, 0.6)]),
+    dict(at="llegan volver volver", bg="fondo-palenque", items=[K("vf-charro-cantando", h=1050)], label=("cartel", "VOLVER, VOLVER")),
+    dict(at="el rey hermoso", bg="fondo-palenque", items=[K("vf-charro-cantando", h=1050, enter="none", anim="baile")], zoom=(1.0, 1.15),
+         label=("cartel", "EL REY")),
+    dict(at="te pones el traje", bg="fondo-plaza-toros", items=[K("vf-charro-caballo", h=1000, enter="slide-l")]),
+    dict(at="y llenas plazas", bg="fondo-plaza-toros", items=[K("vf-charro-brazos", h=1050)], fx={"confeti": 1}, sfx=[("sfx-aplausos", 0, 0.6)]),
+    dict(at="tu regla es famosa", bg="fondo-palenque", items=[K("vf-charro-sombrero", h=1050)], label=("nombre", "¡NO DEJEN\nDE APLAUDIR!")),
+    dict(at="hay noches en que", bg="fondo-palenque", items=[K("vf-charro-cantando", h=1000, anim="baile")],
+         fx={"contador": (0, 4, "+", "HORAS CANTANDO")}, sfx=[("sfx-aplausos", 0, 0.4)]),
+    dict(at="pero en 1998", bg="fondo-casa-noche", items=[K("vf-charro-triste", h=1000)], label=("ano", "1998"), musica=T),
+    dict(at="son cuatro meses", bg="fondo-casa-noche", items=[K("vf-charro-triste", h=1000, enter="none")], zoom=(1.0, 1.2),
+         label=("rojo", "4 MESES"), musica=T),
+    dict(at="hasta que por fin", bg="fondo-casa-noche", items=[K("vicente-hijo", h=1000)], label=("cartel", "LIBRE")),
+    dict(at="vendes mas de", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("disco-oro", h=650, y=1500, anim="bob")],
+         fx={"contador": (0, 65, "+", "MILLONES DE DISCOS"), "confeti": 1}),
+    dict(at="ganas premios grammy", bg="fondo-palenque", items=[K("vf-charro-sombrero", h=1050)], label=("cartel", "GRAMMY"), fx={"confeti": 1},
+         sfx=[("sfx-aplausos", 0, 0.5)]),
+    dict(at="en 2016 das", bg="fondo-estadio-azteca", items=[K("vf-mayor-cantando", h=1050)], label=("ano", "2016")),
+    dict(at="gratis frente a", bg="fondo-estadio-azteca", items=[K("vf-mayor-saludando", h=1000)],
+         fx={"contador": (0, 80000, "+", "PERSONAS"), "confeti": 1}, sfx=[("sfx-aplausos", 0, 0.7)]),
+    dict(at="en 2021 sufres", bg="fondo-rancho", items=[K("vf-mayor-saludando", h=1000, anim="none")], label=("ano", "2021"), musica=T),
+    dict(at="el 12 de diciembre", bg="fondo-foco-oscuro", items=[K("sombrero-charro", h=420, y=1400, anim="none")],
+         label=("nombre", "1940 – 2021"), musica=T),
+    dict(at="miles de personas", bg="fondo-despedida", items=[K("mariachi", h=700, y=1700)], musica=T),
+    dict(at="el nino que le", bg="fondo-cine-antiguo", items=[K("vf-nino-cine", h=900, enter="none")], flash=0, zoom=(1.12, 1.0)),
+    dict(at="termino siendo el rey", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("vf-charro-brazos", h=1150)],
+         label=("cartel", "EL REY"), fx={"confeti": 1}, sfx=[("sfx-aplausos", 0, 0.6)]),
+    dict(at="esta es su historia", bg="fondo-estadio-azteca", items=[K("vf-mayor-saludando", h=1100)]),
+    dict(at="el proximo video", bg="fondo-foco-oscuro", items=[K("luis-miguel", h=950, sil=True, cabeza=0.17, enter="none", anim="none")],
+         label=("cartel", "LUIS MIGUEL"), label_at="luis miguel", zoom=(1.0, 1.05)),
+]

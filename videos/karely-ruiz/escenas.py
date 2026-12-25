@@ -1,0 +1,65 @@
+# Escenas de «Tu vida si fueras Karely Ruiz». Cada una empieza en la frase «at» de texto.txt.
+# La primera es la ruleta de famosos (fotos cara-*.png de recursos/ruleta).
+
+
+def K(s, x=0.5, h=1000, **kw):
+    return dict(s=s, x=x, h=h, **kw)
+
+
+T = "triste"
+NL = (0.553, 0.392)
+ESCENAS = [
+    dict(tipo="ruleta", elegido="karely-ruiz", nombre="KARELY RUIZ"),
+    dict(at="naces el 28", bg="fondo-casa-humilde", items=[K("mama-karely", h=1000)], label=("ano", "2000")),
+    dict(at="en monterrey nuevo leon", bg="mapa-mexico", zoom=(1.1, 1.5), foco=NL, fx={"pin": (NL[0], NL[1], "MONTERREY")}),
+    dict(at="y te llamas karely", bg="fondo-casa-humilde", items=[K("kr-nina-feliz", h=900)], zoom=(1.0, 1.2), foco=(0.5, 0.55),
+         label=("nombre", "KARELY ALEJANDRA\nRUIZ GARCÍA")),
+    dict(at="creces en apodaca", bg="fondo-casa-humilde", items=[K("kr-nina-feliz", h=900, enter="none")], label=("cartel", "APODACA")),
+    dict(at="de nina vendes dulces", bg="fondo-centro-monterrey", items=[K("kr-nina-dulces", h=900, anim="desliza")]),
+    dict(at="mientras tu mama cuida", bg="fondo-casa-humilde", items=[K("mama-karely", h=1000)]),
+    dict(at="una de tus hermanas", bg="fondo-casa-humilde", items=[K("hermanita", h=750)], musica=T),
+    dict(at="y tu le prometes", bg="fondo-casa-humilde", items=[K("kr-nina-promesa", h=900)], zoom=(1.0, 1.15)),
+    dict(at="esa promesa todavia", bg="fondo-foco-oscuro", items=[K("kr-nina-promesa", h=900, enter="none")], zoom=(1.0, 1.25), foco=(0.5, 0.45)),
+    dict(at="en 2016 subes", bg="fondo-recamara", items=[K("kr-teen-celular", h=1000)], label=("ano", "2016")),
+    dict(at="casi nadie la ve", bg="fondo-recamara", items=[K("celular", h=650, y=1450, anim="bob")],
+         fx={"contador": (0, 3, "", "LIKES")}),
+    dict(at="terminas la prepa", bg="fondo-escuela-enfermeria", items=[K("kr-teen-enfermera", h=1000)], label=("tag", "ENFERMERA")),
+    dict(at="pero un exnovio", bg="fondo-recamara", items=[K("exnovio", h=1000)], musica=T, sfx=[("sfx-buzzer", 0, 0.4)]),
+    dict(at="todos se burlan", bg="fondo-escuela-enfermeria", items=[K("gente-burlandose", h=750)], musica=T),
+    dict(at="son los dias mas", bg="fondo-recamara", items=[K("kr-teen-llorando", h=800, anim="none")], zoom=(1.0, 1.2), musica=T),
+    dict(at="y en lugar de esconderte", bg="fondo-foco-oscuro", items=[K("kr-teen-decidida", h=1000)], flash=0),
+    dict(at="si todos te van", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("kr-teen-decidida", h=1050, enter="none")],
+         label=("nombre", "BAJO TUS\nREGLAS"), label_at="bajo tus reglas"),
+    dict(at="empiezas a subir", bg="fondo-estudio-fotos", items=[K("kr-modelo-posando", h=1050)], sfx=[("sfx-camara", 0.2, 0.5)]),
+    dict(at="y tus seguidores", bg="fondo-estudio-fotos", items=[K("kr-adulta-celular", h=1000)],
+         fx={"contador": (100, 9000, "", "SEGUIDORES")}),
+    dict(at="dejas la carrera", bg="fondo-escuela-enfermeria", items=[K("kr-adulta-celular", h=1000, anim="none")], label=("rojo", "ADIÓS")),
+    dict(at="trabajas como modelo", bg="fondo-antro", items=[K("kr-modelo-posando", h=1050, anim="baile")]),
+    dict(at="en 2021 abres", bg="fondo-sala-lujo", items=[K("kr-adulta-celular", h=1000)], label=("ano", "2021")),
+    dict(at="y en poco tiempo", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("kr-adulta-feliz", h=1100)], fx={"confeti": 1},
+         sfx=[("sfx-aplausos", 0, 0.5)]),
+    dict(at="te invitan a la", bg="fondo-set-tv", items=[K("kr-adulta-tele", h=950)]),
+    dict(at="en 2022 celebras", bg="fondo-fiesta-rosa", items=[K("kr-adulta-barbie", h=1050)], label=("ano", "2022"), fx={"confeti": 1}),
+    dict(at="y ya tienes mas", bg="fondo-fiesta-rosa", items=[K("kr-adulta-barbie", h=1050, enter="none", anim="baile")],
+         fx={"contador": (0, 7, "+", "MILLONES DE SEGUIDORES")}),
+    dict(at="con tu dinero pagas", bg="fondo-hospital", items=[K("kr-adulta-ayudando", x=0.3, h=950), K("joven-hospital", x=0.72, h=650, y=1500, delay=0.2)]),
+    dict(at="y donas comida", bg="fondo-sala-lujo", items=[K("perrito-refugio", h=550, y=1500, anim="bob")]),
+    dict(at="te casas con jhon", bg="fondo-sala-lujo", items=[K("jhon-dj", h=1000)], label=("nombre", "JHON")),
+    dict(at="y el 2 de febrero", bg="fondo-hospital", items=[K("kr-mama-bebe", h=1000)], label=("ano", "2025"), fx={"confeti": 1}),
+    dict(at="ese mismo ano te subes", bg="fondo-ring-box", items=[K("kr-boxeadora", x=0.3, h=1000), K("karina-garcia", x=0.72, h=950, delay=0.2)],
+         sfx=[("sfx-caja", 0, 0.4)]),
+    dict(at="y le ganas a", bg="fondo-ring-box", items=[K("kr-boxeadora-gana", h=1050)], label=("cartel", "¡NOCAUT!"), flash=0,
+         fx={"confeti": 1}, sfx=[("sfx-aplausos", 0, 0.6)]),
+    dict(at="pero en julio de 2026", bg="fondo-casa-lujo-noche", items=[K("ladron", h=1000, anim="tiembla")], label=("ano", "2026"),
+         musica=T, sfx=[("sfx-buzzer", 0, 0.35)]),
+    dict(at="golpean a tu esposo", bg="fondo-casa-lujo-noche", items=[K("kr-adulta-asustada", h=1000)], musica=T),
+    dict(at="por suerte tu familia", bg="fondo-sala-lujo", items=[K("kr-mama-bebe", h=1000)]),
+    dict(at="hoy tienes mas", bg="fondo-rayos-rosa", gira_fondo=True, items=[K("kr-adulta-feliz", h=1100)],
+         fx={"contador": (0, 11, "+", "MILLONES EN INSTAGRAM"), "confeti": 1}),
+    dict(at="la nina que vendia", bg="fondo-centro-monterrey", items=[K("kr-nina-dulces", h=900, enter="none")], flash=0, zoom=(1.12, 1.0)),
+    dict(at="y queria ser enfermera", bg="fondo-casa-humilde", items=[K("kr-nina-promesa", h=900)]),
+    dict(at="termino ayudando a", bg="fondo-hospital", items=[K("kr-adulta-ayudando", h=1050)], label=("cartel", "AYUDANDO A OTROS")),
+    dict(at="esta es su historia", bg="fondo-sala-lujo", items=[K("kr-adulta-feliz", h=1100)]),
+    dict(at="el proximo video", bg="fondo-foco-oscuro", items=[K("peso-pluma", h=950, sil=True, cabeza=0.17, enter="none", anim="none")],
+         label=("cartel", "PESO PLUMA"), label_at="peso pluma", zoom=(1.0, 1.05)),
+]
