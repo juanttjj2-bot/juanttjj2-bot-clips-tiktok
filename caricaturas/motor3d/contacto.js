@@ -61,7 +61,7 @@ export function resuelve(N, l, P, R, brazo, dobla) {
   if (R.punta) { const c = medidas(N), r = c.dedo[`d${l}02`] * e * .8, n = (R.normal || V(0, 1, 0)).clone().normalize(), meta = R.punta.clone().addScaledVector(n, r * .6); for (let i = 0; i < 8; i++) { const f = meta.clone().sub(yema(N, l)); if (f.length() < .0008) break; mueve(f) } return revisa() }
   if (R.apoya) for (let i = 0; i < 7; i++) { const p = choque(N, l, P, R, e, q => q !== 'ante'); if (!p || p.d > .16 * e || Math.abs(p.d) < .001) break; mueve(p.n, -p.d) }
   else for (let i = 0; i < 7; i++) { const p = choque(N, l, P, R, e); if (!p || p.d > -.001) break; mueve(p.n, -p.d) }
-  if (R.apoya) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const n = `d${l}${i}${j}`, mio = q => q.startsWith(`d${l}${i}`) && +q[3] >= j, a0 = R.dedos[i][j]; let a = a0; for (let k = 0; k < 9; k++) { dobla(i, j, a + .07); N.G.updateMatrixWorld(true); const p = choque(N, l, P, R, e, mio); if (p && p.d < 0) break; a += .07 } dobla(i, j, a) }
+  if (R.apoya) for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const n = `d${l}${i}${j}`, mio = q => q.startsWith(`d${l}${i}`) && +q[3] >= j, a0 = R.dedos[i][j]; let a = a0; for (let k = 0; k < (R.cierra ?? 9); k++) { dobla(i, j, a + .07); N.G.updateMatrixWorld(true); const p = choque(N, l, P, R, e, mio); if (p && p.d < 0) break; a += .07 } dobla(i, j, a) }
   revisa()
 }
 function rodea(N, l, P, R, e, mueve, dobla) {

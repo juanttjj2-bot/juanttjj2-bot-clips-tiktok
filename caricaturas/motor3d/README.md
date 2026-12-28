@@ -32,3 +32,6 @@ Segunda pasada al final de cada cuadro: `toques(Object.values(N), cosas, f, toma
 - Tocar a otro: `hombro(q, M, l)`, `brazoDe(q, M, l, g)` si es más alto, `chocala(q, punto, normal)` para el choque de palmas.
 - `cosa.userData.aire = 1` si no es sólida (agua, humo). `suelta: 1` en la pose para no cerrar los dedos.
 - Avisos en `CHOCA.avisa`: `traspasa`, `se enciman`, `cabezas encimadas`, `brinca`. Muestra: `../contacto/prueba2.js`. Necesita `three-mesh-bvh` junto a `three`.
+
+## Agarre (`agarre.js`) y auditoría (`audita.js`)
+`sujeta` acomoda la mano según el `agarre` de la cosa y la deja pegada a la palma; `fija: 1` es para lo clavado en el lugar (tubo del camión). `escena.mudo()` corre un cuadro sin dibujar; `herramientas/audita.sh NOMBRE [cada] [desde-hasta]` recorre el video y deja en `trabajo/audita-NOMBRE.txt` lo que se traspasa: CONTACTO (manos), CUERPO (brazos, piernas, cabeza, torso) y MANO (ángulo que un humano no puede).

@@ -1,5 +1,4 @@
 """Portada: mete un plano extra en una copia de video.js.  python pena/miniatura.py  ->  pena/_mini.js   (cuadro 30030)"""
-s = open('pena/video.js').read()
 P = """
     S(1000, 'estadio', (u, un, c, K) => {
       X.est = K; K.haz.visible = false
@@ -13,4 +12,7 @@ P = """
       const letra = (t, X, Y, tam, col, g) => { x.save(); x.translate(X * W, Y * H); x.rotate(g); x.font = '900 ' + tam * M + 'px Mont'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = tam * .30 * M; x.strokeStyle = '#150a22'; x.strokeText(t, 0, tam * .07 * M); x.strokeText(t, 0, 0); const q = x.createLinearGradient(0, -tam * .42 * M, 0, tam * .42 * M); col.forEach((v, i) => q.addColorStop(i / (col.length - 1), v)); x.fillStyle = q; x.fillText(t, 0, 0); x.restore() }
       letra('+$1,000,000', .30, .135, 158, ['#d8ffb0', '#5ce65a', '#1fa83a'], -.03) }, { luzSigue: 1 })
 """
-i = s.rindex('\n  }\n})'); open('pena/_mini.js', 'w').write(s[:i] + P + s[i:])
+s = open('pena/video.js').read()
+u = "import * as Z from './base.js'\nconst { E, THREE, V, C, N, X, D, REPARTO, pon, P, rie, ala, abajo, senala, lluvia } = { ...Z, REPARTO: R0 }\n"
+s = s.replace("import a from", "import { REPARTO as R0 } from '../motor3d/reparto.js'\n" + u.replace('E, ', '', 1) + "import a from", 1).replace('d(S) } })', 'd(S)' + P + '} })')
+open('pena/_mini.js', 'w').write(s)

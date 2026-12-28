@@ -2,12 +2,13 @@
 //   import * as E from '../motor3d/episodio.js'
 //   E.crea({ voz: 'nombre', elenco: ['brote', 'foco', 'vale'], async prepara(X) { X.cosa = ... }, lugares: { mio: () => ({ E, anima, d }) }, tomas(S) { S(t0, 'parque', (u, un, c) => {...}, (u, un) => {...letras...}, { ap, osc, luzSigue }) } })
 //   u: segundos dentro de la toma;  un: 0 a 1;  c: camara { pos, mira, fov, giro, foco, tiembla, flash, gris }.  T, W, H, M y x cambian solos en cada cuadro.
-import { dibujo, THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, lienzo, textura } from './motor3d.js'
+import { dibujo, THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, lienzo, textura , MANOS } from './motor3d.js'
 import { azar } from './ciudad.js'
 import { lugar } from './escenarios.js'
 import { actor, REPARTO } from './reparto.js'
 import { CHOCA } from './contacto.js'
-import { toques } from './toques.js'
+import { toques, fijas } from './toques.js'
+import { sujeta, acompana } from './agarre.js'
 import { espacio } from './utileria.js'
 import * as D from './director.js'
 import { nuevo, gente, NUEVOS } from '../regreso/elenco2.js'
@@ -29,7 +30,8 @@ export const l0 = n => voz[n - 1].t, l1 = n => voz[n - 1].f, pal = (n, k) => { c
 export const pon = (n, o) => D.pon(M3, n, o), usados = new Set()
 export const cosa = (o, x = 0, y = 0, z = 0, ry = 0, s = 1, capa) => { const c = capa || M3.capa(); (c === 'A' ? A : act.E).add(o); if (c === 'A') actA.push(o); o.visible = true; o.position.set(x, y, z); o.rotation.set(0, ry, 0); o.scale.setScalar(s); usados.add(o); return o }
 export const cab = n => mundoDe(N[n], 'cabeza', V(0, n === 'vale' ? .17 : .27, 0)), mano = (n, l, v) => mundoDe(N[n], 'mano' + l, v)
-export const enMano = (o, n, l, d, rot = [0, 0, 0], s = 1) => { const m = mano(n, l), g = N[n].G.rotation.y, q = d.clone().applyAxisAngle(V(0, 1, 0), g); cosa(o, m.x + q.x, m.y + q.y, m.z + q.z, 0, s).rotation.set(rot[0], rot[1] + g, rot[2], 'YXZ') }
+export const enMano = (o, n, l, d, rot = [0, 0, 0], s = 1) => { const m = mano(n, l), g = N[n].G.rotation.y, q = d.clone().applyAxisAngle(V(0, 1, 0), g); cosa(o, m.x + q.x, m.y + q.y, m.z + q.z, 0, s).rotation.set(rot[0], rot[1] + g, rot[2], 'YXZ'); if (o.userData.agarre) sujeta(o, N[n], l, o.position.clone(), o.quaternion.clone(), s) }
+export const conDos = (o, n, l) => acompana(o, N[n], l)   // la otra mano toma lo mismo
 export const masa = (k, n, fn, o) => { const m = masas[k] ||= gente(n, fn, o); m.userData.aire = 1; return m }   // multitud: cosa(masa('fila', 200, (i, r) => ({ x, z, g })))
 export const sube = (u, d, w = .35) => { const k = lim((u - d) / w); return k <= 0 ? .0001 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2 }   // aparece con rebote
 export const li = (a, b, t) => V(...a).lerp(V(...b), t), aterriza = u => paso(0, 1, lim(u)) 
@@ -38,7 +40,7 @@ export const med = (c, u, x, z, { d = 2.15, y = 1.15, my = 1.02, lat = .25, fov 
 export const cara = (c, u, x, z, o = {}) => med(c, u, x, z, { d: 1.45, y: 1.22, my: 1.20, fov: 36, lat: .16, push: .35, ...o })
 
 export function crea(cfg) {
-  CFG = cfg; if (cfg.dibujo) dibujo(); window.escena = { FPS, get DUR() { return DUR }, prepara, pinta, encima, lista }; return window.escena
+  CFG = cfg; if (cfg.dibujo) dibujo(); window.escena = { FPS, mudo() { est.dibuja = () => {}; CHOCA.cuerpo = 1; const o = pinta; window.escena.pinta = f => { MANOS.mide = []; o(f); const m = {}; for (const x of MANOS.mide) m[x[0]] = x; for (const [q, a, b, c] of Object.values(m)) if (N[q.split(' ')[0]].G.visible && (a > 100 || Math.abs(b) > 60 || Math.abs(c) > 125)) console.warn(`MANO ${f} ${q} dobla ${a} lado ${b} giro ${c}`) } }, get DUR() { return DUR }, prepara, pinta, encima, lista }; return window.escena
 }
 async function prepara(W, H) {
   est = estudio(W, H); voz = await (await fetch(`/voz_${CFG.voz}.json`)).json(); DUR = Math.round((CFG.dur || voz.at(-1).f + (CFG.cola ?? .9)) * 30) / 30
@@ -53,13 +55,13 @@ function lista(c) {
   const F = TOMAS.map((s, i) => [s.t0, TOMAS[i + 1]?.t0 ?? DUR]); if (c === 'pico') return F.map(([a, b]) => Math.floor((a + (b - a) * .72) * 30)); if (c === 'tomas') return [...new Set(F.flatMap(([a, b]) => [.12, .5, .92].map(k => Math.floor((a + (b - a) * k) * 30))))]
   const [, n, p = 0, q = 1] = c.match(/cada(\d+)(?::(\d+)\/(\d+))?/); const R = []; for (let f = 0, i = 0; f < DUR * 30 - .5; f += +n, i++) if (i % q == p) R.push(f); return R
 }
-const sitioL = n => L[n] ||= CFG.lugares?.[n] ? CFG.lugares[n]() : n === 'espacio' ? espacio() : SITIOS.includes(n) ? sitio(n) : lugar(n)
+const sitioL = n => { if (L[n]) return L[n]; const l = L[n] = CFG.lugares?.[n] ? CFG.lugares[n]() : n === 'espacio' ? espacio() : SITIOS.includes(n) ? sitio(n) : lugar(n); l.fijas = fijas(l.E); return l }
 function luces(l, s, c) { let h, d; l.E.traverse(o => { if (o.isHemisphereLight) h ||= o; if (o.isDirectionalLight) d ||= o }); if (d && s.l !== 'espacio' && l.d !== 0) { const p = c.mira; if (!d.userData.p) { d.userData.p = d.position.clone(); d.userData.m = d.target.position.clone() } d.position.copy(d.userData.p); d.target.position.copy(d.userData.m); if (s.luzSigue) { d.position.add(V(p.x, 0, p.z)); d.target.position.add(V(p.x, 0, p.z)) } d.target.updateMatrixWorld() } const { h: a, d: b } = A.userData; if (h) { a.color.copy(h.color); a.groundColor.copy(h.groundColor); a.intensity = h.intensity } if (!d) return; b.color.copy(d.color); b.intensity = d.intensity; b.position.copy(d.position); b.target.position.copy(d.target.position); const q = d.shadow.camera; Object.assign(b.shadow.camera, { left: q.left, right: q.right, top: q.top, bottom: q.bottom, near: q.near, far: q.far }); b.shadow.camera.updateProjectionMatrix(); b.target.updateMatrixWorld() }
 function pinta(f) {
   T = f / FPS; D.fijaT(T); let k = 0; while (k < TOMAS.length - 1 && T >= TOMAS[k + 1].t0 - 1e-6) k++; const s = TOMAS[k], fin = TOMAS[k + 1]?.t0 ?? DUR, u = T - s.t0, un = lim(u / (fin - s.t0)), l = sitioL(s.l), ca = est.cam; act = { E: l.E, ap: s.ap || 0, osc: s.osc || 0 }; CFG.toma = { s, u, un, k, fin }; enc = s.enc
   for (const n in N) { N[n].G.removeFromParent(); N[n].G.visible = false; N[n].toca = null } for (const o of usados) o.removeFromParent(); usados.clear(); actA = []
   if (l.puesto) { l.puesto.visible = !!s.puesto; l.arbusto.visible = false } if (l.gente) l.gente.visible = s.gente !== 0; if (l.balon) l.balon.visible = false
-  CFG.limpia?.(X); l.estela?.(0, 0); l.anima(s.quieto ? 3 : T); reloj.uT.value = T; const c = { pos: V(0, 1.3, 3), mira: V(0, 1, 0), fov: 42, giro: 0, foco: 0, flash: 0, gris: s.gris || 0, ap: act.ap, osc: act.osc * paso(0, .3, u) }; s.haz(u, un, c, l); toques(Object.values(N).filter(n => n.G.visible), [...usados], f, s.t0)
+  CFG.limpia?.(X); l.estela?.(0, 0); l.anima(s.quieto ? 3 : T); reloj.uT.value = T; const c = { pos: V(0, 1.3, 3), mira: V(0, 1, 0), fov: 42, giro: 0, foco: 0, flash: 0, gris: s.gris || 0, ap: act.ap, osc: act.osc * paso(0, .3, u) }; s.haz(u, un, c, l); toques(Object.values(N).filter(n => n.G.visible), [...usados], f, s.t0, l.fijas)
   if (c.tiembla) { c.pos.x += c.tiembla * Sn(83); c.pos.y += c.tiembla * Sn(97, 1); c.mira.y += c.tiembla * .5 * Sn(71, 2) }
   if (c.lejos !== ca.far) { ca.far = c.lejos || 400 }
   ca.position.copy(c.pos); ca.fov = c.fov; ca.up.set(Math.sin(c.giro), Math.cos(c.giro), 0); ca.lookAt(c.mira); { const k = 1000 * (est.W / est.H || 9 / 16), b = s.baja ?? (est.H > est.W ? .07 : 0); ca.setViewOffset(k, 1000, 0, -1000 * b, k, 1000) } ca.updateProjectionMatrix(); ca.updateMatrixWorld()
