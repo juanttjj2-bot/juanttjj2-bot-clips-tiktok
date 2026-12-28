@@ -47,9 +47,9 @@ export const graba = (n, o = {}, i = 0) => { pon(n, { ex: 'gozo', D: tiene(-1, 1
 export const G = (L, f = () => ({})) => L.forEach(([n, x, z, g = 0, o = {}], i) => P(n, { x, z, g, ...f(i, n), ...o }))
 const Q4 = new THREE.Quaternion()
 export const vuela = (x, y, z, inc, o = {}, n = 'brote', g = PI / 2 - .25) => { const q = pon(n, { x, y, z, g, ...o }); q.G.quaternion.multiply(Q4.setFromAxisAngle(V(1, 0, 0), inc)); q.G.updateMatrixWorld(true); return q }   // inc: PI/2 = boca abajo
-export const brazosF = (y = 1.42) => ({ D: br(V(-.30, y, .16), V(-.2, 1, .2), V(-.1, -.2, 1), V(-1, .2, 0), { abre: .16, dedos: g4(.05, .08, .05), pulgar: [0, .4, 0, 0], suelta: 1 }), I: br(V(.30, y, .16), V(.2, 1, .2), V(.1, -.2, 1), V(1, .2, 0), { abre: .16, dedos: g4(.05, .08, .05), pulgar: [0, .4, 0, 0], suelta: 1 }) })
+export const brazosF = (y = 1.42) => ({ D: br(V(-.30, y, .04), V(-.2, 1, 0), V(-.1, -.2, 1), V(-1, .2, 0), { abre: .16, dedos: g4(.05, .08, .05), pulgar: [0, .4, 0, 0], suelta: 1 }), I: br(V(.30, y, .04), V(.2, 1, 0), V(.1, -.2, 1), V(1, .2, 0), { abre: .16, dedos: g4(.05, .08, .05), pulgar: [0, .4, 0, 0], suelta: 1 }) })
 export const piesP = { D: { en: V(-.13, .16, -.10), giro: [.6, 0, 0] }, I: { en: V(.13, .16, -.12), giro: [.6, 0, 0] } }
-export const piso = (o, x = -.75, z = -1.90, n = 'brote', g) => vuela(x, .16, z, PI / 2, { ...brazosF(1.20), pies: piesP, ...o }, n, g)
+export const piso = (o, x = -.75, z = -1.90, n = 'brote', g) => vuela(x, .22, z, PI / 2, { ...brazosF(1.20), pies: piesP, ...o }, n, g)
 export const tiende = (x, y, z, g0 = 0, o = {}, n = 'brote') => { const q = pon(n, { D: abajo(-1, 0), I: abajo(1, 0), ...o }); q.G.quaternion.setFromEuler(new THREE.Euler(-PI / 2, 0, 0)).premultiply(new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), g0)); q.G.position.set(x, y, z); q.G.updateMatrixWorld(true); return q }
 export const enCama = (o = {}) => { tiende(-2.05, .72, -.92, 0, { cab: [.16, 0, 0], ...o }); cosa(X.cob, -2.05, .67, -1.05).scale.set(.97, .95, 1.10) }
 export const SAL = [['ana', -2.25, -.95], ['memo', -.75, -.95], ['sofi', .75, -.95], ['lalo', 2.25, -.95], ['fut', -2.25, .50]]
