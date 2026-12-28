@@ -4,7 +4,7 @@ Eres el director de animación, editor de video e ingeniero de renderizado de es
 
 ## FORMATO NUEVO DE BROTE (desde el 28 dic 2026; manda sobre lo de abajo si chocan)
 Detalle y análisis de las 4 referencias en `FORMATO-HISTORIA.md`. Ejemplo hecho: `regano/`.
-- **Nada de plática entre personajes.** Una sola narradora le cuenta la historia a quien mira, en segunda persona y presente («tú»). Los demás solo sueltan frases de 1 a 8 palabras.
+- **Nada de plática entre personajes.** Un solo narrador (hombre, voz «Orus», siempre el mismo) le cuenta la historia a quien mira, en segunda persona y presente («tú»). Los demás solo sueltan frases de 1 a 8 palabras.
 - **Pregunta tipo poder o regla absurda en tu vida diaria**, no ciencia del planeta. Con un número que crece y se ve flotando sobre la cabeza.
 - **Arranque en medio de la acción**, sin saludo; luego la pregunta; luego los días o niveles.
 - **Un dato real comprobado** metido como remate, con su fuente en pantalla.
@@ -98,10 +98,10 @@ Reglas dadas por el usuario el 23 dic 2026 para TODOS los próximos videos. Dond
 - **Contacto sin traspasar (pedido el 23 dic 2026):** nadie atraviesa nada al sentarse, tocarse la cara, apretar un botón o tomar un objeto. Sentado: cadera y muslos encima del cojín, rodillas en el borde, pies en el piso, manos sobre los muslos. Lo hace `motor3d/contacto.js`; en la escena se usa `asiento`, `mejilla`, `aprieta` o `toma` (ver `motor3d/README.md`). Antes de cada render: pasar la escena con `CHOCA.avisa = []`, corregir lo que salga y mirar de cerca los cuadros de contacto.
 - **Cortos (pedido el 23 dic 2026):** vertical 9:16, 1 minuto en promedio.
 
-- **La pregunta es el gancho y se dice con FUERZA (pedido el 24 dic 2026, para todos los próximos videos):** la línea 1 no va en el tono calmado y seco de la narradora.
+- **La pregunta es el gancho y se dice con FUERZA (pedido el 24 dic 2026, para todos los próximos videos):** la línea 1 no va en el tono calmado y seco del narrador.
   - **En el comando de Gemini**, poner siempre este bloque aparte, antes de las líneas, y la línea 1 con las palabras clave en MAYÚSCULAS:
-    «LÍNEA 1, EL GANCHO: es la frase más importante. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de la última idea y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.»
-  - **Al recibir el audio:** oír y medir la línea 1 (volumen y tono contra las demás líneas de la narradora). Si salió plana, avisar y pedir otra vez solo esa línea antes de animar; subirle el volumen no sustituye la intención.
+    «LÍNEA 1, EL GANCHO: es la frase más importante. El NARRADOR conserva su misma voz «Orus», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de la última idea y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.»
+  - **Al recibir el audio:** oír y medir la línea 1 (volumen y tono contra las demás líneas del narrador). Si salió plana, avisar y pedir otra vez solo esa línea antes de animar; subirle el volumen no sustituye la intención.
   - **En la mezcla y la imagen:** la voz del gancho un poco al frente, silencio corto antes de la palabra clave y golpe grave al decirla, con acercamiento de cámara y la palabra grande en pantalla.
   - **Ritmo del gancho (pedido el 24 dic 2026):** «acelera la voz de la pregunta de gancho». La fuerza no debe hacerla lenta: que dure unos 3.5 a 3.8 s, acelerando la grabación sin cambiar el tono (`RAPIDEZ` en `brinco/voces.py`) y dejando solo una pausa corta antes de la palabra clave.
 - **La RESPUESTA manda (pedido el 24 dic 2026, para todos los próximos videos):** quiere una respuesta más concisa y con mucho más peso: «respóndeme con datos, con científicos».

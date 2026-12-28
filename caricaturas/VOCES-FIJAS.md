@@ -1,7 +1,8 @@
 # Voces fijas del mundo de Brote
 Regla del canal: cada personaje conserva SIEMPRE la misma voz, de un episodio a otro. Copiar estas líneas tal cual en cada comando de Gemini; no cambiar ni el nombre de la voz ni la descripción. Todos hablan en mexicano de barrio de la Ciudad de México.
 
-- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- NARRADOR (desde el 28 dic 2026, en TODOS los videos nuevos): usa siempre la voz «Orus». Hombre de unos 30 años, voz grave, firme y con mucha presencia, el clásico narrador viral de historias de TikTok: rápido, seguro, con intriga y humor seco.
+- NARRADORA (retirada; solo videos anteriores): usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
 - BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
 - VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
 - PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.

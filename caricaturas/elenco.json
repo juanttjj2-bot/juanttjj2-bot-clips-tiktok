@@ -2,6 +2,7 @@
   "protagonista": "brote",
   "aviso": "PROVISIONAL: 'brote' solo está para probar. Crear el protagonista con el usuario (referencias/personaje.md) y cambiarlo aquí.",
   "voces": {
+    "NARRADOR": { "letra": "n", "voz": "Orus" },
     "NARRADORA": { "letra": "n", "voz": "Kore" },
     "BROTE": { "letra": "b", "voz": "Puck", "actor": "brote" },
     "VALE": { "letra": "v", "voz": "Aoede", "actor": "vale" },
