@@ -16,6 +16,9 @@ Regla del canal: cada personaje conserva SIEMPRE la misma voz, de un episodio a 
 - UGA: usa siempre la voz «Fenrir». Cavernícola joven, ronco, emocionado por todo.
 - ABUELA (de Brote): usa siempre la voz «Sulafat». Viejita dulce y calientita, con carácter, de las que regañan con cariño.
 - MAMÁ (de Brote): usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
+- SOFI: usa siempre la voz «Zephyr». Chava de unos 17 años, compañera de clase, lista y alarmista.
+- DOCTORA: usa siempre la voz «Erinome». Mujer de unos 35 años, seria y muy profesional, aunque diga algo absurdo.
+- PROFE BETO: usa siempre la voz «Sadaltager». Señor de unos 60 años, maestro de matemáticas, cansado de la vida.
 
 ## Al recibir cada audio
 1. La primera grabación aprobada de cada personaje es su muestra oficial: guardar un corte de 5 a 10 s en `caricaturas/voces/<personaje>.wav`.

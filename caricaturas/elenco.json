@@ -13,6 +13,9 @@
     "DOÑA TUNA": { "letra": "t", "voz": "Gacrux", "actor": "tuna" },
     "GOTA": { "letra": "g", "voz": "Leda", "actor": "gota" },
     "CHAMPI": { "letra": "m", "voz": "Umbriel", "actor": "champi" },
-    "MAMÁ": { "letra": "a", "voz": "Despina", "actor": "mama" }
+    "MAMÁ": { "letra": "a", "voz": "Despina", "actor": "mama" },
+    "SOFI": { "letra": "s", "voz": "Zephyr", "actor": "sofi" },
+    "DOCTORA": { "letra": "d", "voz": "Erinome", "actor": "doc" },
+    "PROFE BETO": { "letra": "p", "voz": "Sadaltager", "actor": "profe" }
   }
 }

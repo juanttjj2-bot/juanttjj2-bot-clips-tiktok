@@ -20,16 +20,45 @@ export const zonaSudadera = (col, pant, piel, g) => `{ ${BASE(g)} vec3 c = diffu
     if (h > .985 && h < .994) c = ${TI}; if (h > 1.045 && length(vec2(vR.x, z)) < .074) c = O * .5; }
   else { c = ${rgb(pant)}; RAYA(h - .640, .003); if (h < .165) c = ${rgb(pant)} * 1.7; RAYA(h - .165, .002); }
   diffuseColor.rgb = c; }`
-export const zonaDelantal = (ves, del, piel, g) => `{ ${BASE(g)} vec3 c = diffuseColor.rgb; vec3 S = ${rgb(ves)}, O = S * .66, W = ${rgb(del)};
+export const zonaDelantal = (ves, del, piel, g, pant) => `{ ${BASE(g)} vec3 c = diffuseColor.rgb; vec3 S = ${rgb(ves)}, O = S * .66, W = ${rgb(del)};
   if (arm) { if (u < .235) { c = u > .212 ? O : S; } RAYA(u - .235, .0024); }
   else if (h > .528 && h < 1.03) { c = h < .565 ? O : S; RAYA(h - .565, .002);
     vec2 pt = fract(vec2(vR.x * 15. + floor(h * 15.) * .5, h * 15.)) - .5; if (length(pt) < .15 && h > .57) c = vec3(1.,.86,.90);
     if (z > .0) { float an = h > .79 ? .058 : mix(.080, .118, smoothstep(.79, .60, h)); if (x < an && h > .585 && h < .935) { c = W; if (h > .64 && h < .725 && x < .058) { c = W * vec3(1.,.86,.80); RAYA(x - .058, .002); RAYA(h - .64, .002); RAYA(h - .725, .002); } } if (h > .583 && h < .935) RAYA(x - an, .0022); if (x < an) { RAYA(h - .585, .0022); RAYA(h - .935, .0022); } if (h > .935 && abs(x - .048) < .010) c = W; }
     if (h > .775 && h < .803 && (x > .055 || z < 0.)) { c = W; } if (x > .055 || z < 0.) { RAYA(h - .775, .002); RAYA(h - .803, .002); } }
-  else if (h <= .528) RAYA(h - .526, .003);
+  else if (h <= .528) { ${pant ? `c = ${rgb(pant)};` : ''} RAYA(h - .526, .003); }
+  diffuseColor.rgb = c; }`
+// playera o camisa: { corta, largo: sin short (h de la orilla del pantalon), raya, cor: corbata, bot: botones, num, puno, bata }
+export const zonaCamisa = (col, pant, piel, g, o = {}) => `{ ${BASE(g)} vec3 c = diffuseColor.rgb; vec3 S = ${rgb(col)}, O = S * vec3(.70,.66,.72);
+  if (arm) { ${o.larga ? 'c = u > .405 ? O : S; RAYA(u - .405, .002);' : 'if (u < .245) c = u > .222 ? O : S; RAYA(u - .245, .0024);'} ${o.franja ? `if (abs(u - .19) < .012) c = ${rgb(o.franja)};` : ''} }
+  else if (h > ${o.bata ? '.50' : '.640'}) { c = S; ${o.raya ? `if (fract(h * 11.) < .42) c = ${rgb(o.raya)};` : ''} ${o.banda ? `if (abs(h - .86) < .035) c = ${rgb(o.banda)}; RAYA(h - .825, .0014); RAYA(h - .895, .0014);` : ''}
+    if (z > 0.) { ${o.cor ? `float t = h > .955 ? .017 : mix(.026, .012, smoothstep(.72, .95, h)); if (x < t && h > .70 && h < .992) c = ${rgb(o.cor)}; if (h > .70 && h < .992) RAYA(x - t, .0016);` : ''} ${o.bot ? 'if (x < .0055 && h > .66) c = O; if (abs(fract(h * 13.) - .5) < .11 && x < .011) c = vec3(.95);' : ''} ${o.bata ? `if (x < .030 + .05 * smoothstep(.80, .99, h)) { c = ${rgb(o.bata)}; } RAYA(x - .030 - .05 * smoothstep(.80, .99, h), .002);` : ''} ${o.placa ? 'if (length(vec2(vR.x - .062, (h - .90) * .85)) < .020) c = vec3(1.,.72,.10);' : ''} }
+    if (h > .990) c = O; RAYA(h - .990, .0022); if (h > 1.03) c = ${rgb(piel)}; RAYA(h - 1.03, .002); ${o.bata ? 'RAYA(h - .50, .003);' : ''} }
+  else { c = ${rgb(pant)}; ${o.cinto ? `if (h > .615) c = ${rgb(o.cinto)}; RAYA(h - .615, .002); if (z > 0. && x < .020 && h > .617) c = vec3(1.,.72,.10);` : ''} RAYA(h - .640, .003); ${o.short ? `if (h < .40) c = ${rgb(piel)}; RAYA(h - .40, .003); if (h < .23) c = ${rgb(o.short)}; RAYA(h - .23, .002);` : ''} }
   diffuseColor.rgb = c; }`
 export const NARANJA = '#ff7a1a'
 export const propios = ({ THREE, V, C, toon, borde, tono, pon, lentes, bufanda, mono }) => ({
-  brote2: { dibujo: 1, alto: 1, p: tono('#3fd957', { hojas: '#a6ee35', zapato: '#ffffff', suela: '#ff7a1a', musculo: 1, ceja: '#0f4a24', cejaBaja: .010, linea: .0050, zona: { cuerpo: zonaSudadera(NARANJA, '#2c2f52', '#3fd957', 1.42) } }), cara: { lid: [.30, .30], ceja: [[.1, 0], [.1, 0]] } },
+  brote2: { dibujo: 1, molde: 'brote2', alto: 1, p: tono('#3fd957', { hojas: '#a6ee35', zapato: '#ffffff', suela: '#ff7a1a', musculo: 1, ceja: '#0f4a24', cejaBaja: .010, linea: .0050, zona: { cuerpo: zonaSudadera(NARANJA, '#2c2f52', '#3fd957', 1.42) } }), cara: { lid: [.30, .30], ceja: [[.1, 0], [.1, 0]] } },
   mama: { dibujo: 1, alto: 1.12, p: tono('#7fdc6a', { hojas: '#6b3a24', zapato: '#ff5fa8', suela: '#c83a80', una: '#ff4d6d', ceja: '#4a2414', cejaBaja: .010, linea: .0050, pest: 1, rubor: 'rgba(255,110,120,.50)', zona: { cuerpo: zonaDelantal('#8a3fd0', '#fff2dc', '#7fdc6a', 1.35) } }), cara: { lid: [.22, .22], ceja: [[.2, -.05], [.2, -.05]] }, extra: N => { const m = toon('#ff4d8d'), y = toon('#ffd42a'); for (let i = 0; i < 5; i++) { const a = i * 1.2566; pon(N, 'cabeza', new THREE.SphereGeometry(.034, 18, 12), m, [.200 + .036 * Math.cos(a), 1.560 + .036 * Math.sin(a), .165], .0035).scale.z = .5 } pon(N, 'cabeza', new THREE.SphereGeometry(.024, 16, 12), y, [.200, 1.560, .180], .003) } },
+  // ---- gente de la vida diaria (molde: nino, nina, senora, senor)
+  ...GENTE(tono, { THREE, V, toon, pon, lentes }),
 })
+const CAFE = ['#d9a060', '#8a4a1e', '#3a1a0c'], AZUL = ['#a8e4ff', '#2f8ad8', '#12386e'], VERDE = ['#b8f0a0', '#3a9a4a', '#0c4a20']
+function GENTE(tono, { THREE, V, toon, pon, lentes }) {
+  const h = (molde, piel, pelo, zona, o = {}) => ({ dibujo: 1, molde, alto: o.alto || 1, p: tono(piel, { hojas: pelo, una: '#ffe9d8', ceja: o.ceja || pelo, cejaBaja: .010, linea: .0050, iris: o.iris || CAFE, rubor: 'rgba(255,110,90,.42)', zapato: o.zap || '#ffffff', suela: o.suela || '#3a3358', pest: o.pest, lustre: { hojas: .55, cabeza: .30, zapato: .4 }, zona: { cuerpo: zona(piel) } }), cara: { lid: o.lid || [.28, .28], ceja: [[.1, 0], [.1, 0]] }, extra: o.extra })
+  const cam = (c, p, o, g = 1.42) => piel => zonaCamisa(c, p, piel, g, o), K = V(0, 1.31, 0)
+  const bigote = c => N => { for (const q of [-1, 1]) { const o = pon(N, 'cabeza', new THREE.CapsuleGeometry(.021, .075, 6, 14), toon(c), [q * .047, 1.222, .262], .004); o.rotation.z = Math.PI / 2 - q * .38; o.scale.z = .6 } }
+  const gorra = (c, v) => N => { const m = toon(c, { side: 2 }), g = pon(N, 'cabeza', new THREE.SphereGeometry(.306, 36, 16, 0, 6.3, 0, 1.12), m, [0, 1.352, -.01], .006); g.rotation.x = -.10; const w = pon(N, 'cabeza', new THREE.CylinderGeometry(.21, .21, .020, 32, 1, false, -1.35, 2.7), toon(v), [0, 1.492, .165], .005); w.rotation.x = .16; pon(N, 'cabeza', new THREE.SphereGeometry(.036, 18, 12), toon('#ffcf2e', { lustre: .8 }), [0, 1.555, .235], .004).scale.z = .4 }
+  return {
+    lalo: h('nino', '#e8a874', '#2a1a1e', cam('#ffd42a', '#3a5ad0', { banda: '#ff4d4d' }), { alto: .98 }),
+    ana: h('nina', '#f6c49c', '#8a3f22', cam('#ff6fae', '#4a3a9a', { raya: '#ffd0e4' }), { alto: .96, pest: 1, iris: VERDE, zap: '#ffd42a' }),
+    memo: h('nino', '#a8683e', '#1a1218', cam('#38b6ff', '#2f3252', { raya: '#ffffff' }), { alto: .90, zap: '#ff4d4d' }),
+    sofi: h('nina', '#c98250', '#1f1520', cam('#46d07a', '#2f3252', {}), { alto: 1.0, pest: 1, zap: '#a05cff', extra: N => lentes(N, '#ff4d6d') }),
+    fut: h('nino', '#d6905c', '#5a3018', cam('#ffffff', '#e8263a', { banda: '#e8263a', short: '#ffffff' }), { alto: 1.04, zap: '#2a2540' }),
+    profe: h('senor', '#eebb94', '#8a8fa8', cam('#7fc4b8', '#5a4634', { larga: 1, cor: '#c8283a', cinto: '#3a2418' }, 1.40), { alto: 1.14, zap: '#4a2c1c', extra: N => { lentes(N, '#2a2140') } }),
+    poli: h('senor', '#c98a58', '#2a1a18', cam('#3a6ae0', '#24305e', { larga: 1, bot: 1, placa: 1, cinto: '#1c1830' }, 1.40), { alto: 1.16, zap: '#1f1a30', extra: N => { bigote('#2a1a18')(N); gorra('#24305e', '#15182e')(N) } }),
+    chuy: h('senor', '#dba070', '#3a2418', piel => zonaDelantal('#ff9a3a', '#ffffff', piel, 1.40, '#3a5a9a'), { alto: 1.10, zap: '#4a2c1c', extra: bigote('#3a2418') }),
+    doc: h('mama', '#f2c4a0', '#3a2a4a', cam('#ffffff', '#5ac8c0', { larga: 1, bata: '#5ac8c0' }, 1.35), { alto: 1.12, pest: 1, zap: '#ffffff', iris: AZUL }),
+    vecina: h('mama', '#d8965e', '#b84a24', piel => zonaDelantal('#ff5f7a', '#ffe28a', piel, 1.35), { alto: 1.08, pest: 1, zap: '#38b6ff' }),
+  }
+}
