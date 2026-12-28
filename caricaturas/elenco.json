@@ -12,6 +12,7 @@
     "ROCA": { "letra": "o", "voz": "Charon", "actor": "roca" },
     "DOÑA TUNA": { "letra": "t", "voz": "Gacrux", "actor": "tuna" },
     "GOTA": { "letra": "g", "voz": "Leda", "actor": "gota" },
-    "CHAMPI": { "letra": "m", "voz": "Umbriel", "actor": "champi" }
+    "CHAMPI": { "letra": "m", "voz": "Umbriel", "actor": "champi" },
+    "MAMÁ": { "letra": "a", "voz": "Despina", "actor": "mama" }
   }
 }

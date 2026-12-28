@@ -15,6 +15,7 @@ Regla del canal: cada personaje conserva SIEMPRE la misma voz, de un episodio a 
 - DON CHON: usa siempre la voz «Alnilam». Señor de la época de la Revolución, bigotón, galán anticuado y muy confiado.
 - UGA: usa siempre la voz «Fenrir». Cavernícola joven, ronco, emocionado por todo.
 - ABUELA (de Brote): usa siempre la voz «Sulafat». Viejita dulce y calientita, con carácter, de las que regañan con cariño.
+- MAMÁ (de Brote): usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
 
 ## Al recibir cada audio
 1. La primera grabación aprobada de cada personaje es su muestra oficial: guardar un corte de 5 a 10 s en `caricaturas/voces/<personaje>.wav`.

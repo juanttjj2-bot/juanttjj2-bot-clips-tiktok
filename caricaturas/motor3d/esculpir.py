@@ -81,7 +81,7 @@ CU = [[.10, .12, .08], [.10, .12, .08], [.10, .12, .08], [.10, .12, .08]]; PU = 
 H = {q: mano(BR[q][2], A[q], (0, -1, 0), q, CU, PU, abre=.10, e=ME if PALO else 1.2) for q in (-1, 1)}
 MM = {'cabeza': (cabeza, (-.25, -.25, 1.24), (.25, .25, 1.87), .0045), 'pelo': (pelo, (-.29, -.29, 1.06), (.38, .30, 2.06), .0046), 'sudadera': (sudadera, (-.58, -.24, .80), (.58, .22, 1.44), .0056), 'puno': (puno, (-.58, -.17, .80), (.58, .17, .94), .0036),
       'jean': (jean, (-.21, -.14, .07), (.21, .16, .95), .0065), 'zapato': (zapato, (-.2, -.2, .0), (.2, .12, .16), .0045), 'suela': (suela, (-.2, -.2, -.01), (.2, .13, .05), .0036), 'manoD': (H[-1][0], *H[-1][2], .0021), 'manoI': (H[1][0], *H[1][2], .0021)}
-if PALO: MM = {'cabeza': (cabeza, (-.42, -.40, .98), (.42, .40, 1.82), .0056), **ADO, 'cuerpo': (cuerpo, (-.46, -.12, .05), (.46, .12, 1.19), .0048), 'zapato': MM['zapato'], 'suela': MM['suela'], 'manoD': MM['manoD'], 'manoI': MM['manoI']}
+if PALO: MM = {'cabeza': (cabeza, (-.42, -.40, .98), (.42, .40, 1.82), .0056), **ADO, 'cuerpo': (cuerpo, (-.50, -.17, .05), (.50, .19, 1.19), .0048) if TIPO in propios.CUERPO else (cuerpo, (-.46, -.12, .05), (.46, .12, 1.19), .0048), 'zapato': MM['zapato'], 'suela': MM['suela'], 'manoD': MM['manoD'], 'manoI': MM['manoI']}
 # huesos: nombre -> (padre, inicio, fin)
 HU = {'cadera': (None, (0, .01, .88), (0, .01, .98)), 'pecho': ('cadera', (0, .01, .98), (0, .01, 1.30)), 'cuello': ('pecho', (0, .02, 1.30), (0, .02, 1.42)), 'cabeza': ('cuello', (0, .02, 1.42), (0, .02, 1.8))}
 if PALO: HU = {'cadera': (None, (0, 0, .655), (0, 0, .78)), 'pecho': ('cadera', (0, 0, .78), (0, 0, 1.00)), 'cuello': ('pecho', (0, 0, 1.00), (0, 0, 1.08)), 'cabeza': ('cuello', (0, 0, 1.08), (0, 0, 1.5))}

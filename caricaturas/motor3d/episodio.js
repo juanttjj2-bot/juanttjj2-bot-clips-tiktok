@@ -2,7 +2,7 @@
 //   import * as E from '../motor3d/episodio.js'
 //   E.crea({ voz: 'nombre', elenco: ['brote', 'foco', 'vale'], async prepara(X) { X.cosa = ... }, lugares: { mio: () => ({ E, anima, d }) }, tomas(S) { S(t0, 'parque', (u, un, c) => {...}, (u, un) => {...letras...}, { ap, osc, luzSigue }) } })
 //   u: segundos dentro de la toma;  un: 0 a 1;  c: camara { pos, mira, fov, giro, foco, tiembla, flash, gris }.  T, W, H, M y x cambian solos en cada cuadro.
-import { THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, lienzo, textura } from './motor3d.js'
+import { dibujo, THREE, V, C, lim, mez, paso, toon, borde, reloj, estudio, personaje, lienzo, textura } from './motor3d.js'
 import { azar } from './ciudad.js'
 import { lugar } from './escenarios.js'
 import { actor, REPARTO } from './reparto.js'
@@ -38,7 +38,7 @@ export const med = (c, u, x, z, { d = 2.15, y = 1.15, my = 1.02, lat = .25, fov 
 export const cara = (c, u, x, z, o = {}) => med(c, u, x, z, { d: 1.45, y: 1.22, my: 1.20, fov: 36, lat: .16, push: .35, ...o })
 
 export function crea(cfg) {
-  CFG = cfg; window.escena = { FPS, get DUR() { return DUR }, prepara, pinta, encima, lista }; return window.escena
+  CFG = cfg; if (cfg.dibujo) dibujo(); window.escena = { FPS, get DUR() { return DUR }, prepara, pinta, encima, lista }; return window.escena
 }
 async function prepara(W, H) {
   est = estudio(W, H); voz = await (await fetch(`/voz_${CFG.voz}.json`)).json(); DUR = Math.round((CFG.dur || voz.at(-1).f + (CFG.cola ?? .9)) * 30) / 30
@@ -120,4 +120,4 @@ export function nubeD(R, X0, Y0, tam, u, p, o = {}) {
 export function cifra(v, unidad, u, { x0 = .5, y = .16, de = 0, dur = .7, pre = '', suf = '', dec = 0, tam = 190, col = AM } = {}) { if (u <= 0) return; const k = 1 - (1 - lim(u / dur)) ** 3, n = mez(de, v, k), e = sobre(u / .22) * (1 + .05 * Math.max(0, 1 - Math.abs(u - dur) / .1)), s = pre + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; x.font = `900 ${tam * M}px Mont`; const w = Math.min(1, W * .9 / x.measureText(s).width); tx(s, x0, y, tam * w, col, { e }); if (unidad) placa(unidad, x0, y + tam * .82 * M / H, tam * .36, '#fff', TIN, u - .12) }
 // fuente del dato, chica y discreta:  fuente('NASA, 2019', u)
 export function fuente(s, u, { x0 = .5, y = H > W ? .285 : .955 } = {}) { const k = paso(.25, .5, u); if (k <= 0) return; x.save(); x.globalAlpha = .92 * k; x.font = `900 ${30 * M}px Mont`; const t = 'FUENTE: ' + s.toUpperCase(), w = Math.min(x.measureText(t).width + 40 * M, W * .92); caja(x, x0 * W - w / 2, y * H - 25 * M, w, 50 * M, 14 * M, 'rgba(23,13,38,.78)'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, x0 * W, y * H + 2 * M, W * .88); x.restore() }
-export { THREE, V, C, lim, mez, paso, toon, borde, lienzo, textura, azar, Sn, REPARTO, D }
+export { reloj, THREE, V, C, lim, mez, paso, toon, borde, lienzo, textura, azar, Sn, REPARTO, D }
