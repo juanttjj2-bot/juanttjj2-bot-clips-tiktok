@@ -4,7 +4,17 @@ Escribe DATOS/voz_EPISODIO.json (lo usa el video) y DATOS/cortes/EPISODIO/NNN.wa
 import sys, os, re, json, glob, wave, subprocess, unicodedata, difflib, shutil, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 SR = 24000; DATOS, MODELO = os.environ['DATOS'], os.environ['MODELO']
-plano = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
+_U = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'.split()
+def letra(n):   # 52500 -> cincuenta y dos mil quinientos (el oido escribe las cifras con numeros)
+    if n < 30: return _U[n]
+    if n < 100: return 'treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split()[n // 10 - 3] + (' y ' + _U[n % 10] if n % 10 else '')
+    if n == 100: return 'cien'
+    if n < 1000: return 'ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos'.split()[n // 100 - 1] + (' ' + letra(n % 100) if n % 100 else '')
+    if n < 10 ** 6: return ('' if n < 2000 else letra(n // 1000) + ' ') + 'mil' + (' ' + letra(n % 1000) if n % 1000 else '')
+    return ('un millon' if n < 2 * 10 ** 6 else letra(n // 10 ** 6) + ' millones') + (' ' + letra(n % 10 ** 6) if n % 10 ** 6 else '')
+cifras = lambda s: re.sub(r'\d{1,3}(?:[.,]\d{3})+|\d{1,9}', lambda m: letra(int(re.sub('[.,]', '', m[0]))), s)
+plano = lambda s: _plano(cifras(s))
+_plano = lambda s: re.sub('[^a-z0-9]', '', unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode())
 RUIDO = re.compile('a+u+|g?r+|agu')   # aullidos y grunidos: no son palabras, el oido les pone cualquier cosa
 def leer(p): w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
 def guarda(p, z): o = wave.open(p, 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(z, -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
