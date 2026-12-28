@@ -3,7 +3,8 @@ import * as E from '../motor3d/episodio.js'
 import * as L3 from '../motor3d/lugares3.js'
 import { rayos } from '../regano/cosas.js'
 import { ojeras, ollaT, cobija } from '../frenon/cosas.js'
-import { g, mete, esf, cil } from '../bosque/cosas.js'
+import { g } from '../bosque/cosas.js'
+import { mete, esf, cil } from '../motor3d/utileria.js'
 import { cintura, abajo } from '../motor3d/poses.js'
 const { THREE, V, C, lim, mez, paso, li, cam, med, cara, pon, cosa, l0, l1, pal, titulo, placa, pan, Sn, N, X, mano } = E
 const D = E.D, { br, g4, alza, encoge, extiende, camina, corre, noDedo, toma, mejilla, senala } = D, PI = Math.PI, TIN = D.TIN, T = () => E.T

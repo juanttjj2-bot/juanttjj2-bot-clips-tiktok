@@ -1,0 +1,51 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una historia animada de comedia para jóvenes y adultos, de unos 2 minutos y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de la Ciudad de México, natural. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- RITMO: ágil y seguro, una idea por frase. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 29.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje, de principio a fin.
+- ARCHIVO: entrega el audio en un solo archivo de 30 MB como máximo.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Le cuenta la historia a quien la escucha, como si le estuviera pasando a esa persona: cosas absurdas dichas con toda seriedad. No actúa como personaje ni conversa con nadie.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- MAMÁ: usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
+- SOFI: usa siempre la voz «Zephyr». Chava de unos 17 años, compañera de clase, lista y alarmista.
+- PROFE BETO: usa siempre la voz «Sadaltager». Señor de unos 60 años, maestro de matemáticas, cansado de la vida.
+
+LÍNEA 1, EL GANCHO: es la frase más importante. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS y hace una pausa corta en los puntos suspensivos. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
+
+LÍNEAS
+1. NARRADORA (tráiler): Estás bailando vestido de POLLO frente a ochenta mil personas... y te están haciendo RICO.
+2. NARRADORA (seca): Ayer no tenías ni para el camión.
+3. NARRADORA (intriga): ¿Qué pasaría si te PAGARAN cada vez que pasas VERGÜENZA?
+4. NARRADORA (tranquila): Lunes. Te tropiezas enfrente de todo el salón.
+5. NARRADORA (seca): Quinientos pesos.
+6. NARRADORA (tranquila): Luego le dices «mamá» al profe.
+7. PROFE BETO (ofendido, lento): ¿Cómo me dijiste?
+8. NARRADORA (seca): Dos mil.
+9. NARRADORA (cómplice): El martes saludas a alguien en la calle... que no te estaba saludando a ti. Cinco mil.
+10. NARRADORA (cómplice): En el cine, te ríes solito. En la parte triste. Diez mil.
+11. NARRADORA (tranquila): El miércoles, tu mamá le enseña tus fotos de bebé a la que te gusta.
+12. MAMÁ (feliz, presumiendo): ¡Aquí todavía se chupaba el dedo!
+13. NARRADORA (satisfecha): Cien mil. Nunca habías querido tanto a tu mamá.
+14. NARRADORA (orgullosa): El jueves te compras la casa, el coche, y la tienda donde no te fiaban.
+15. NARRADORA (interesante): En un experimento real, unos estudiantes entraron a un cuarto con una playera que daba pena. Creían que la mitad la había notado. La notó menos de la cuarta parte.
+16. NARRADORA (seca): O sea, casi nadie te está viendo. Pero tú cobras igual.
+17. NARRADORA (épica): El viernes llenas el estadio. Con el traje de pollo. Un millón. Dos millones.
+18. NARRADORA (baja el ritmo): Bailas otra canción... y nada. Cero pesos.
+19. NARRADORA (seria): Porque ya no te da pena. Ya nada te da pena.
+20. NARRADORA (ágil): Te quitan la casa. Te quitan el coche. Y en la tienda, otra vez no te fían.
+21. NARRADORA (tensa): Necesitas una vergüenza más. La más grande de tu vida.
+22. NARRADORA (bajito): Así que vas con Sofi... y le dices la verdad.
+23. BROTE (temblando, sincero): Me gustas... desde la primaria.
+24. NARRADORA (tensa): Silencio. Te arde la cara. Y el número se vuelve loco.
+25. SOFI (tierna, burlona): Ya sabía, menso. Todos sabían.
+26. NARRADORA (seca): Mil millones.
+27. NARRADORA (tranquila): Lunes. Te tropiezas enfrente de todo el salón.
+28. NARRADORA (sonriendo): Y ella se tropieza contigo. A propósito.
+29. SOFI (cómplice): ¿Cuánto nos dieron?
