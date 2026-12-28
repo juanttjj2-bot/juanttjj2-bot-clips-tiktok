@@ -1,4 +1,4 @@
-Genera un solo audio en español MEXICANO con 5 voces distintas. Es una historia animada de comedia para jóvenes y adultos, de unos 2 minutos y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+Genera un solo audio en español MEXICANO con 6 voces distintas. Es una historia animada de comedia para jóvenes y adultos, de unos 9 minutos. Solo voces: sin música, sin efectos, sin ruido de fondo.
 
 REGLAS
 - Acento mexicano de la Ciudad de México, natural. Nada de acento neutro ni de doblaje.
@@ -6,15 +6,16 @@ REGLAS
 - RITMO: ágil y seguro, una idea por frase. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos.
 - Deja 1 segundo completo de silencio entre una línea y la siguiente.
 - Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
-- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 29.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 91.
 - VOCES FIJAS: usa exactamente la voz indicada para cada personaje, de principio a fin.
-- ARCHIVO: entrega el audio en un solo archivo de 30 MB como MÁXIMO. Si pesa más, expórtalo en MP3; si aun así se pasa, divídelo en partes de menos de 30 MB cada una, numeradas en orden y cortadas entre una línea y otra.
+- ARCHIVO: ningún archivo puede pesar más de 30 MB. Si el audio completo se pasa, expórtalo en MP3, o divídelo en partes de menos de 30 MB cada una, numeradas en orden y cortadas entre una línea y otra. Entrega TODAS las partes, y conserva las mismas voces y el mismo volumen en todas.
 
 VOCES
 - NARRADOR: usa siempre la voz «Orus». Hombre de unos 30 años, voz grave, firme y con mucha presencia, el clásico narrador viral de historias de TikTok: rápido, seguro, con intriga y humor seco. Le habla de «tú» a quien lo escucha, como si le estuviera pasando a esa persona: cosas absurdas dichas con toda seriedad. No actúa como personaje ni conversa con nadie.
 - BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
 - MAMÁ: usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
 - SOFI: usa siempre la voz «Zephyr». Chava de unos 17 años, compañera de clase, lista y alarmista.
+- DOCTORA: usa siempre la voz «Erinome». Mujer de unos 35 años, seria y muy profesional, aunque diga algo absurdo.
 - PROFE BETO: usa siempre la voz «Sadaltager». Señor de unos 60 años, maestro de matemáticas, cansado de la vida.
 
 LÍNEA 1, EL GANCHO: es la frase más importante. El NARRADOR conserva su misma voz «Orus», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS y hace una pausa corta en los puntos suspensivos. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
@@ -25,27 +26,89 @@ LÍNEAS
 3. NARRADOR (intriga): ¿Qué pasaría si te PAGARAN cada vez que pasas VERGÜENZA?
 4. NARRADOR (tranquilo): Lunes. Te tropiezas enfrente de todo el salón.
 5. NARRADOR (seco): Quinientos pesos.
-6. NARRADOR (tranquilo): Luego le dices «mamá» al profe.
-7. PROFE BETO (ofendido, lento): ¿Cómo me dijiste?
-8. NARRADOR (seco): Dos mil.
-9. NARRADOR (cómplice): El martes saludas a alguien en la calle... que no te estaba saludando a ti. Cinco mil.
-10. NARRADOR (cómplice): En el cine, te ríes solito. En la parte triste. Diez mil.
-11. NARRADOR (tranquilo): El miércoles, tu mamá le enseña tus fotos de bebé a la que te gusta.
-12. MAMÁ (feliz, presumiendo): ¡Aquí todavía se chupaba el dedo!
-13. NARRADOR (satisfecho): Cien mil. Nunca habías querido tanto a tu mamá.
-14. NARRADOR (orgulloso): El jueves te compras la casa, el coche, y la tienda donde no te fiaban.
-15. NARRADOR (interesante): En un experimento real, unos estudiantes entraron a un cuarto con una playera que daba pena. Creían que la mitad la había notado. La notó menos de la cuarta parte.
-16. NARRADOR (seco): O sea, casi nadie te está viendo. Pero tú cobras igual.
-17. NARRADOR (épico): El viernes llenas el estadio. Con el traje de pollo. Un millón. Dos millones.
-18. NARRADOR (baja el ritmo): Bailas otra canción... y nada. Cero pesos.
-19. NARRADOR (serio): Porque ya no te da pena. Ya nada te da pena.
-20. NARRADOR (ágil): Te quitan la casa. Te quitan el coche. Y en la tienda, otra vez no te fían.
-21. NARRADOR (tenso): Necesitas una vergüenza más. La más grande de tu vida.
-22. NARRADOR (bajito): Así que vas con Sofi... y le dices la verdad.
-23. BROTE (temblando, sincero): Me gustas... desde la primaria.
-24. NARRADOR (tenso): Silencio. Te arde la cara. Y el número se vuelve loco.
-25. SOFI (tierna, burlona): Ya sabía, menso. Todos sabían.
-26. NARRADOR (seco): Mil millones.
-27. NARRADOR (tranquilo): Lunes. Te tropiezas enfrente de todo el salón.
-28. NARRADOR (sonriendo): Y ella se tropieza contigo. A propósito.
-29. SOFI (cómplice): ¿Cuánto nos dieron?
+6. NARRADOR (extrañado): Literal. Te vibra el celular: depósito recibido. Motivo: QUÉ OSO.
+7. NARRADOR (tranquilo): Crees que es un error del banco. Hasta que le dices «mamá» al profe.
+8. PROFE BETO (ofendido, lento): ¿Cómo me dijiste?
+9. NARRADOR (seco): Dos mil.
+10. NARRADOR (intriga): Y ahí entiendes la regla: cada vez que pasas vergüenza, alguien te paga. No sabes quién. Tampoco preguntas.
+11. NARRADOR (pícaro): Entonces haces lo que haría cualquiera: trampa. Te subes a la banca, te avientas al piso y gritas que eres una lagartija.
+12. NARRADOR (seco): Nada. Cero pesos. Y todos grabando.
+13. NARRADOR (explicando): Porque fingir no cuenta. Tiene que ser vergüenza de la buena, de la que te quema la cara.
+14. NARRADOR (interesante): Charles Darwin, el de la evolución, le dedicó un capítulo entero a ponerse rojo. Decía que es la más rara y la más HUMANA de todas las expresiones. No la puedes forzar. Y si tratas de esconderla... se pone peor.
+15. NARRADOR (seco): O sea, tu cara es un cajero automático. Y tú no tienes la clave.
+16. NARRADOR (cómplice): El martes saludas a alguien en la calle... que no te estaba saludando a ti. Cinco mil.
+17. NARRADOR (cómplice): En el cine, te ríes solito. En la parte triste. Diez mil.
+18. NARRADOR (cómplice): En la tienda, tu tarjeta no pasa. Hay fila. Y la cajera lo anuncia por el MICRÓFONO. Quince mil.
+19. NARRADOR (cómplice): En el camión gritas «¡bajan!»... y se te sale un gallo. Voltea el chofer. Voltea una señora. Voltea hasta el que venía dormido. Veinte mil.
+20. NARRADOR (emocionado): En la noche haces cuentas. Cincuenta y dos mil quinientos pesos, en dos días. Tu papá no gana eso en dos meses.
+21. NARRADOR (intriga): Y descubres la segunda regla: mientras más gente te ve, más te pagan. Y si te importa lo que piensen de ti... muchísimo más.
+22. NARRADOR (tranquilo): El miércoles, tu mamá le enseña tus fotos de bebé a la que te gusta. Se llama Sofi.
+23. MAMÁ (feliz, presumiendo): ¡Aquí todavía se chupaba el dedo!
+24. NARRADOR (sufriendo): Sale una foto en la tina. Sale una disfrazado de elote. Sale una donde lloras porque un pato te vio feo.
+25. MAMÁ (presumiendo más): ¡Y ya tenía ocho años!
+26. NARRADOR (satisfecho): Cien mil. Nunca habías querido tanto a tu mamá.
+27. NARRADOR (divertido): Sofi se ríe tanto, que se le sale el agua de jamaica por la nariz. Y se pone rojísima. Pero a ella no le pagan.
+28. SOFI (apenada): Tú no viste nada.
+29. NARRADOR (tierno): Viste todo. Y piensas que es la niña más bonita del planeta. Pero eso no se lo dices. Ni por todo el dinero del mundo. Eso sí te daría PENA.
+30. NARRADOR (orgulloso): El jueves ya es un negocio. Contratas a tu mamá de representante. Trae agenda, lentes oscuros y una lista de lugares donde puedes hacer el ridículo.
+31. MAMÁ (de negocios): Hoy toca hospital, mijo.
+32. NARRADOR (cómplice): En el hospital te ponen esa bata que no cierra por atrás. Nadie te avisa. Y tú cruzas todo el pasillo, muy educado, saludando.
+33. DOCTORA (muy seria): Joven... se le ve todo.
+34. NARRADOR (seco): Doscientos mil.
+35. NARRADOR (emocionado): Sigue la boda de tu primo. Agarras el micrófono. Lloras. Cuentas que se hizo pipí en tercero de primaria. Y que todavía duerme con su osito.
+36. NARRADOR (tenso): Volteas a ver al novio. No es tu primo. La boda de tu primo... era en el salón de al lado.
+37. NARRADOR (seco): Medio millón.
+38. NARRADOR (interesante): Y mira qué cosa: los invitados también están sufriendo. Cuando ves a alguien hacer el ridículo, en tu cerebro se prenden zonas que también participan en el DOLOR. Por eso, con la pena ajena, te tapas los ojos.
+39. NARRADOR (seco): A ellos les duele. Y al que le pagan es a ti.
+40. NARRADOR (orgulloso): Con ese dinero te compras la casa, el coche, y la tienda donde no te fiaban.
+41. NARRADOR (cómplice): El coche es deportivo. Lo estrenas enfrente de toda la escuela. Se te apaga una vez. Se te apaga dos veces. A la séptima, te empuja el profe.
+42. PROFE BETO (cansado, empujando): Métele segunda, criatura.
+43. NARRADOR (seco): Ochenta mil. Ya ganas hasta estacionado.
+44. NARRADOR (bajito): Pero en la noche no puedes dormir. Piensas en todos los que te vieron. Seguro ahorita mismo están hablando de ti. Todos. En todas las casas.
+45. NARRADOR (interesante): Pues no. En un experimento real, unos estudiantes entraron a un cuarto con una playera que daba pena. Creían que la mitad la había notado. La notó menos de la CUARTA PARTE.
+46. NARRADOR (seco): O sea, casi nadie te está viendo. Cada quien está muy ocupado pensando en su propio oso. Pero tú cobras igual.
+47. NARRADOR (emocionado): El viernes ya eres famoso. Te paran en la calle. Pero no te piden una foto... te piden que te caigas.
+48. NARRADOR (épico): Y tu mamá consigue el trabajo más grande de todos: el medio tiempo de la final. Ochenta mil personas. Y tú, de pollo.
+49. BROTE (asustado): ¿Y la cabeza del pollo?
+50. MAMÁ (quitada de la pena): No alcanzó, mi rey.
+51. NARRADOR (tenso): Se apagan las luces. Un reflector. Silencio. Y empieza la música... pero no es la que ensayaste.
+52. NARRADOR (épico): Bailas como puedes. Te resbalas. Te paras. Te vuelves a resbalar. Y ochenta mil personas se ríen al mismo tiempo.
+53. NARRADOR (cada vez más fuerte): Un millón. Dos millones. ¡CINCO millones!
+54. NARRADOR (orgulloso): Sales en las noticias. Sales en las playeras. Hay piñatas con tu cara. Y hay niños que, cuando sean grandes, quieren ser tú. Pobres.
+55. NARRADOR (confiado): El sábado te contratan otra vez. Mismo estadio. Mismo pollo. Misma gente.
+56. NARRADOR (baja el ritmo): Bailas... y nada. Cero pesos.
+57. NARRADOR (nervioso): Revisas el celular. Lo apagas. Lo prendes. Le soplas. Nada. Y corres con la doctora.
+58. DOCTORA (muy seria): Usted ya no se pone rojo.
+59. NARRADOR (serio): Ya no te da pena. Ya nada te da pena. Lo que el lunes te quemaba la cara... el sábado ya es tu trabajo. Te acostumbraste.
+60. NARRADOR (desesperado): Intentas de todo. Vas al súper en calzones. Cantas en la biblioteca. Le dices «mi amor» a un policía. Cero. Cero. Y casi te llevan.
+61. NARRADOR (serio): Y luego viene lo malo. Porque sin pena... te vuelves INSOPORTABLE.
+62. NARRADOR (seco): Te metes en la fila. Te comes las papas de un desconocido, viéndolo a los ojos. Y le dices a tu mamá que su sopa sabe a calcetín. Y no sientes nada.
+63. MAMÁ (dolida, bajito): ¿Y a ti... qué te pasó?
+64. NARRADOR (bajito): No te regaña. No te avienta la chancla. Solo recoge el plato. Y tú sabes que ahí deberías sentir algo.
+65. NARRADOR (interesante): Resulta que la pena sí servía. En varios estudios, a la gente que se apena la ven más CONFIABLE. Y si la riegas y te pones rojo, los demás te juzgan mejor que si te quedas como si nada.
+66. NARRADOR (tierno): Porque ponerte rojo es decir, sin palabras: perdón, sí me importas. Y a ti ya no te importaba nadie.
+67. NARRADOR (ágil): El domingo te cobran. Resulta que todo lo sacaste a meses. Te quitan la casa. Te quitan el coche. Y en la tienda, otra vez no te fían.
+68. NARRADOR (triste, seco): Te queda el traje de pollo. Caminas solito, de noche. Pasa un señor y te dice: qué bonito pato. Cero pesos.
+69. NARRADOR (tenso): Necesitas una vergüenza más. La más GRANDE de tu vida.
+70. NARRADOR (pensativo): Haces una lista de todo lo que te falta por hacer. Y la vas tachando. No. No. Tampoco. Nada te da miedo.
+71. NARRADOR (bajito): Hasta que llegas a la última. La que llevas años guardando. Y nada más de leerla... te arden las orejas.
+72. NARRADOR (con asombro): La pena no se había ido. Estaba esperando algo que SÍ te importara.
+73. NARRADOR (bajito): Así que vas con Sofi. De pollo, porque es lo único que tienes. Tocas la puerta. Y se te olvidan todas las palabras del mundo... menos cinco.
+74. BROTE (temblando, sincero): Me gustas... desde la primaria.
+75. NARRADOR (tenso): Silencio. Te arde la cara. Te arde hasta el pico. Y el celular se vuelve LOCO.
+76. NARRADOR (tierno): Pero no lo miras. Es la primera vez en toda la semana que no te importa cuánto.
+77. NARRADOR (interesante, rápido): También hay un estudio de esto. Cuando confiesas algo así, tú crees que te ves mal. Pero los demás lo ven mucho MEJOR de lo que tú piensas.
+78. NARRADOR (tenso): Eso dice la ciencia. Sofi... todavía no dice nada.
+79. SOFI (tierna, burlona): Ya sabía, menso. Todos sabían.
+80. SOFI (bajito, sonriendo): Y tú a mí... pollo.
+81. NARRADOR (seco): Mil millones.
+82. NARRADOR (tierno): Esa noche vuelves a tu casa. Le pides perdón a tu mamá. Se te quiebra la voz, te pones rojo como jitomate... y ella te sirve otro plato de sopa.
+83. MAMÁ (cariñosa): Ándale. Cómete tu calcetín.
+84. NARRADOR (tranquilo): Lunes. Te tropiezas enfrente de todo el salón.
+85. NARRADOR (sonriendo): Y ella se tropieza contigo. A propósito.
+86. SOFI (cómplice): ¿Cuánto nos dieron?
+87. NARRADOR (tierno): Revisas el celular. Cero pesos. Porque con ella... ya no te da pena.
+88. NARRADOR (cómplice): Así que le dices «mi amor». Bien fuerte. Justo cuando va pasando el profe.
+89. PROFE BETO (ofendido, lento): ¿Cómo me dijiste?
+90. NARRADOR (seco): Dos mil.
+91. NARRADOR (cómplice): ¿Y a ti, cuánto te deberían? Cuéntanos tu peor oso en los comentarios. Aquí no pagamos... pero nos vamos a reír contigo.
