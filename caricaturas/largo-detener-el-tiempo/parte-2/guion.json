@@ -1,0 +1,341 @@
+{
+ "titulo": "Parte 2: la versión aburrida",
+ "formato": "16:9",
+ "cola": 0.7,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "Acabas de detener el tiempo. Y aquí tengo que contarte la versión aburrida, la que respeta la física. En esa versión, esto sale muy mal.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "02",
+   "quien": "NARRADOR",
+   "texto": "Para empezar, no verías nada. Ver es que la luz entre en tus ojos. Si la luz se detiene, deja de llegarte. Oscuridad total.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "03",
+   "quien": "NICO",
+   "texto": "¿Hola? ¿Quién apagó el mundo?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "04",
+   "quien": "NARRADOR",
+   "texto": "Tampoco oirías nada, porque el sonido es aire que vibra, y el aire ya no vibra. Y ese mismo aire quieto sería como una pared alrededor de tu cuerpo.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "05",
+   "quien": "NICO",
+   "texto": "No me puedo mover. Quiero cambiar de superpoder.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "06",
+   "quien": "NARRADOR",
+   "texto": "Así que tu gran aventura duraría lo que aguantas sin respirar. Fin del video. Gracias por venir.",
+   "dur": 2,
+   "pausa": 0.45
+  },
+  {
+   "id": "07",
+   "quien": "NARRADOR",
+   "texto": "Pero este reloj hace trampa. Crea una burbuja de tiempo a tu alrededor. Dentro de ella hay luz, hay aire y todo funciona. Fuera de ella, el mundo entero espera.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "08",
+   "quien": "NARRADOR",
+   "texto": "Y en la tapa, con letra muy pequeñita, hay una frase grabada: «Lo que tomas, lo pagas». Tú no la lees. Recuérdala, porque la vas a necesitar.",
+   "dur": 2,
+   "pausa": 0.35
+  },
+  {
+   "id": "09",
+   "quien": "NICO",
+   "texto": "Bueno. ¡Primero, el examen!",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "Caminas hasta la mesa de Lola. Copias la primera respuesta, la segunda, la tercera. Vuelves a tu silla. Clic.",
+   "dur": 2,
+   "pausa": 0.45
+  },
+  {
+   "id": "11",
+   "quien": "LOLA",
+   "texto": "¡Achís!",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "12",
+   "quien": "PROFE",
+   "texto": "Nico. ¿Terminaste el examen... antes de que yo lo repartiera?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "13",
+   "quien": "NICO",
+   "texto": "Es que... soy muy puntual.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "14",
+   "quien": "NARRADOR",
+   "texto": "Diez de diez. Y piensas lo mismo que pensaría cualquiera: si esto sirvió para un examen, ¿para qué más sirve?",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "quieto"
+  ],
+  [
+   "02",
+   "misterio"
+  ],
+  [
+   "07",
+   "emocion"
+  ],
+  [
+   "09",
+   "traviesa"
+  ]
+ ],
+ "efectos": [
+  [
+   "whoosh",
+   "01@aburrida",
+   -0.5,
+   0.4
+  ],
+  [
+   "pop",
+   "01@física",
+   0,
+   0.4
+  ],
+  [
+   "campana",
+   "02",
+   0,
+   0.2
+  ],
+  [
+   "golpe",
+   "02@detiene",
+   0,
+   0.6
+  ],
+  [
+   "pop",
+   "03",
+   -0.1,
+   0.3
+  ],
+  [
+   "campana",
+   "04",
+   0.1,
+   0.45
+  ],
+  [
+   "campana",
+   "04@oirías",
+   0.4,
+   0.3
+  ],
+  [
+   "golpe",
+   "04@pared",
+   0.2,
+   0.6
+  ],
+  [
+   "tic",
+   "06",
+   0.3,
+   0.5
+  ],
+  [
+   "tic",
+   "06@gran",
+   0,
+   0.5
+  ],
+  [
+   "tic",
+   "06@duraría",
+   0.3,
+   0.5
+  ],
+  [
+   "golpe",
+   "06@fin",
+   0,
+   0.5
+  ],
+  [
+   "rebobinar",
+   "07",
+   -0.2,
+   0.6
+  ],
+  [
+   "pop",
+   "07@trampa",
+   0,
+   0.5
+  ],
+  [
+   "magia",
+   "07@crea",
+   0,
+   0.6
+  ],
+  [
+   "descongelar",
+   "07@crea",
+   -0.2,
+   0.4
+  ],
+  [
+   "whoosh",
+   "07@fuera",
+   -0.1,
+   0.3
+  ],
+  [
+   "campana",
+   "08",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "08@pequeñita",
+   -0.2,
+   0.3
+  ],
+  [
+   "magia",
+   "08@recuérdala",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "09@examen",
+   0,
+   0.4
+  ],
+  [
+   "pasos",
+   "10",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "10@primera",
+   0,
+   0.5
+  ],
+  [
+   "pop",
+   "10@segunda",
+   0,
+   0.5
+  ],
+  [
+   "pop",
+   "10@tercera",
+   0,
+   0.5
+  ],
+  [
+   "pasos",
+   "10@vuelves",
+   0,
+   0.4
+  ],
+  [
+   "clic",
+   "10@clic",
+   0,
+   1
+  ],
+  [
+   "descongelar",
+   "10@clic",
+   0.05,
+   0.6
+  ],
+  [
+   "whoosh",
+   "11",
+   0.15,
+   0.5
+  ],
+  [
+   "whoosh",
+   "12",
+   -0.1,
+   0.3
+  ],
+  [
+   "whoosh",
+   "13",
+   -0.1,
+   0.3
+  ],
+  [
+   "campana",
+   "14@diez",
+   0.4,
+   0.6
+  ],
+  [
+   "golpe",
+   "14@diez",
+   0.5,
+   0.4
+  ],
+  [
+   "pop",
+   "14@cualquiera",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "14@sirvió",
+   0,
+   0.4
+  ],
+  [
+   "pop",
+   "14@para",
+   0.3,
+   0.4
+  ]
+ ]
+}

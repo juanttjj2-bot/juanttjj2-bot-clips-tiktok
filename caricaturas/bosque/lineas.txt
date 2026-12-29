@@ -1,0 +1,189 @@
+N|con FUERZA, impactante, como tráiler de película|¿QUÉ PASARÍA si te CRIARAS... con los ANIMALES del BOSQUE?
+N|firme, directa|Podrías sobrevivir. Pero el bosque te cobra tres cosas: tu cuerpo, tus palabras, y una tercera que ya nadie te regresa.
+N|intrigante|Y no es puro cuento. Un señor dijo que vivió doce años entre lobos. Lo rescataron... y él se quería regresar.
+B|incrédulo|¿Regresar con los lobos? ¿Pues qué le hicieron acá?
+N|misteriosa|Eso te lo digo al final. Porque primero te toca a ti.
+F|orgulloso|¡Mi simulador! ¡Diecinueve años en el bosque, en diez minutos! ¡Ponte el casco!
+B|desconfiado|¿Y esto ya lo probó alguien?
+F|rápido, evasivo|¡Tú! ¡Ahorita!
+N|ágil|Día uno. Tienes ocho meses. Estás en un picnic en la Sierra Madre, y te cuida Doña Tuna.
+T|muy segura|Yo se los cuido. ¿Qué puede pasar?
+N|seca|Doña Tuna voltea tres segundos. Por un chisme.
+T|emocionada, en secreto|¿Con el compadre? ¡No me digas!
+N|rápida|Y tu carriola agarra camino.
+B|gritando|¡Doña! ¡Doña! ¡Esta cosa no tiene freno!
+N|con humor seco|Eso es lo que piensas. Lo que sale de tu boca es esto.
+B|como bebé, sin ganas|Agú.
+N|tranquila|Caes en medio del bosque. Tú, tu cobija roja... y nadie más.
+B|tratando de calmarse|Bueno. Un bebé solo aguanta. ¿No?
+F|regañón|¡No! ¡Sin leche y sin calor, un bebé dura muy pocos días!
+F|acelerado|¡Y en frío es peor! ¡Los niños pierden calor más rápido que los adultos!
+V|seca|O sea que ya perdiste.
+N|seca|Fin del juego. Duraste dos noches.
+B|indignado|¡Ni siquiera me dieron chance!
+N|intrigante|Entonces necesitas algo que casi nunca pasa. Que alguien del bosque te adopte.
+B|escéptico|Ajá. Un animal con dientes me va a cambiar el pañal.
+F|emocionado|¡Pues ha pasado! ¡No con humanos, pero ha pasado!
+F|contando rápido|¡En Kenia, una leona adoptó a una cría de antílope! ¡Y luego a otra! ¡Lo hizo varias veces!
+V|sorprendida|¿A su propia comida?
+F|bajando la voz|Una explicación es la oxitocina. La hormona que hace que una madre quiera a su cría... a veces apunta mal.
+B|con esperanza|O sea que necesito una mamá... con mala puntería.
+N|más despacio|Segundo intento. Es de noche. Algo se acerca y huele tu cobija.
+B|susurrando, aterrado|No me coma. Soy pura agua.
+N|con suspenso|Es una loba mexicana. Abre el hocico...
+N|suave|Y te lame la cara.
+B|con asco y alivio|Ay, güey. Huele a caño. Pero gracias.
+V|leyendo|Oiga, Profe. Aquí dice que el lobo mexicano casi desapareció.
+F|serio|Todos los que quedan vienen de siete. ¡Siete lobos! En la sierra de Chihuahua hay unas cuantas decenas.
+N|ágil|Ya tienes mamá. Ahora falta desayunar.
+F|explicando rápido|¡Leche de perra, que es prima hermana de la loba! ¡El doble de grasa que la leche humana! ¡Y unas siete veces más proteína!
+B|presumido|O sea que voy a salir bien mamado.
+V|seca|Vas a salir con diarrea.
+N|seca|Y el restaurante cierra pronto. A las siete u ocho semanas, los lobitos ya comen carne.
+N|con humor seco|Tú a esa edad no sabes ni sentarte.
+B|confundido|¿Y entonces qué ceno?
+N|tranquila|Lo mismo que tus hermanos. Mamá se come el venado, regresa a la cueva... y lo vomita calientito.
+B|muy serio|Quiero hablar con el gerente.
+V|sarcástica|Es comida de mamá. Te la acabas.
+N|ágil|Año uno. Tu hermano lobo ya casi tiene tamaño de adulto. Tú apenas te sueltas a caminar.
+F|acelerado|¡Un lobo puede dejar su casa desde los nueve meses! ¡El humano es otra cosa!
+F|contando con gusto|¡En pueblos cazadores, un hijo come más de lo que consigue hasta los veinte años!
+B|cínico|Yo tengo dieciocho. Todavía me quedan dos.
+T|desde lejos, regañona|¡A ti te faltan como cuarenta!
+N|cálida|Y aquí viene lo primero que el bosque sí te da. Una familia.
+B|echando pecho|Y yo voy a ser el alfa.
+F|harto|¡Ese cuento ya se cayó! ¡Lo tumbó el mismo científico que lo hizo famoso!
+F|más tranquilo|David Mech. Estudió lobos en libertad y vio que la manada no es una pandilla con jefe. Son papá, mamá y los hijos.
+V|seca|O sea que el macho alfa es... un papá.
+B|decepcionado|¿Y todos esos del gimnasio?
+V|muy seca|Solteros.
+N|intrigante|Año tres. Una noche se escucha algo raro. Viene de muy lejos, del valle.
+T|gritando muy lejos, con eco|¡Brooote! ¡Ya está la comidaaa!
+N|bajito|Los lobos levantan las orejas. Tú también. No sabes qué animal hace eso.
+N|misteriosa|Guárdate ese sonido. Porque ahora el bosque empieza a cobrar.
+N|firme|Primer cobro: tu cuerpo.
+N|ágil|Año cinco. Las plantas de tus pies ya parecen llanta.
+F|emocionado|¡Lo midieron en Kenia! ¡Quien vive descalzo tiene el callo como treinta por ciento más grueso! ¡Y siente el suelo igual!
+N|tranquila|El señor de los lobos contaba que patear una piedra era como patear un balón.
+B|adolorido, saltando|¡Ay! ¡No! ¡A mí todavía me falta callo!
+N|intrigante|Luego se te despierta la nariz.
+F|rápido|¡En Berkeley pusieron a treinta y dos personas a gatas, con los ojos tapados, a seguir un rastro de chocolate!
+V|incrédula|¿En la universidad?
+F|orgulloso|¡Dos de cada tres llegaron al final! ¡Olfateando en zigzag, como perros! ¡Y con unos días de práctica, al doble de velocidad!
+B|olfateando|Huelo... venado. Huelo lluvia. Huelo... ¿quién fue?
+V|seca|Fuiste tú.
+N|ágil|Año siete. Sales de cacería. Un lobo solo casi nunca puede con un venado grande.
+F|dando el dato|¡En Yellowstone, un lobo solo tumba a un alce adulto dos de cada cien veces! ¡Por eso cazan en familia!
+B|jadeando|¿Y yo cuántas de cada cien?
+N|seca|Tú traes dientes de leche.
+B|chimuelo, digno|Se me cayó uno ayer.
+N|rápida|Al final consiguen carne. Cruda. Con pelo. Y con inquilinos.
+B|masticando con asco|Esto se está moviendo.
+F|serio|En Alemania encuestaron a más de quinientas personas que comían casi todo crudo. Los hombres bajaron casi diez kilos.
+F|más serio|Y a tres de cada diez mujeres jóvenes se les descompuso o se les fue la regla. El cuerpo se puso en modo ahorro.
+V|pensativa|O sea que cocinar no es un lujo.
+F|solemne|Hay quien piensa que el fuego nos hizo humanos. Más energía, menos masticar... y más cerebro.
+N|intrigante|Y llega el invierno. Ese no perdona a nadie.
+B|temblando|No siento los dedos. Ni los de los pies. Ni los del vecino.
+N|cálida|Entonces la manada se te echa encima. Seis cobijas con pulgas.
+N|más despacio|Suena a cuento. Pero en Rusia, en los noventa, un niño llamado Iván pasó dos años en la calle con una jauría.
+N|suave|Él les conseguía comida. Ellos lo rodeaban para dormir. A veces, a treinta grados bajo cero.
+F|conmovido|La policía tardó en acercarse. Los perros lo defendían.
+B|conmovido|Eso no lo hace ni mi compadre.
+V|burlona|Tu compadre te debe trescientos pesos.
+T|mirando a la cámara, mandona|Y tú, el que está viendo: suscríbete. Que en el bosque no hay señal.
+N|firme|Segundo cobro: tus palabras.
+N|ágil|Año ocho. Quieres decir «mamá, tengo hambre». Y te sale esto.
+B|aullando, y luego preocupado|¡Auuuu! ... Oigan. Eso no fue lo que pensé.
+F|explicando|¡Un niño no nace hablando! ¡Copia lo que tiene enfrente! ¡Y tú tienes enfrente puro lobo!
+N|intrigante|Hay un experimento que hoy nadie permitiría. En mil novecientos treinta y uno, un psicólogo metió a su casa a una chimpancé.
+F|contando con ganas|¡Winthrop Kellogg! ¡La crió con su propio bebé, como hermanos! ¡Pañales, besos y la misma cuchara! ¡Quería ver si la chimpancé se hacía humana!
+V|intrigada|¿Y sí?
+N|seca|A los nueve meses, el que pedía comida con gruñidos de chimpancé... era el niño.
+B|en shock|¡No mames!
+N|seca|Se acabó el experimento.
+B|preocupado|¿Y si me rescatan ya? ¿Aprendo a hablar?
+F|grave|Depende de cuándo llegaste al bosque. Eso es lo más importante de todo.
+N|seria|Francia, año mil ochocientos. De un bosque sale un niño de unos doce años. Desnudo. No habla. Le ponen Víctor.
+F|asombrado|¡Decían que agarraba papas hirviendo con la mano! ¡Y que corría desnudo en la nieve, feliz!
+N|tranquila|Un médico joven, Jean Itard, lo educó durante cinco años. Con toda la paciencia del mundo.
+B|esperanzado|¿Y qué aprendió a decir?
+N|suave|«Leche». Y «Dios mío».
+B|en voz baja|¿Nada más?
+F|serio, con calma|Entendía palabras escritas. Pero hablar, casi nada. Llegó demasiado tarde.
+N|ágil|En cambio Oxana, en Ucrania, vivió entre perros de los tres a los ocho años, más o menos. Ladraba y andaba en cuatro patas.
+N|cálida|Y con ayuda, volvió a hablar. Quizá porque antes de los tres ya había oído palabras.
+V|pensativa|Entonces hay una puerta que se cierra.
+F|solemne|Y la vieron cerrarse. En Bucarest siguieron a ciento treinta y seis niños que crecían en orfanatos, casi sin cariño.
+F|con calma|A la mitad les buscaron una familia. Los que llegaron antes de los dos años casi alcanzaron a los demás en el lenguaje. Los que llegaron después, no.
+B|serio|Los primeros dos años.
+F|suave|No era solo comida. Les hacía falta alguien que les contestara.
+N|más despacio|Quédate con esa palabra: contestar.
+V|sospechosa|Espérese, Profe. ¿Y las niñas lobo de la India? Esas salen en todos lados. Hasta con fotos.
+F|furioso|¡Puro cuento! ¡Las fotos se tomaron cuando las niñas ya no vivían! ¡Eran otras dos, posando!
+N|seca|Un investigador francés revisó los papeles. El dueño del orfanato necesitaba donativos.
+B|ofendido|¿O sea que me trajeron al bosque con información falsa?
+F|serio|De casi todos estos casos hay que dudar. Nadie ha visto, con sus propios ojos, a un lobo criando a un niño.
+N|intrigante|Casi todos. Pero falta uno. Y ese contó su historia hasta este mismo año.
+N|suspenso|Antes, te falta crecer. Año diez. Aúllas perfecto. Cazas. Lees el viento.
+N|suave|Y tu mamá loba... ya camina despacito.
+B|preocupado|¿Qué tiene?
+F|bajito|Años, mijo. En Yellowstone, la mitad de los lobos no pasa de los cinco.
+B|con la voz quebrada|Pero si yo apenas tengo diez.
+N|muy suave|Ese es el detalle que no sale en las películas. Tú creces lento. Ellos se van rápido.
+N|más despacio|Una mañana, le pones encima tu cobija roja. Y ese día te toca aullar a ti solo.
+B|aullido triste, bajito|Auuuu...
+V|disimulando que llora|Este casco... echa mucho polvo.
+N|suave|Y esa noche, desde el valle, vuelve aquel animal raro.
+T|muy lejos, con la voz más cansada|¡Brooote! ¡Ya está la comidaaa!
+N|intrigante|Lleva años gritando lo mismo. Y tú sigues sin entender ni una palabra.
+N|ágil|Año diecinueve. Te encuentran tres policías a caballo.
+B|gruñendo|¡Grrr!
+V|leyendo|Dice que les gruñó, los mordió, y se le subió a un pino.
+N|firme|Y llega el último cobro. El que nadie te regresa.
+N|más despacio|Esto sí le pasó a alguien. Se llamaba Marcos Rodríguez Pantoja. España, mil novecientos sesenta y cinco.
+N|seria|A los siete años se quedó solo en la Sierra Morena, cuidando cabras. Lo bajaron a los diecinueve.
+F|con respeto|Un antropólogo, Gabriel Janer, lo entrevistó durante seis meses para comprobar su historia. Los detalles nunca cambiaron.
+F|honesto|Lo de los lobos solo lo sabemos por él. Los años que pasó aislado, quienes investigaron su caso los dan por buenos.
+N|ágil|Lo sientan con un peluquero. Se ve en un espejo y no sabe quién es ese.
+N|rápida|Oye un radio y cree que hay gente atrapada adentro. Lo rompe contra la pared para salvarlos.
+B|preocupado|¿Y los salvó?
+V|suave|Brote.
+N|tranquila|Entra a un restaurante, come muy a gusto, y se sorprende: hay que pagar.
+B|solidario|Eso también me pasa a mí.
+N|más seria|Trabajó de todo. Le pagaban de menos, porque no sabía cuánto valía un billete. Le robaron. Se burlaron.
+N|despacio|Y dijo algo que duele: que hambre pasó aquí, entre la gente. Allá en la sierra, no.
+B|enojado|Pues que se regrese con sus lobos y ya.
+N|muy suave|Lo intentó.
+N|con suspenso|Volvió al monte. Los llamó, aullando, como antes. Y los lobos... le contestaron.
+B|emocionado|¡Eso!
+N|bajito|Pero ninguno se acercó. Él decía que ya olía a gente.
+B|roto|No manches.
+N|seria|Ese es el tercer cobro: tu lugar. Para la gente eras el lobo. Y para los lobos ya eras gente.
+F|con calma|Y eso duele de verdad. En la UCLA vieron que cuando te excluyen, se prende una zona del cerebro que también responde al dolor físico.
+V|pensativa|O sea que lo peor no son los colmillos.
+N|despacio|No. Lo peor es llamar... y que nadie venga.
+N|suspenso|En el simulador, tú también corres de regreso al monte. Aúllas. Nadie.
+B|aullando con todo|¡Auuuu!
+N|muy suave|Y entonces, desde el valle...
+T|cansada, con cariño|¡Brooote! ¡Ya está la comida!
+N|bajito|No entiendes las palabras. Pero conoces ese sonido desde los tres años.
+B|quebrándose|No era un animal.
+N|conmovida, serena|Era Doña Tuna. Diecinueve años saliendo a la misma ladera. A la misma hora. Con el plato servido.
+B|llorando|Me estaba aullando a mí.
+N|cálida|Entonces, ¿qué pasaría si te criaras con los animales del bosque?
+N|firme, clara|De bebé, casi seguro no la cuentas. Más grandecito, podrías vivir. Con pies de llanta, buena nariz, y muy pocas palabras.
+F|serio, con calma|Porque un humano no se hace con sangre. Se hace con gente que le contesta, sobre todo en los primeros años.
+N|cálida, despacio|Marcos lo dijo mejor que todos los libros: la sangre no vale nada. Es el cariño lo que necesitamos.
+N|suave|Se fue este agosto, a los ochenta años. En un pueblito donde, por fin, la gente lo cuidaba.
+N|ágil|Y tú te quitas el casco.
+B|desesperado|¡Doña! ¡Doña Tuna! ¡Perdóneme por no contestarle!
+T|confundida|¿Y a ti qué te pasa? ¡Suéltame, que traigo la olla!
+B|chillando|Ya no me voy a tardar cuando me llame a comer.
+T|enternecida, disimulando|Ay, mocoso. Pues lávate las patas y siéntate.
+V|seca|Está oliendo la silla.
+B|digno|Es una costumbre.
+N|cálida|Si hoy alguien te grita que ya está la comida, contéstale.
+F|emocionado|¡Siguiente simulación! ¡Criado por pulpos!
+B|gruñendo|¡Grrr!
+V|muy seca|Yo le haría caso, Profe. Ya le aprendió a morder.

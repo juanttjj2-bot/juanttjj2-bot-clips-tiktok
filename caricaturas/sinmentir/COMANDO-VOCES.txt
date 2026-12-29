@@ -1,0 +1,46 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si nadie pudiera mentir por un día?
+2. BROTE (por teléfono, se le sale la verdad): ¿Bueno, jefe? No estoy enfermo, ¡nomás me dio hueva!
+3. NARRADORA (ágil): Siete de la mañana: se acabaron los pretextos, y empiezan los pleitos.
+4. VALE (tranquila, y se sorprende): Ese peinado se te ve bien pinche feo. ¡Ay, güey, se me salió!
+5. BROTE (ofendido): ¡No es peinado! ¡Son mis hojas!
+6. DOÑA TUNA (pregonando, y se enoja consigo misma): ¡Tamales recién hechos! ¡De antier! ¡Chin!
+7. NARRADORA (divertida, rápida): Mediodía: confiesa el político, confiesa el mecánico, y hasta el portero dice que sí fue gol.
+8. PROFE FOCO (acelerado): ¡Es que mentimos diario! En promedio, una o dos mentiras al día.
+9. BROTE (sincero): ¿Una? Yo antes de desayunar ya llevo cinco.
+10. PROFE FOCO (señalándolo): ¡Ahí está! Casi todos mienten poquito, y unos cuantos se avientan la mitad.
+11. NARRADORA (curiosa): Y se aprende bien chiquito: a los cuatro años, como ocho de cada diez niños ya echan mentiras.
+12. VALE (aliviada): ¿O sea que mi hermanito no es un demonio?
+13. PROFE FOCO (orgulloso): ¡Es un cerebro creciendo!
+14. NARRADORA (seria, rápida): Seis de la tarde: truenan los novios, los compadres y los negocios.
+15. VALE (amenazante, despacio): A ver, Brote. ¿Quién se comió mi torta?
+16. BROTE (aguantándose, entre dientes): No me preguntes, no me preguntes, no me preguntes.
+17. DOÑA TUNA (alarmada): ¡Ya se puso morado el chamaco!
+18. NARRADORA (misteriosa): Pero hay un truco: no poder mentir no te obliga a hablar.
+19. PROFE FOCO (en secreto, emocionado): ¡Claro! ¡El que se calla, se salva!
+20. NARRADORA (bajito, asombrada): Y a las ocho de la noche, el mundo entero se queda calladito.
+21. VALE (suave, sincera): Bueno, ya. La neta, sí te quiero, menso.
+22. BROTE (conmovido): ¿Neta neta?
+23. VALE (con cariño, seca): Hoy no puedo mentir.
+24. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? En la mañana, puro pleito. En la noche, puro silencio. Y lo que siga en pie a las doce, ese sí es de verdad.
+25. BROTE (explota, gritando): ¡Fui yo! ¡Yo me comí la torta, y estaba bien rica!
+26. DOÑA TUNA (tranquila, burlona): Ya eran las doce y un minuto, menso.
+27. BROTE (pícaro, rápido): Entonces fue el Profe. Suscríbete, güey, y yo no dije nada.

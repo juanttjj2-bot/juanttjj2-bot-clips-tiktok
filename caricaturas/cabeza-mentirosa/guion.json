@@ -1,0 +1,31 @@
+{
+ "titulo": "¿Y si cada mentira te inflara la cabeza?",
+ "cola": 1.5,
+ "lineas": [
+  {"id":"01","quien":"narrador","texto":"Estás pegado al techo del salón.","dur":2.0,"pausa":0.15},
+  {"id":"02","quien":"narrador","texto":"¿Por qué? Porque aquí, cada mentira te infla la cabeza.","dur":3.2,"pausa":0.55},
+  {"id":"03","quien":"profe","texto":"¿Y tu tarea, Nico?","dur":1.3,"pausa":0.25},
+  {"id":"04","quien":"nico","texto":"¡Se la comió mi perro!","dur":1.5,"pausa":0.3},
+  {"id":"05","quien":"narrador","texto":"Mentira número uno.","dur":1.4,"pausa":0.25},
+  {"id":"06","quien":"lola","texto":"Pero si tú no tienes perro.","dur":1.6,"pausa":0.2},
+  {"id":"07","quien":"nico","texto":"¡Tengo tres!","dur":0.9,"pausa":0.2},
+  {"id":"08","quien":"narrador","texto":"Dos. Y ahora flotas.","dur":1.8,"pausa":0.3},
+  {"id":"09","quien":"profe","texto":"¿Seguro que la hiciste?","dur":1.4,"pausa":0.2},
+  {"id":"10","quien":"nico","texto":"¡Hice hasta la de mañana!","dur":1.6,"pausa":0.2},
+  {"id":"11","quien":"narrador","texto":"Tres. Y arriba hay un ventilador.","dur":2.2,"pausa":0.2},
+  {"id":"12","quien":"narrador","texto":"Solo la verdad te puede bajar.","dur":1.8,"pausa":0.2},
+  {"id":"13","quien":"nico","texto":"¡Está bien! ¡Me quedé jugando!","dur":2.0,"pausa":2.5},
+  {"id":"14","quien":"profe","texto":"Tranquilo, Nico. Yo jamás he dicho una mentira.","dur":2.9,"pausa":1.7},
+  {"id":"15","quien":"nico","texto":"Profe... ¡el ventilador!","dur":1.5,"pausa":0}
+ ],
+ "efectos": [
+  ["pop","01",0,0.5],["rebobinar","02",3.2,0.5],
+  ["whoosh","03",-0.1,0.3],["whoosh","04",-0.1,0.3],
+  ["inflar","05",0,0.6],["campana","05",0.35,0.4],
+  ["whoosh","06",-0.1,0.3],["whoosh","07",-0.1,0.3],
+  ["inflar","08",0,0.6],["campana","08",0.35,0.4],["whoosh","09",-0.1,0.3],
+  ["inflar","11",0,0.7],["campana","11",0.35,0.4],["ventilador","11",0.5,0.5],["ventilador","12",0.3,0.5],
+  ["desinflar","13",2.05,0.7],["golpe","13",3.75,0.8],["pop","13",4.1,0.6],
+  ["whoosh","14",-0.1,0.3],["inflar","14",3.1,0.8],["golpe","14",4.0,0.5],["ventilador","15",0,0.5],["campana","15",1.6,0.5]
+ ]
+}

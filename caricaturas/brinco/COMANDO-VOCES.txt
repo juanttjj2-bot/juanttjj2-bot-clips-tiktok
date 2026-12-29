@@ -1,0 +1,52 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, excepto en las líneas 1, 10, 11 y 12. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de «AL MISMO TIEMPO» y termina subiendo la pregunta. Aquí sí puede ir un poco más despacio. No la digas plana, ni calmada, ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, impactante, como tráiler de película): ¿QUÉ PASARÍA si TODOS BRINCÁRAMOS... AL MISMO TIEMPO?
+2. BROTE (emocionado, gritando): ¡Vamos a mover la Tierra, güey!
+3. NARRADORA (intrigante, rápida): Más de ocho mil millones de personas. Un solo brinco. Suena a fin del mundo.
+4. DOÑA TUNA (quejándose): ¡Y yo con la rodilla mala!
+5. PROFE FOCO (acelerado, regañando): ¡Primer problema! ¡Si cada quien brinca en su casa, los brincos se cancelan!
+6. VALE (con flojera): O sea que hay que juntarnos. Qué hueva.
+7. NARRADORA (con emoción, rápida): Apretados como en el metro, cabemos todos en la Ciudad de México.
+8. BROTE (aplastado, sin aire): ¡Quítame el codo, no manches!
+9. DOÑA TUNA (amenazante): ¡Al que me toque la bolsa, lo cacheteo!
+10. NARRADORA (misteriosa, más despacio): Todos listos. Dieciséis mil millones de rodillas dobladas. Y entonces...
+11. BROTE (gritando, contando con calma y soltando la última palabra con todo): ¡Tres... dos... uno... BRINQUEN!
+12. NARRADORA (asombrada, casi susurrando, despacio): Por un instante, nadie en el mundo toca el piso.
+13. PROFE FOCO (eufórico): ¡Y la Tierra se mueve! ¡Al revés que nosotros!
+14. BROTE (triunfante): ¡A huevo! ¿Cuánto?
+15. PROFE FOCO (apenado, bajito): Menos que el ancho de un átomo.
+16. VALE (seca): Tanto pedo para eso.
+17. PROFE FOCO (defendiéndose, acelerado): ¡Es que la Tierra pesa más de diez billones de veces lo que pesamos todos juntos!
+18. NARRADORA (grave, amenazante): Pero todo lo que sube... baja.
+19. DOÑA TUNA (gritando mientras cae): ¡Ahí les voooy!
+20. NARRADORA (impactada, rápida): El trancazo suena como un trueno gigante, y el piso tiembla unos segundos.
+21. PROFE FOCO (como quien suelta un chisme): ¡Ya se hizo! En dos mil uno, un millón de niños brincó en Reino Unido, ¡y los sismógrafos lo registraron!
+22. BROTE (preocupado): ¿Y la Tierra?
+23. NARRADORA (tranquila): Regresa a su lugar. Mismo giro, misma órbita, como si nada.
+24. VALE (decepcionada): ¿Y ya? ¿Eso fue todo?
+25. NARRADORA (misteriosa, divertida): No. Ahora empieza el verdadero desastre. Ocho mil millones quieren regresar a su casa.
+26. DOÑA TUNA (desesperada, gritando): ¡No hay señal, no hay agua, y hay un solo baño!
+27. PROFE FOCO (alarmado): ¡Por el aeropuerto, tardaríamos más de trescientos años!
+28. NARRADORA (cálida, clara): Así que brincando no movemos al mundo. Pero juntarnos todos, sí lo pone de cabeza.
+29. BROTE (aplastado, rápido): Suscríbete. Y hazte para allá, que no quepo.

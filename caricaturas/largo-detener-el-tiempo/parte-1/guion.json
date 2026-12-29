@@ -1,0 +1,330 @@
+{
+ "titulo": "Parte 1: el reloj",
+ "formato": "16:9",
+ "cola": 4.6,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "Esta mañana tenías diez años. Ahora tienes ochenta. Y todavía no es la hora de la salida.",
+   "dur": 2,
+   "pausa": 0.35
+  },
+  {
+   "id": "02",
+   "quien": "LOLA",
+   "texto": "Disculpe, señor... ¿por qué lleva puesta la ropa de Nico?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "03",
+   "quien": "NARRADOR",
+   "texto": "Nadie te hizo una maldición. Nadie te envejeció. Lo hiciste tú solito, apretando un botón.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "04",
+   "quien": "NARRADOR",
+   "texto": "Y el único que sabe cómo arreglarlo es la última persona a la que se lo preguntarías.",
+   "dur": 2,
+   "pausa": 8.6
+  },
+  {
+   "id": "05",
+   "quien": "NARRADOR",
+   "texto": "Pero empecemos por el principio. Son las ocho de la mañana, y hay examen sorpresa.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "06",
+   "quien": "PROFE",
+   "texto": "Guarden todo. Solo lápiz y dignidad.",
+   "dur": 2,
+   "pausa": 1.0
+  },
+  {
+   "id": "07",
+   "quien": "NICO",
+   "texto": "Yo no traje ninguna de las dos.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "08",
+   "quien": "NARRADOR",
+   "texto": "Se te cae el lápiz. Rueda por el suelo y se mete debajo del escritorio del profe. Y ahí abajo hay una caja con un letrero: «No tocar».",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "09",
+   "quien": "NICO",
+   "texto": "Si no quieren que la toque, ¿para qué me avisan?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "Dentro hay canicas, un trompo, una foto vieja del salón... y un reloj de bolsillo con un solo botón. Y claro, lo aprietas.",
+   "dur": 2,
+   "pausa": 0.75
+  },
+  {
+   "id": "11",
+   "quien": "NARRADOR",
+   "texto": "Clic. La mosca que volaba se queda colgada en el aire. Lola se queda a medio estornudo. Y el profe, con la boca abierta.",
+   "dur": 2,
+   "pausa": 0.45
+  },
+  {
+   "id": "12",
+   "quien": "NICO",
+   "texto": "¿Profe? ¿Está enojado o está descargado?",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "misterio"
+  ],
+  [
+   "04",
+   "traviesa",
+   6.2
+  ],
+  [
+   "11",
+   "quieto"
+  ]
+ ],
+ "efectos": [
+  [
+   "pop",
+   "01@diez",
+   0,
+   0.4
+  ],
+  [
+   "campana",
+   "01@ochenta",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "02",
+   -0.1,
+   0.3
+  ],
+  [
+   "whoosh",
+   "03",
+   -0.1,
+   0.3
+  ],
+  [
+   "clic",
+   "03@botón",
+   -0.05,
+   0.9
+  ],
+  [
+   "whoosh",
+   "04",
+   -0.1,
+   0.3
+  ],
+  [
+   "rebobinar",
+   "04@preguntarías",
+   0.7,
+   0.5
+  ],
+  [
+   "alarma",
+   "04@preguntarías",
+   2.0,
+   0.45
+  ],
+  [
+   "pasos",
+   "04@preguntarías",
+   3.3,
+   0.5
+  ],
+  [
+   "whoosh",
+   "04@preguntarías",
+   4.4,
+   0.3
+  ],
+  [
+   "ladrido",
+   "04@preguntarías",
+   5.0,
+   0.45
+  ],
+  [
+   "pasos",
+   "04@preguntarías",
+   4.8,
+   0.5
+  ],
+  [
+   "claxon",
+   "04@preguntarías",
+   5.9,
+   0.3
+  ],
+  [
+   "whoosh",
+   "04@preguntarías",
+   7.0,
+   0.3
+  ],
+  [
+   "timbre",
+   "04@preguntarías",
+   7.3,
+   0.4
+  ],
+  [
+   "pasos",
+   "05",
+   0,
+   0.5
+  ],
+  [
+   "pasos",
+   "05",
+   1.5,
+   0.5
+  ],
+  [
+   "whoosh",
+   "05@examen",
+   -0.3,
+   0.3
+  ],
+  [
+   "golpe",
+   "06@dignidad",
+   0.75,
+   0.35
+  ],
+  [
+   "pop",
+   "05@examen",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "06",
+   -0.1,
+   0.3
+  ],
+  [
+   "whoosh",
+   "07",
+   -0.1,
+   0.3
+  ],
+  [
+   "golpe",
+   "08@cae",
+   0.6,
+   0.4
+  ],
+  [
+   "rodar",
+   "08@rueda",
+   0,
+   0.5
+  ],
+  [
+   "campana",
+   "08@caja",
+   0,
+   0.35
+  ],
+  [
+   "pop",
+   "09@para",
+   -0.1,
+   0.5
+  ],
+  [
+   "pop",
+   "10@canicas",
+   0,
+   0.5
+  ],
+  [
+   "pop",
+   "10@trompo",
+   0,
+   0.5
+  ],
+  [
+   "pop",
+   "10@foto",
+   0,
+   0.5
+  ],
+  [
+   "campana",
+   "10@reloj",
+   0,
+   0.5
+  ],
+  [
+   "mosca",
+   "10@aprietas",
+   0.4,
+   0.3
+  ],
+  [
+   "clic",
+   "11@clic",
+   -0.05,
+   1
+  ],
+  [
+   "congelar",
+   "11@clic",
+   0,
+   0.8
+  ],
+  [
+   "whoosh",
+   "11@lola",
+   -0.12,
+   0.25
+  ],
+  [
+   "whoosh",
+   "11@profe",
+   -0.2,
+   0.25
+  ],
+  [
+   "pasos",
+   "12",
+   2.6,
+   0.35
+  ],
+  [
+   "pasos",
+   "12",
+   4.4,
+   0.35
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una animación de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di el caló tal como está escrito, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 27.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de «en TODA la TIERRA» y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana, ni calmada, ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, impactante, como tráiler de película): ¿QUÉ PASARÍA si fueras la ÚLTIMA PERSONA... en TODA la TIERRA?
+2. NARRADORA (firme, directa): En un día te quedas sin luz. En dos se inunda el metro. Y lo que te tumba no es el hambre: es la soledad.
+3. BROTE (eufórico, celebrando): ¡Sin jefe, sin deudas y sin mi ex! ¡Estoy en el cielo!
+4. NARRADORA (divertida): El primer día es una fiesta. Andas en calzones por el súper y nadie te cobra.
+5. PROFE FOCO (acelerado, apareciendo de la nada): ¡Soy tu imaginación, pero traigo datos! ¡Sin nadie que las cuide, casi todas las plantas de luz se caen en veinticuatro horas!
+6. BROTE (horrorizado): ¡No, güey! ¡Traigo el celular al tres por ciento!
+7. PROFE FOCO (regañón, acelerado): ¡Y sin luz no hay bombas! ¡El metro de Nueva York saca casi cincuenta millones de litros de agua al día!
+8. NARRADORA (seca): En dos días, la estación es alberca. Con ratas de salvavidas.
+9. BROTE (muy confiado): Bueno, pero de hambre no me voy.
+10. PROFE FOCO (emocionado): ¡Claro que no! ¡El astrobiólogo Lewis Dartnell calculó que un súper grande te alimenta cincuenta y cinco años!
+11. BROTE (se le borra la sonrisa): ¿Cincuenta y cinco años... de atún?
+12. NARRADORA (rápida, con malicia): Y en unos meses también se echa a perder la gasolina.
+13. BROTE (indignado): ¡No manches! ¡Apenas me había robado un convertible!
+14. NARRADORA (baja la voz, misteriosa): Pero lo peor llega de noche.
+15. BROTE (con miedo, bajito): ¿Bueno?... ¿Alguien?... Ya hasta a mi ex le contesto.
+16. VALE (seca): Güey, soy un maniquí.
+17. BROTE (tierno, despechado): Y aun así me haces más caso que ella.
+18. PROFE FOCO (serio, apasionado): ¡No está loco! En mil novecientos setenta y dos, Michel Siffre pasó doscientos cinco días solo en una cueva. ¡Terminó queriendo hacerse amigo de un ratón!
+19. BROTE (ilusionado): ¿Y sí fueron compas?
+20. PROFE FOCO (apenado, bajito): Lo quiso atrapar con una olla... y se la dejó caer encima.
+21. NARRADORA (seria, clara): Y está medido: el aislamiento sube veintinueve por ciento el riesgo de irte antes de tiempo.
+22. NARRADORA (firme, despacio): Entonces, ¿qué pasaría? Tendrías comida para toda la vida... y a nadie para compartirla.
+23. BROTE (a punto de llorar): Cambio todo el atún por un vecino.
+24. DOÑA TUNA (furiosa, gritando de lejos): ¡Bájale a tu música, chamaco! ¡Son las tres de la mañana!
+25. BROTE (loco de felicidad): ¡Doña Tuna! ¡Cásese conmigo!
+26. DOÑA TUNA (sin conmoverse): ¡Primero págame la renta!
+27. NARRADORA (cómplice, humor seco): Mándaselo a quien sí salvarías. A tu ex no.

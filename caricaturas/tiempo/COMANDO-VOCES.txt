@@ -1,0 +1,55 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de casi 2 minutos. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- BRASA: usa siempre la voz «Algenib». Chavo de unos 18 años, voz grave, presumido, de los que buscan bronca.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si pudieras detener el tiempo?
+2. PROFE FOCO (alarmado): ¡Brote, no toques ese botón, chamaco menso!
+3. BROTE (travieso): ¿Cuál, profe? ¿Este mero?
+4. BROTE (asustado): ¡Ay, güey! ¿Quién no pagó la luz?
+5. NARRADORA (ágil): Primera bronca: te quedas ciego. Tú ves porque la luz entra a tus ojos. Si la luz se para, no te llega nada.
+6. BROTE (atorado, con esfuerzo): ¡No manches, estoy atorado como tamal en olla!
+7. NARRADORA (ágil): Segunda bronca: el aire. Cuando caminas, lo vas empujando. Si no se quita, es como estar metido en cemento.
+8. BROTE (sin aire, apurado): ¡Y tampoco puedo respirar!
+9. NARRADORA (tranquila): Pues no. El aire tampoco entra. Durarías unos minutitos, mi rey.
+10. BROTE (rápido, suplicando): ¡Ya estuvo! ¡Que se pare todo, menos la luz y el pinche aire!
+11. NARRADORA (resignada): Pinche tramposo. Pero va.
+12. BROTE (feliz, escribiendo rápido): ¿Examen? Diez. Diez. ¡Y diez, papá!
+13. BROTE (eufórico, gritando): ¡Gol! ¡Gol! ¡Y golazo, perros!
+14. BROTE (en voz bajita, travieso): Vale, ¿me disparas tu pizza? El que calla, otorga, mija.
+15. NARRADORA (seria, rápida): Tercera bronca, y es la peor: el tiempo se paró para todos, menos para ti.
+16. BROTE (confundido): ¿Y eso qué?
+17. NARRADORA (tranquila): Que tu cuerpo sigue jalando. Te da hambre, te da sueño, y te haces viejo tú solito.
+18. BROTE (nervioso): Ah, no. Ya le apago. No baja. ¡No baja! ¡Ya valió, no baja!
+19. BROTE (aburrido): Día cien. Ni quién me eche una reta.
+20. BROTE (cansado, con voz ronca de viejito): Día tres mil seiscientos. Me agarré a trancazos con una paloma. Y me puso una chinga.
+21. BROTE (gritando de alegría): ¡Se movió! ¡Se movió esta madre!
+22. BRASA (indignado): ¿Cómo que voy perdiendo, güey?
+23. VALE (sin emoción): Oye, güey, ¿y esas barbas de chivo?
+24. BROTE (llorando de emoción): ¡No mames, Vale, pasaron diez años!
+25. VALE (seca): Pasó un segundo, menso. ¿Y mi pizza?
+26. BROTE (desesperado): Profe, ¿entonces sí se puede parar el tiempo?
+27. PROFE FOCO (emocionado, explicando rápido): Pararlo, no. ¡Pero frenarlo, sí! Lo descubrió Einstein: entre más rápido vas, más lento pasa tu tiempo.
+28. BROTE (incrédulo): No invente, profe.
+29. PROFE FOCO (orgulloso): ¡Está comprobado! Un astronauta que pasa seis meses en la estación espacial envejece como cinco milésimas de segundo menos que tú.
+30. BROTE (decepcionado): ¿Cinco milésimas? ¡Qué poquito, no la amuele!
+31. PROFE FOCO (con intensidad): Pues súbete a una nave que casi alcance a la luz. Para ti pasa un año. ¡Y aquí en la Tierra pasan diez!
+32. BROTE (asombrado, en voz baja): Órale. Regreso, y todos ya están rucos.
+33. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? Si detienes todo, te quedas ciego, atorado y sin aire. Y si haces trampa, el único que se hace viejo eres tú.
+34. NARRADORA (con humor seco): El tiempo no se para. Nomás se estira.
+35. VALE (tranquila y amenazante): Muy bonito todo. Presta el pinche botón.
+36. NARRADORA (muy rápida, y se corta de golpe a mitad de la última palabra): Suscríbete, güey, antes de que apriete el bo

@@ -1,0 +1,37 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEAS
+1. NARRADORA (intrigante, rápida): ¿Qué pasaría si mañana todo el mundo amaneciera millonario?
+2. BROTE (eufórico, gritando): ¡Un millón de dólares! ¡Ya la hice, perros!
+3. NARRADORA (ágil): Primera hora: todos renuncian a la chamba.
+4. VALE (tranquila): Jefe, ahí le dejo su mandil.
+5. BROTE (presumido): ¡Doña Tuna, deme cien tacos! ¡Yo invito!
+6. DOÑA TUNA (burlona): ¿Cuáles tacos, mijo? Yo también soy millonaria. Hazlos tú.
+7. NARRADORA (seria, rápida): Ahí está la bronca. Hay más dinero, pero los mismos tacos. Bueno, menos, porque ya nadie los hace.
+8. BROTE (desesperado): ¡Le doy mil dólares por uno!
+9. VALE (seca): Yo doy diez mil.
+10. DOÑA TUNA (feliz, como subastadora): ¡Cien mil a la una! ¡Cien mil a las dos!
+11. BROTE (llorando, con la boca llena): Me gasté todo en diez tacos. Y sin salsa.
+12. PROFE FOCO (emocionado, explicando rápido): ¡Se llama inflación, chamaco! Si a todos les das más billetes, pero no hay más cosas, nomás suben los precios.
+13. BROTE (incrédulo): No invente, profe.
+14. PROFE FOCO (orgulloso): ¡Ya pasó! En Zimbabue, en dos mil ocho, hicieron un billete de cien billones. ¡Y los precios se duplicaban casi cada día!
+15. BROTE (asombrado): ¿Billonarios, y sin para la papa?
+16. NARRADORA (cálida, clara): Entonces, ¿qué pasaría? Si todos son millonarios, nadie es rico. El dinero no se come: vale por lo que alguien hace con sus manos.
+17. DOÑA TUNA (orgullosa): O sea, la rica soy yo, que sé hacer tacos.
+18. BROTE (suplicando, y se corta de golpe a mitad de la última palabra): Suscríbete, güey, que ya debo tres ta

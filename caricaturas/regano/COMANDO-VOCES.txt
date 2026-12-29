@@ -1,0 +1,41 @@
+Genera un solo audio en español MEXICANO con 2 voces distintas. Es una historia animada de comedia para jóvenes y adultos, de 1 minuto. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de la Ciudad de México, natural. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- RITMO: ágil y seguro, una idea por frase. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 22.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje, de principio a fin.
+- ARCHIVO: entrega el audio en un solo archivo de 30 MB como máximo.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Le cuenta la historia a quien la escucha, como si le estuviera pasando a esa persona: cosas absurdas dichas con toda seriedad. No actúa como personaje ni conversa con nadie.
+- MAMÁ: usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
+
+LÍNEA 1, EL GANCHO: es la frase más importante. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS y hace una pausa corta en los puntos suspensivos. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
+
+LÍNEAS
+1. NARRADORA (tráiler): Un CAMIÓN se quedó sin frenos... y lo vas a parar con UNA MANO.
+2. NARRADORA (seca): Ayer no podías ni abrir la mayonesa.
+3. NARRADORA (intriga): ¿Qué pasaría si cada REGAÑO de tu mamá te hiciera más FUERTE?
+4. NARRADORA (tranquila): Lunes. Dejas la toalla mojada en la cama.
+5. MAMÁ (gritando): ¡¿Otra vez la toalla?!
+6. NARRADORA (seca): Diez kilos más de fuerza.
+7. NARRADORA (tranquila): Abres el refri, nomás para ver.
+8. MAMÁ (gritando): ¡¿Qué tanto le ves?!
+9. NARRADORA (seca): Cien kilos. Y te quedas con la puerta en la mano.
+10. NARRADORA (cómplice): El martes ya lo haces a propósito. Ella acaba de trapear... y tú traes lodo.
+11. MAMÁ (en pánico, cada vez más fuerte): ¡No, no, no, NO!
+12. NARRADORA (satisfecha): Dos toneladas.
+13. NARRADORA (orgullosa): El récord mundial es de un mexicano: quinientos once kilos. Tú cargas un vocho con un dedo, y con la otra mano te comes una torta.
+14. NARRADORA (baja el ritmo): El viernes pisas lo mojado y esperas el grito. Pero no hay grito.
+15. MAMÁ (cansada, suave): Ya estás grande, mijo. Ya no te voy a regañar.
+16. NARRADORA (seria): Y tu número se va a cero.
+17. NARRADORA (tensa): Justo hoy, un camión se queda sin frenos. Y viene directo hacia ti.
+18. MAMÁ (grito con todo, de susto): ¡QUÍTATE DE AHÍ, MENSO!
+19. NARRADORA (épica): Es el regaño más grande de tu vida.
+20. NARRADORA (tierna): Esa noche cuelgas la toalla. Derechita.
+21. MAMÁ (seca): Está chueca.
+22. NARRADORA (sonriendo): Diez kilos.

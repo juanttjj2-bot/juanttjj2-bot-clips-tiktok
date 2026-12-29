@@ -1,0 +1,52 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una historia animada de comedia para jóvenes y adultos, de unos 2 minutos y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de la Ciudad de México, natural. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- RITMO: ágil y seguro, una idea por frase. Sin pausas dentro de cada línea, excepto donde hay puntos suspensivos.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la línea 30.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje, de principio a fin.
+- ARCHIVO: entrega el audio en un solo archivo de 30 MB como máximo.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Le cuenta la historia a quien la escucha, como si le estuviera pasando a esa persona: cosas absurdas dichas con toda seriedad. No actúa como personaje ni conversa con nadie.
+- MAMÁ: usa siempre la voz «Despina». Señora mexicana de unos 45 años, con carácter. Regaña fuerte y con cariño, como mamá de verdad.
+- SOFI: usa siempre la voz «Zephyr». Chava de unos 17 años, compañera de clase, lista y alarmista.
+- DOCTORA: usa siempre la voz «Erinome». Mujer de unos 35 años, seria y muy profesional, aunque diga algo absurdo.
+- PROFE BETO: usa siempre la voz «Sadaltager». Señor de unos 60 años, maestro de matemáticas, cansado de la vida.
+
+LÍNEA 1, EL GANCHO: es la frase más importante. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS y hace una pausa corta en los puntos suspensivos. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
+
+LÍNEAS
+1. NARRADORA (tráiler): OCHENTA MIL personas pagaron boleto... para verte DORMIR.
+2. NARRADORA (seca): Ayer te corrieron de clase por lo mismo.
+3. NARRADORA (intriga): ¿Qué pasaría si NADIE en el mundo supiera dormir... menos TÚ?
+4. NARRADORA (tranquila): Son las tres de la mañana y hay partido en la cancha.
+5. NARRADORA (tranquila): El cine está lleno. Y tu vecina va por la cuarta lavada.
+6. NARRADORA (seca): En la escuela, las clases duran veinte horas. Y nadie bosteza, porque nadie sabe qué es eso.
+7. NARRADORA (cómplice): Tú sí. Recargas la cabeza, cierras los ojos... y te duermes.
+8. SOFI (gritando, en pánico): ¡Profe, se APAGÓ!
+9. NARRADORA (ágil): Llega la ambulancia, la policía y el señor de los tamales.
+10. DOCTORA (muy seria): Respira. Pero está babeando.
+11. NARRADORA (seca): Esa noche, veintisiete vecinos se meten a tu cuarto. Nomás a ver.
+12. NARRADORA (orgullosa): El martes ya son tres mil. Y tu mamá cobra la entrada.
+13. MAMÁ (gritando, de vendedora): ¡Diez pesos, y sin hacer ruido!
+14. NARRADORA (intriga): El miércoles descubren algo mejor: cuando duermes... sueñas. Y conectan tus sueños al cine.
+15. NARRADORA (seca): Sueñas que te persigue una torta gigante. Llora hasta el policía.
+16. NARRADORA (seria): En la vida real, un chavo de diecisiete años aguantó once días despierto. Hoy, Guinness ya ni acepta ese récord, por peligroso.
+17. NARRADORA (seca): Aquí, tu abuelita lleva setenta años.
+18. NARRADORA (épica): El viernes ya no cabes en tu cuarto. Es un estadio. Ochenta mil personas... y una cama en medio.
+19. NARRADORA (baja el ritmo, casi en secreto): Se apagan las luces. Nadie respira. Cierras los ojos... y nada.
+20. NARRADORA (nerviosa): Cuentas borregos. Cien. Quinientos. El quinientos uno te pregunta si todo bien.
+21. NARRADORA (seria): Por primera vez en tu vida, no puedes dormir. Y la gente empieza a irse.
+22. NARRADORA (triste): Tu número se va a cero.
+23. NARRADORA (tierna): Solo una persona baja de la grada. Trae tu cobija.
+24. MAMÁ (suave, con cariño): Ya duérmete, mijo. Mañana hay escuela.
+25. NARRADORA (tierna): Te tararea la canción de cuando tenías cinco años. Y se te cierran los ojos.
+26. NARRADORA (intriga, bajito): Pero nadie apagó las cámaras. Y el mundo entero oyó la canción.
+27. NARRADORA (cada vez más bajito): Se duerme el portero, a medio penal. Se duerme el cine completo. Se duerme tu profe, encima de los exámenes.
+28. NARRADORA (susurrando): Y por primera vez en la historia... el mundo se calla.
+29. NARRADORA (seca, voz normal): El lunes te vuelven a correr de clase.
+30. PROFE BETO (furioso, recién despertado): ¡Fuera! ¡Que no deja dormir!

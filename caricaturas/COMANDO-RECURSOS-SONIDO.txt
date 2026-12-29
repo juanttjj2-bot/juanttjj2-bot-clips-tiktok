@@ -1,0 +1,56 @@
+Genera los sonidos, la música y unas voces cortas para una caricatura infantil de YouTube sobre un niño que detiene el tiempo. Son 41 archivos de audio.
+
+REGLAS:
+1. Cada ZIP que entregues debe pesar 30 MB o menos. Si pesa más, divídelo en parte-1, parte-2…
+2. Usa el nombre EXACTO de cada archivo. Formato WAV o MP3 de buena calidad.
+3. Un solo sonido por archivo, sin silencio al principio y sin palabras habladas en los efectos y la música.
+4. Todo debe ser original, sin copiar canciones conocidas, para poder monetizar el video.
+5. Si no puedes entregar todo de una vez, entrega lo que puedas y, cuando yo escriba «sigue», continúa donde ibas.
+
+=== MÚSICA (instrumental, volumen parejo, que se pueda repetir en bucle, 60 a 90 segundos cada una) ===
+musica-traviesa: pizzicato, clarinete y percusión ligera, pícara y alegre, unas 124 pulsaciones por minuto.
+musica-misterio: celesta, cuerdas suaves y tictac de reloj, intriga infantil, nada de terror.
+musica-quieto: colchón muy suave y mágico, notas de cristal lejanas; el mundo está detenido.
+musica-aventura: orquesta alegre con cuerdas y flauta, sensación de viajar por el mundo.
+musica-triste: piano lento y solitario con cuerdas muy suaves.
+musica-tension: percusión creciente y cuerdas rápidas, peligro para niños, sin llegar a dar miedo.
+musica-emocion: piano y orquesta que crece hasta un final feliz y luminoso.
+
+=== EFECTOS DE SONIDO ===
+sfx-clic (0,3 s): botón metálico de un reloj de bolsillo antiguo, muy nítido.
+sfx-congelar (2 s): el tiempo se detiene; un sonido que se frena y queda en brillo de cristal.
+sfx-descongelar (2 s): lo contrario; el mundo vuelve a arrancar de golpe.
+sfx-rebobinar (1 s): cinta que se rebobina rápido.
+sfx-whoosh (0,4 s): movimiento rápido de aire, suave.
+sfx-pop (0,2 s): aparición divertida de un objeto.
+sfx-campana (1 s): campanita brillante, momento de idea.
+sfx-golpe (0,5 s): golpe seco de caricatura.
+sfx-alarma (1,5 s): despertador antiguo de campanas.
+sfx-timbre (2 s): timbre de escuela.
+sfx-pasos (1,6 s): pasos rápidos de un niño corriendo.
+sfx-pasos-lentos (2 s): pasos lentos de una persona mayor.
+sfx-rodar (1 s): lápiz de madera rodando por el suelo.
+sfx-mosca (1 s): zumbido de una mosca.
+sfx-ladrido (0,7 s): dos ladridos alegres de un perro pequeño.
+sfx-claxon (0,5 s): bocina corta y simpática de un auto.
+sfx-piano (6 s): frase alegre de piano, tocada por un profesional.
+sfx-paginas (1,5 s): páginas de un libro pasando rápido.
+sfx-olas (4 s): olas tranquilas del mar.
+sfx-latido (3 s): latidos lentos de corazón.
+sfx-engranajes (2 s): mecanismo de reloj con engranajes.
+sfx-resorte-roto (0,8 s): resorte metálico que salta y se rompe.
+sfx-maceta (1 s): maceta grande de barro que se estrella contra el suelo.
+sfx-magia (3 s): luz mágica dorada que se libera.
+sfx-patio (6 s): niños jugando en un patio de escuela, lejos, sin palabras claras.
+sfx-calle (6 s): calle tranquila de barrio por la mañana, con pájaros.
+
+=== VOCES CORTAS (español latino neutro, con mucha emoción; NICO y LOLA con la misma voz que ya usaste antes) ===
+No leas lo que está entre paréntesis.
+voz-mama-1, mujer de 35 años (gritando con cariño): ¡Nico! ¡Vas a llegar tarde otra vez!
+voz-nico-1, NICO (corriendo): ¡Ya voy, ya voy!
+voz-lola-1, LOLA (corriendo): ¡Corre, Nico, corre!
+voz-vecina-1, mujer mayor simpática: ¡Buenos días, niños!
+voz-conserje-1, hombre de 50 años, gruñón pero bueno: ¡Sin correr en el pasillo!
+voz-clase-1, quince niños a la vez (quejándose): ¡Noooo!
+voz-clase-2, quince niños a la vez (sorprendidos): ¡Ohhh!
+voz-clase-3, quince niños riéndose, 3 segundos, sin palabras.

@@ -1,0 +1,51 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, excepto en las líneas 1 y 7. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de «DE GOLPE» y termina subiendo la pregunta. Aquí sí puede ir un poco más despacio. No la digas plana, ni calmada, ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, impactante, como tráiler de película): ¿QUÉ PASARÍA si la TIERRA dejara de girar... DE GOLPE?
+2. BROTE (sacado de onda, gritando): ¡Ay, güey! ¿Quién frenó?
+3. NARRADORA (intrigante, rápida): Ahorita mismo, en la Ciudad de México, vas a más de mil quinientos kilómetros por hora.
+4. BROTE (flojo, incrédulo): ¿Yo? ¡Si estoy echado en el sillón!
+5. PROFE FOCO (acelerado, presumiendo): ¡No lo sientes porque todo gira contigo! ¡El piso, el aire y hasta tu sillón!
+6. VALE (seca): Como en el micro: ni lo notas, hasta que frena.
+7. NARRADORA (misteriosa, más despacio, con una pausa corta después de «frena»): Y si el planeta frena... tú no.
+8. BROTE (gritando mientras sale volando): ¡No mameeees!
+9. NARRADORA (con emoción, rápida): Saldrías disparado hacia el oriente, más rápido que el sonido. Tú, los coches y la taquería completa.
+10. DOÑA TUNA (desesperada, gritando): ¡Mis tamales! ¡Agarren la olla!
+11. PROFE FOCO (alarmado, gritando contra el viento): ¡Y el aire tampoco frena! ¡Vientos de más de mil kilómetros por hora!
+12. VALE (resignada): Adiós, peinado.
+13. NARRADORA (grave, rápida): El mar también sigue de largo. Olas gigantes se meten a los continentes.
+14. BROTE (asustado): ¿Y dónde chingados me escondo?
+15. PROFE FOCO (como quien da un secreto): ¡En los polos! ¡Ahí el piso casi no se mueve!
+16. VALE (burlona): O sea que Santa Claus ni se entera.
+17. NARRADORA (misteriosa): Pero supongamos que la libras. Ahora viene lo más raro.
+18. NARRADORA (asombrada): El Sol se queda casi clavado en el cielo. Seis meses de día, y seis meses de noche.
+19. BROTE (desvelado, sufriendo): ¿Y a qué hora me duermo?
+20. DOÑA TUNA (enojada): ¡Seis meses pagando luz!
+21. NARRADORA (seria): De un lado te achicharras. Del otro, te congelas.
+22. PROFE FOCO (entusiasmado): ¡Y el mar se va hacia los polos! ¡Queda un continente gigante alrededor del ecuador!
+23. VALE (indignada): No manches, Cancún sin playa.
+24. NARRADORA (cálida, clara): Entonces, ¿puede pasar? De golpe, no. No conocemos nada que pueda frenarla así.
+25. PROFE FOCO (como quien suelta un chisme): ¡Pero la Luna sí la va frenando! ¡Cada siglo, el día se alarga como dos milésimas de segundo!
+26. BROTE (ilusionado): ¿O sea que un día voy a poder dormir más?
+27. VALE (seca): Sí, güey. En doscientos millones de años te toca una hora.
+28. BROTE (bostezando, rápido): Va. Suscríbete, y ahí me despiertas.

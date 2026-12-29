@@ -1,0 +1,53 @@
+Genera un solo audio en español MEXICANO con 5 voces distintas. Es una caricatura de comedia y ciencia para jóvenes y adultos, muy dinámica, de 1 minuto y medio. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, excepto en las líneas 1, 14 y 24. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+- PENSAMIENTOS: las líneas marcadas «pensamiento» son lo que el personaje piensa, no lo que dice. Usa su misma voz, pero bajita, cercana y con aire, como hablando para sí mismo. Sin eco ni efectos.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- VALE: usa siempre la voz «Aoede». Chava de unos 18 años, sarcástica, tranquila, de pocas pulgas.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+- DOÑA TUNA: usa siempre la voz «Gacrux». Señora mayor, vecina gruñona, regaña a todos.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de «de los DEMÁS» y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana, ni calmada, ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, impactante, como tráiler de película): ¿QUÉ PASARÍA si pudieras ESCUCHAR los PENSAMIENTOS... de los DEMÁS?
+2. BROTE (emocionado, travieso): ¡No manches, ya oigo todo! ¡Soy el rey del chisme!
+3. DOÑA TUNA (amable, fingida): ¡Qué guapo te ves, mijo!
+4. DOÑA TUNA (pensamiento, burlona): Parece brócoli con patas.
+5. BROTE (ofendido): ¡La oí, doña!
+6. NARRADORA (divertida, rápida): Al principio es un negociazo. En el examen, el Profe Foco te sopla sin querer.
+7. PROFE FOCO (pensamiento, nervioso): Que nadie vea que la tres es la B. La B, la B, la B.
+8. BROTE (triunfante): ¡Diez, papá!
+9. NARRADORA (intrigante): Pero no hay botón para apagarlo. Y cada cabeza suelta unos seis mil pensamientos al día.
+10. VALE (seca): Súbete al metro, a ver si muy chingón.
+11. NARRADORA (rápida, creciendo): En un vagón lleno, serían casi mil pensamientos por minuto.
+12. DOÑA TUNA (pensamiento, angustiada): ¿Dejé prendida la estufa?
+13. VALE (pensamiento, harta): Alguien se echó un pedo, y yo sé quién fue.
+14. BROTE (desesperado, gritando, con calma entre palabras): ¡Ya... cállense... TODOS!
+15. VALE (extrañada): Güey, nadie dijo nada.
+16. PROFE FOCO (acelerado, explicando): ¡Y ni siquiera son puras palabras! ¡También pensamos en imágenes y sensaciones!
+17. BROTE (confundido): Con razón la señora de atrás es un tamal gigante.
+18. NARRADORA (misteriosa): Y luego quieres oír lo peor: qué piensan de ti.
+19. BROTE (con miedo, bajito): Vale... ¿tú qué piensas de mí?
+20. VALE (seca): Nada.
+21. VALE (pensamiento, con cariño): Pinche Brote. Qué bueno que existe.
+22. BROTE (conmovido, a punto de llorar): ¡Ay, güey!
+23. PROFE FOCO (tierno, como revelando un secreto): ¡Está estudiado! Después de platicar, solemos caer mejor de lo que creemos.
+24. NARRADORA (grave, despacio): Y esto ya no es pura fantasía.
+25. PROFE FOCO (emocionado, acelerado): ¡En dos mil veinticinco, con implantes en el cerebro, una computadora descifró frases que la gente solo estaba pensando!
+26. DOÑA TUNA (alarmada): ¡Ni madres! ¡A mí nadie me lee la cabeza!
+27. PROFE FOCO (tranquilizándola): ¡Le pusieron contraseña! Sin pensarla, no lee nada.
+28. NARRADORA (cálida, clara): Así que oírlo todo te volvería loco. Pero sabrías que le importas a más gente de la que crees.
+29. BROTE (travieso, hablándole a la cámara): Y tú estás pensando en suscribirte. ¡Te oí, eh!

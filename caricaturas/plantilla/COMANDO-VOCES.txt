@@ -1,0 +1,26 @@
+Genera un solo audio en español MEXICANO con 3 voces distintas. Es una animación de comedia y ciencia para jóvenes y adultos, muy dinámica, de unos 25 segundos. Solo voces: sin música, sin efectos, sin ruido de fondo.
+
+REGLAS
+- Acento mexicano de barrio de la Ciudad de México, cantadito y natural, como cuates cotorreando en la calle. Nada de acento neutro ni de doblaje.
+- Di solo el texto que va después de los dos puntos. No leas los nombres, los números ni lo que está entre paréntesis.
+- Di las groserías y el caló tal como están escritos, sin censurar ni cambiar palabras.
+- RITMO RÁPIDO: habla un poco más rápido de lo normal, con mucha energía. Sin pausas dentro de cada línea, salvo donde hay puntos suspensivos. Que se entienda cada palabra.
+- Deja 1 segundo completo de silencio entre una línea y la siguiente.
+- Las palabras en MAYÚSCULAS se dicen con más fuerza; no las deletrees.
+- Respeta el orden exacto, sin agregar, quitar ni repetir palabras. No te detengas hasta terminar la última línea.
+- VOCES FIJAS: usa exactamente la voz indicada para cada personaje. No la cambies por otra ni la intercambies, de principio a fin.
+
+VOCES
+- NARRADORA: usa siempre la voz «Kore». Mujer joven, chilanga, de humor seco. Cuenta desgracias con toda calma, como chisme.
+- BROTE: usa siempre la voz «Puck». Chavo de unos 18 años, voz algo aguda, muy de barrio, travieso y exagerado, hasta que se le frunce.
+- PROFE FOCO: usa siempre la voz «Rasalgethi». Señor mayor, científico regañón y acelerado.
+
+LÍNEA 1, EL GANCHO
+Es la frase más importante de todo el audio. La NARRADORA conserva su misma voz «Kore», pero solo aquí la dice con FUERZA, proyectada, con intriga y asombro, como en el tráiler de una película. Arranca con todo desde la primera sílaba, golpea las palabras en MAYÚSCULAS, hace una pausa corta antes de la última idea y termina subiendo la pregunta. Con ritmo ágil, sin arrastrar las palabras. No la digas plana ni como chisme.
+
+LÍNEAS
+1. NARRADORA (con FUERZA, como tráiler de película): ¿QUÉ PASARÍA si el SOL... se APAGARA ahorita?
+2. NARRADORA (seca): No te enterarías. Tardarías ocho minutos y veinte segundos en darte cuenta.
+3. PROFE FOCO (acelerado): ¡Es lo que tarda su luz en cruzar ciento cincuenta millones de kilómetros!
+4. BROTE (indignado): O sea que a lo mejor ya se apagó, ¿y yo aquí pagando la luz?
+5. NARRADORA (con humor seco): Ocho minutos fingiendo que todo está bien. Como tu última relación.

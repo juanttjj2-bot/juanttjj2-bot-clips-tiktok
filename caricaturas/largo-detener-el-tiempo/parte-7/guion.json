@@ -1,0 +1,388 @@
+{
+ "titulo": "Parte 7: una hora para alguien",
+ "formato": "16:9",
+ "cola": 1.6,
+ "lineas": [
+  {
+   "id": "01",
+   "quien": "NARRADOR",
+   "texto": "No hay tiempo para pensarlo. En el patio, una maceta gigante se cae de la azotea. Y justo debajo, de espaldas, está Lola.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "02",
+   "quien": "PROFE",
+   "texto": "¡No lo uses! ¡A tu edad, otra pausa puede ser la última!",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "03",
+   "quien": "NARRADOR",
+   "texto": "Tiene razón. Si el reloj se vuelve a trabar, esta vez no vas a tener cincuenta años para arreglarlo. Miras el botón. Miras a tu amiga.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "04",
+   "quien": "NICO ANCIANO",
+   "texto": "Cincuenta años le guardé el sitio. No se lo voy a quitar ahora.",
+   "dur": 2,
+   "pausa": 0.4
+  },
+  {
+   "id": "05",
+   "quien": "NARRADOR",
+   "texto": "Clic.",
+   "dur": 2,
+   "pausa": 0.8
+  },
+  {
+   "id": "06",
+   "quien": "NARRADOR",
+   "texto": "El mundo se detiene. Pero tus piernas tienen ochenta años, y el patio nunca fue tan largo. Un paso. Otro. Te caes. Te levantas.",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "07",
+   "quien": "NARRADOR",
+   "texto": "Llegas hasta Lola. La empujas con todas tus fuerzas, centímetro a centímetro, hasta que queda a salvo. Y te sientas en el suelo, sin aire.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "08",
+   "quien": "NARRADOR",
+   "texto": "Por primera vez en setenta años, no usaste el reloj para ti. Clic.",
+   "dur": 2,
+   "pausa": 0.55
+  },
+  {
+   "id": "09",
+   "quien": "LOLA",
+   "texto": "¡Señor! ¡Señor, despierte!",
+   "dur": 2,
+   "pausa": 0.6
+  },
+  {
+   "id": "10",
+   "quien": "NARRADOR",
+   "texto": "El reloj se parte en dos. Y de dentro sale todo: un año de piano, once de libros, seis de olas de vidrio, cincuenta y dos de silencio. Todo ese tiempo... vuelve.",
+   "dur": 2,
+   "pausa": 0.9
+  },
+  {
+   "id": "11",
+   "quien": "NICO",
+   "texto": "Mis manos. ¡Mis manos son chiquitas!",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "12",
+   "quien": "LOLA",
+   "texto": "¡Nico! ¡Hola, tonto!",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "13",
+   "quien": "NARRADOR",
+   "texto": "Hola. Cincuenta y dos años esperando esa palabra.",
+   "dur": 2,
+   "pausa": 0.7
+  },
+  {
+   "id": "14",
+   "quien": "NARRADOR",
+   "texto": "Al día siguiente hay un maestro nuevo. Y en la primera fila hay un niño nuevo, con gafas y una corbatita verde. Se da la vuelta, te mira muy serio, y te dice:",
+   "dur": 2,
+   "pausa": 0.3
+  },
+  {
+   "id": "15",
+   "quien": "NIÑO PROFE",
+   "texto": "¿Y tu tarea, Nico?",
+   "dur": 2,
+   "pausa": 0.4
+  },
+  {
+   "id": "16",
+   "quien": "NICO",
+   "texto": "Hay cosas que ni el tiempo cambia.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "17",
+   "quien": "NARRADOR",
+   "texto": "Tú no tienes un reloj mágico. Pero cada día recibes veinticuatro horas, y también se gastan aunque no las mires. Así que dime en los comentarios: si pudieras regalarle una hora a alguien, ¿a quién se la darías?",
+   "dur": 2,
+   "pausa": 0.28
+  },
+  {
+   "id": "18",
+   "quien": "NARRADOR",
+   "texto": "Y si quieres saber qué pasa cuando Nico abre la segunda caja, suscríbete. Porque ya la abrió.",
+   "dur": 2,
+   "pausa": 0.5
+  },
+  {
+   "id": "19",
+   "quien": "NICO",
+   "texto": "¡Ay, no!",
+   "dur": 2,
+   "pausa": 0.28
+  }
+ ],
+ "musica": [
+  [
+   "01",
+   "tension"
+  ],
+  [
+   "06",
+   "triste"
+  ],
+  [
+   "09",
+   "tension"
+  ],
+  [
+   "10",
+   "emocion"
+  ],
+  [
+   "14",
+   "traviesa"
+  ],
+  [
+   "17",
+   "emocion"
+  ],
+  [
+   "18",
+   "traviesa"
+  ]
+ ],
+ "efectos": [
+  [
+   "whoosh",
+   "01",
+   -0.1,
+   0.3
+  ],
+  [
+   "golpe",
+   "01@cae",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "01@azotea",
+   0,
+   0.5
+  ],
+  [
+   "golpe",
+   "02",
+   0,
+   0.4
+  ],
+  [
+   "latido",
+   "03",
+   0.3,
+   0.7
+  ],
+  [
+   "clic",
+   "05",
+   0,
+   1
+  ],
+  [
+   "congelar",
+   "05",
+   0.05,
+   0.8
+  ],
+  [
+   "pasos-lentos",
+   "06@piernas",
+   0,
+   0.8
+  ],
+  [
+   "golpe",
+   "06@paso",
+   0,
+   0.4
+  ],
+  [
+   "golpe",
+   "06@otro",
+   0,
+   0.4
+  ],
+  [
+   "golpe",
+   "06@caes",
+   0,
+   0.7
+  ],
+  [
+   "pop",
+   "06@levantas",
+   0,
+   0.3
+  ],
+  [
+   "pasos-lentos",
+   "07",
+   0,
+   0.6
+  ],
+  [
+   "whoosh",
+   "07@empujas",
+   0,
+   0.4
+  ],
+  [
+   "latido",
+   "07@sientas",
+   0,
+   0.8
+  ],
+  [
+   "clic",
+   "08@clic",
+   0,
+   1
+  ],
+  [
+   "descongelar",
+   "08@clic",
+   0.03,
+   0.6
+  ],
+  [
+   "maceta",
+   "08@clic",
+   0.45,
+   1
+  ],
+  [
+   "resorte-roto",
+   "10@parte",
+   0,
+   0.7
+  ],
+  [
+   "magia",
+   "10@dentro",
+   0,
+   1
+  ],
+  [
+   "magia",
+   "10@todo",
+   0.4,
+   0.8
+  ],
+  [
+   "magia",
+   "10@vuelve",
+   0,
+   1
+  ],
+  [
+   "campana",
+   "11",
+   0,
+   0.5
+  ],
+  [
+   "magia",
+   "12",
+   0,
+   0.4
+  ],
+  [
+   "timbre",
+   "14",
+   0,
+   0.4
+  ],
+  [
+   "whoosh",
+   "14@fila",
+   -0.2,
+   0.3
+  ],
+  [
+   "pop",
+   "14@corbatita",
+   0,
+   0.4
+  ],
+  [
+   "whoosh",
+   "15",
+   -0.1,
+   0.3
+  ],
+  [
+   "pop",
+   "17@veinticuatro",
+   0,
+   0.5
+  ],
+  [
+   "magia",
+   "17@comentarios",
+   0,
+   0.5
+  ],
+  [
+   "pop",
+   "17@quién",
+   0,
+   0.5
+  ],
+  [
+   "whoosh",
+   "18",
+   -0.1,
+   0.3
+  ],
+  [
+   "golpe",
+   "18@segunda",
+   0,
+   0.4
+  ],
+  [
+   "magia",
+   "18@suscríbete",
+   0,
+   0.5
+  ],
+  [
+   "golpe",
+   "18@abrió",
+   0,
+   0.6
+  ],
+  [
+   "congelar",
+   "19",
+   0.2,
+   0.8
+  ]
+ ]
+}
