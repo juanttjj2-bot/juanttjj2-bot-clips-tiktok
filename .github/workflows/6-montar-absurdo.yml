@@ -11,7 +11,7 @@ permissions:
 jobs:
   montar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +31,7 @@ jobs:
           for r in $RENDERS; do
             until [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$r -q .status)" = completed ]; do sleep 20; done
             gh run download "$r" -R "$GITHUB_REPOSITORY" -D "r$r"
-            find "r$r" -name '*.png' -exec cp {} fr/ \;
+            find "r$r" -name '*.png' -exec mv {} fr/ \;
           done
           ls fr | wc -l
           python "$DIR/montar.py" fr Poppins-Bold.ttf "$DIR/video.mp4"

@@ -10,7 +10,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
@@ -36,7 +36,7 @@ jobs:
           python -c "from fontTools.ttLib import TTFont as T; f=T('package/files/poppins-latin-700-normal.woff2'); f.flavor=None; f.save('Poppins-Bold.ttf')"
           python tex.py
           cd ara3d
-          npx -y ara3d@0.34.0 export --params yo.json --animations idle --out out_yo
+          npx -y ara3d@0.34.0 export --params yo.json --animations idle,walk --out out_yo
           npx -y ara3d@0.34.0 export --params am.json --animations idle,walk --out out_am
       - name: Render
         run: cd "$DIR" && python escena.py range=$((INICIO + ${{ matrix.i }}))-$CUADROS step=20 res=$ESCALA spp=$MUESTRAS out=fr
