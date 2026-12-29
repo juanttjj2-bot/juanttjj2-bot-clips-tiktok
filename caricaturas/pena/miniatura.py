@@ -36,11 +36,14 @@ L = {
       B({ x: 0, z: 0, g: .22, ex: 'gozo', D: abajo(-1, 0), I: tiene(1, 1.0, .36, .20), cad: 0, cab: [-.04, 0, -.08], cara: { lid: [.42, .42], mira: [.2, .05], ceja: [[-.15, -.05], [1.15, .08]], boca: { abre: .7, ancho: 1.15, risa: 1.1, lado: .3, dientes: 1 } } }); enM(X.micro, 'brote', 'I', 0, .10, .03, [-.25, 0, -.15], 1.25)
       c.pos = V(0, 1.22, 3.1); c.mira = V(0, 1.14, 0); c.fov = 25""",
 'novia': """
-      P('ana', { x: 0, z: 0, g: -.30, ex: 'susto', D: mejilla(-1), I: mejilla(1), cad: 0, cab: [-.04, 0, .09], cara: { lid: [0, 0], pupila: .36, mira: [-.45, .05], sudor: 1, ceja: D.K2(1.0, .5), boca: { aprieta: 1, abre: 1.05, ancho: 1.4, risa: -1 } } }); X.vel.visible = true
+      P('ana', { x: 0, z: 0, g: -.30, ex: 'susto', D: tiene(-1, .86, .34, .14), I: mejilla(1), cad: 0, cab: [-.04, 0, .09], cara: { lid: [0, 0], pupila: .36, mira: [-.45, .05], sudor: 1, ceja: D.K2(1.0, .5), boca: { aprieta: 1, abre: 1.05, ancho: 1.4, risa: -1 } } }); enM(X.ramo, 'ana', 'D', .02, .10, .03, [0, 0, 0], 1.0)
       c.pos = V(0, 1.30, 3.1); c.mira = V(0, 1.10, 0); c.fov = 25""",
 'novio': """
       P('memo', { x: 0, z: 0, g: -.12, ex: 'susto', D: abajo(-1, 0), I: abajo(1, 0), cad: 0, cab: [0, 0, -.10], cara: { lid: [0, 0], pupila: .45, mira: [-.4, 0], ceja: D.K2(-.9, -.4), boca: { aprieta: 1, abre: .9, ancho: 1.25, risa: -1 } } }); X.mon.visible = true
       c.pos = V(0, 1.22, 3.1); c.mira = V(0, 1.10, 0); c.fov = 26""",
+'elenco': """
+      ['brote', 'mama', 'lalo', 'ana', 'memo', 'sofi', 'fut', 'profe', 'poli', 'chuy', 'doc', 'vecina', 'chispa', 'nube', 'roca', 'tuna', 'gota', 'foco', 'champi', 'brasa'].forEach((n, i) => pon(n, { x: -2.7 + (i % 10) * .6, y: i < 10 ? 1.55 : 0, z: 0, ex: 'gozo', D: abajo(-1, 0), I: abajo(1, 0) }))
+      c.pos = V(0, 1.6, 9); c.mira = V(0, 1.6, 0); c.fov = 22""",
 'nada': "\n      c.pos = V(0, 1.2, 9); c.mira = V(0, 1.2, 0); c.fov = 33"}
 P = """
     S(1000, 'rosa', (u, un, c, K) => {
@@ -51,4 +54,5 @@ ropa = {'novia': "REPARTO.ana.p.zona = { cuerpo: zonaCamisa('#ffffff', '#ffffff'
 s = open('pena/video.js').read()
 u = "import { zonaCamisa } from '../motor3d/propios.js'\nimport * as Z from './base.js'\nimport { DIB } from '../motor3d/motor3d.js'\nimport { REPARTO } from '../motor3d/reparto.js'\nDIB.linea = 2.3; for (const n of ['ana', 'fut', 'chuy', 'memo', 'sofi']) REPARTO[n].p.lineaOjo = 1\n" + ropa + "\nconst { THREE, V, C, N, X, D, pon, P, MA, cintura, tiene, enM, mejilla, graba, B, encoge, tapaBoca, abajo } = Z, PI = Math.PI\n"
 s = s.replace("import a from", u + "import a from", 1).replace('d(S) } })', 'd(S)' + P + '} })')
+if capa == 'elenco': s = s.replace('...config,', "...config, elenco: [...config.elenco, 'chispa', 'nube', 'roca', 'tuna', 'gota', 'foco', 'champi', 'brasa'],", 1)
 open(f'pena/_mini-{capa}-{fondo}.js', 'w').write(s)

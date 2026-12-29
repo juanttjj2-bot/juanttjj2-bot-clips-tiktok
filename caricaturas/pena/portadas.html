@@ -22,21 +22,21 @@ if (v === '1') {   // antes y despues
   <path d="M0 560H700V720H0z" fill=#6b7fb5 stroke=#1c2650 stroke-width=5 />
   <g stroke=#c9d8ff stroke-width=5 opacity=.6>${Array.from({ length: 26 }, (_, i) => { const x = (i * 97) % 640, y = (i * 173) % 700; return `<path d="M${x} ${y}l-10 34"/>` }).join('')}</g>
   <g clip-path=url(#d)><rect width=1280 height=720 fill=url(#b) />${rayos(945, 400, 14, '#fff', .28)}</g>`)
-  per('triste', 292, 92, 1240, 'filter:saturate(.85) contrast(1.12) brightness(.97) drop-shadow(0 0 2px #dfe8ff) drop-shadow(0 0 8px rgba(200,215,255,.7))')
+  per('triste', 292, 28, 1290, 'filter:saturate(.85) contrast(1.12) brightness(.97) drop-shadow(0 0 2px #dfe8ff) drop-shadow(0 0 8px rgba(200,215,255,.7))')
   svg(`<path d="M690 -10L560 730" stroke=#0b0614 stroke-width=26 /><path d="M690 -10L560 730" stroke=#fff stroke-width=12 />`)
   bil(700, 200, 110, -24); bil(1150, 190, 120, 22, -10); bil(640, 610, 150, 16, -8); bil(1130, 610, 170, -20, 10)
-  per('rico', 948, 92, 1240)
+  per('rico', 952, 22, 1300)
   let_('LUNES: <span style="color:#ff4452">$0</span>', 300, 24, 84, -3, '#fff', '#aac2ff'); let_('+$5,000,000', 975, 26, 86, 2, '#3dfb3a', '#fff')
 }
 if (v === '2') {   // la foto de bebe
   svg(`<defs><linearGradient id=a x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color=#ff7ac0 /><stop offset=1 stop-color=#ffc1dd /></linearGradient></defs><rect width=1280 height=720 fill=url(#a) />
   <g fill=#fff opacity=.20>${Array.from({ length: 9 }, (_, i) => `<rect x=${i * 150} y=0 width=70 height=560 />`).join('')}</g>
   <g stroke=#5a1840 stroke-width=6><rect x=520 y=150 width=130 height=100 fill=#8fe3ff /><path d="M524 246l40-50 30 30 22-18 32 38z" fill=#46c05a /><rect x=0 y=540 width=1280 height=190 fill=#c9703a /><rect x=0 y=528 width=1280 height=22 fill=#fff3dc /><path d="M330 570V440q0-60 60-60H880q60 0 60 60V570z" fill=#22b8c4 /><path d="M330 570V500H940V570z" fill=#3fd6de /></g>`)
-  per('sofi', 630, 118, 1130)
-  per('rojo', 268, 100, 1290); per('mama', 1010, 122, 1240)
-  H.push(`<div style="left:575px;top:404px;width:250px;height:292px;background:#fffdf5;border:8px solid #0b0614;border-radius:6px;transform:rotate(-7deg);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 6px 10px rgba(40,0,30,.45))"><div style="position:absolute;left:14px;top:14px;width:206px;height:200px;overflow:hidden;background:#7fd4ff;border:5px solid #0b0614"><img src=../trabajo/mt/elote.png style="position:absolute;width:430px;left:-117px;top:2px;filter:saturate(1.25) contrast(1.12)"></div><div style="position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:34px;color:#c8206a">TÚ, 8 AÑOS</div></div>`)
-  svg(`<g transform="translate(812 580) rotate(-62)"><path d="M-20 48Q-28 20 -14 6Q2 -8 18 6Q28 20 22 48" fill=#5bea3c stroke=#0b0614 stroke-width=6 /><path d="M-8 14Q2 2 12 14V22Q2 28 -8 22z" fill=#ff4a5a stroke=#0b0614 stroke-width=3 /></g>
-  ${raya(432, 235, 38, .9)}${raya(452, 285, 64, .9)}${gota(110, 190, 1.1, 30)}${gota(66, 270, .9, 40)}`)
+  per('sofi', 630, 90, 1130)
+  per('rojo', 272, 28, 1370); per('mama', 1010, 58, 1240)
+  H.push(`<div style="left:575px;top:366px;width:250px;height:292px;background:#fffdf5;border:8px solid #0b0614;border-radius:6px;transform:rotate(-7deg);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 6px 10px rgba(40,0,30,.45))"><div style="position:absolute;left:14px;top:14px;width:206px;height:200px;overflow:hidden;background:#7fd4ff;border:5px solid #0b0614"><img src=../trabajo/mt/elote.png style="position:absolute;width:430px;left:-117px;top:2px;filter:saturate(1.25) contrast(1.12)"></div><div style="position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:34px;color:#c8206a">TÚ, 8 AÑOS</div></div>`)
+  svg(`<g transform="translate(812 520) rotate(-62)"><path d="M-20 48Q-28 20 -14 6Q2 -8 18 6Q28 20 22 48" fill=#5bea3c stroke=#0b0614 stroke-width=6 /><path d="M-8 14Q2 2 12 14V22Q2 28 -8 22z" fill=#ff4a5a stroke=#0b0614 stroke-width=3 /></g>
+  ${raya(440, 222, 40, .9)}${raya(466, 270, 66, .9)}${gota(96, 180, 1.1, 30)}${gota(52, 260, .9, 40)}`)
   let_('¡QUÉ PENA!', 300, 24, 88, -3, '#fff', '#ff2f3c'); let_('+$100,000', 965, 20, 100, 3, '#3dfb3a', '#fff')
 }
 if (v === '3') {   // la boda equivocada
@@ -46,9 +46,9 @@ if (v === '3') {   // la boda equivocada
   <path d="M0 600H1280V720H0z" fill=#3a1a9a /><path d="M520 600H760L900 720H380z" fill=#ff4d8d />
   <g fill=#1c0e5e>${Array.from({ length: 15 }, (_, i) => `<circle cx=${i * 92 - 10} cy=${560 + (i % 2) * 16} r=34 /><path d="M${i * 92 - 62} 640q0-56 52-56t52 56z"/>`).join('')}</g>
   <path d="M470 560V300Q470 140 720 140T980 300V560" fill=none stroke=#2f9e5a stroke-width=30 />${[[470, 520], [470, 430], [474, 340], [500, 255], [560, 195], [640, 158], [730, 142], [820, 158], [900, 200], [958, 270]].map((p, i) => flor(p[0], p[1], 1.5, i % 2 ? '#ffd0e4' : '#fff')).join('')}`)
-  per('novio', 690, 165, 1020); per('novia', 1010, 108, 1290); per('orador', 262, 100, 1290)
+  per('novio', 668, 128, 1060); per('novia', 1040, 28, 1340); per('orador', 262, 24, 1370)
   bil(-30, 600, 170, -20); bil(560, 620, 160, 14, -8); bil(1120, 610, 180, -22, 10)
-  svg(`${raya(640, 262, -32, .85)}${raya(690, 244, 0, .85)}${raya(740, 262, 32, .85)}${gota(1190, 200, 1.1, -30)}${gota(1228, 270, .9, -38)}`)
+  svg(`${raya(604, 268, -30, .8)}${raya(664, 252, 0, .8)}${raya(724, 268, 30, .8)}${gota(1190, 200, 1.1, -30)}${gota(1228, 270, .9, -38)}`)
   let_('+$500,000', 300, 24, 98, -3, '#3dfb3a', '#fff'); let_('¿QUIÉN <span style="color:#ffe81a">ERES?</span>', 940, 28, 86, 2, '#fff', '#ff2f8c')
 }
 document.body.insertAdjacentHTML('beforeend', H.join(''))
