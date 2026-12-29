@@ -5,7 +5,7 @@
 // Ejemplo:
 //   orejon: { alto: 1, p: tono('#ff7a3c', { extra: '#ffd23c', zapato: '#3c5cff', una: '#ffe0c8', ceja: '#6a2408', iris: ['#c8f8ff', '#2aa0d8', '#0c3a6a'], rubor: 'rgba(255,80,120,.5)' }), cara: { lid: [.2, .1], ceja: [[0, -.1], [.8, .1]] } },
 // animo: que un adorno cambie de color con la emocion de la pose:  extra: N => animo(N, 'hojas', { susto: '#7fe9ff', enojo: '#ff3b30' }, '#d8ff3e')
-import { C } from './motor3d.js'
+import { C, DIB } from './motor3d.js'
 export const animo = (N, malla, colores, base) => { const m = N.mallas[malla].material, z = N.pose; m.emissive = C(base); m.emissiveIntensity = .5; N.pose = P => { z(P); m.color.set(colores[P.ex] || base); m.emissive.copy(m.color) } }
 // ---- ropa pintada en el sombreador (estilo de dibujo): h = alto, x = lado, z = frente, todo en la pose de reposo;  u = distancia a lo largo del brazo
 const TI = 'vec3(.0085,.0040,.0194)', rgb = c => { const k = C(c); return `vec3(${k.r.toFixed(4)},${k.g.toFixed(4)},${k.b.toFixed(4)})` }
@@ -19,6 +19,13 @@ export const zonaSudadera = (col, pant, piel, g) => `{ ${BASE(g)} vec3 c = diffu
       float co = abs(x - .030 - .010 * sin(h * 40.)); if (h > .885 && h < 1.01 && co < .0085) { c = co < .0052 ? vec3(.92) : ${TI}; } if (h > .870 && h <= .892 && abs(x - .032) < .010) c = ${TI}; }
     if (h > .985 && h < .994) c = ${TI}; if (h > 1.045 && length(vec2(vR.x, z)) < .074) c = O * .5; }
   else { c = ${rgb(pant)}; RAYA(h - .640, .003); if (h < .165) c = ${rgb(pant)} * 1.7; RAYA(h - .165, .002); }
+  diffuseColor.rgb = c; }`
+// traje de pollo sin capucha: plumas en escamas, panza clara y patas rayadas
+export const zonaPollo = (col, pant, piel, g) => `{ ${BASE(g)} vec3 c = diffuseColor.rgb; vec3 S = ${rgb(col)}, O = S * vec3(1.,.72,.55);
+  if (arm) { float e = .425 + .020 * abs(sin(vR.z * 60. + per * 60.)); c = S; float p = fract(u * 9.); if (u < .40 && u > .16) RAYA((p - .5 + .25 * abs(sin(per * 45.))) * .11, .0008); if (u > e) c = ${rgb(piel)}; RAYA(u - e, .0024); }
+  else if (h > .640) { c = S; vec2 q = vec2(vR.x * 11., h * 11.); q.x += floor(q.y) * .5; vec2 f = fract(q) - vec2(.5, 1.); float r = length(f * vec2(1., .9)); bool panza = z > 0. && length(vec2(x / .098, (h - .815) / .150)) < 1.; if (panza) c = vec3(1.,.93,.74); else { c = mix(S, O, smoothstep(.36, .50, r) * .22); RAYA((r - .52) * .09, .0006); }
+    if (z > 0.) RAYA((length(vec2(x / .098, (h - .815) / .150)) - 1.) * .10, .0024); if (h > 1.045 && length(vec2(vR.x, z)) < .074) c = O * .5; }
+  else { c = ${rgb(pant)}; if (h < .50 && fract(h * 16.) < .16) c = c * .62; RAYA(h - .640, .003); }
   diffuseColor.rgb = c; }`
 export const zonaDelantal = (ves, del, piel, g, pant) => `{ ${BASE(g)} vec3 c = diffuseColor.rgb; vec3 S = ${rgb(ves)}, O = S * .66, W = ${rgb(del)};
   if (arm) { if (u < .235) { c = u > .212 ? O : S; } RAYA(u - .235, .0024); }
@@ -45,7 +52,8 @@ export const zonaCalzon = (piel, bata) => `{ float h = vR.y, x = abs(vR.x), z = 
 export const NARANJA = '#ff7a1a'
 export const propios = ({ THREE, V, C, toon, borde, tono, pon, lentes, bufanda, mono }) => ({
   brote2: { dibujo: 1, molde: 'brote2', alto: 1, p: tono('#3fd957', { hojas: '#a6ee35', zapato: '#ffffff', suela: '#ff7a1a', musculo: 1, ceja: '#0f4a24', cejaBaja: .010, linea: .0050, zona: { cuerpo: zonaSudadera(NARANJA, '#2c2f52', '#3fd957', 1.42) } }), cara: { lid: [.30, .30], ceja: [[.1, 0], [.1, 0]] } },
-  pollo: { dibujo: 1, molde: 'brote2', alto: 1, p: tono('#3fd957', { hojas: '#a6ee35', zapato: '#ff8a1a', suela: '#c85a10', ceja: '#0f4a24', cejaBaja: .010, linea: .0050, zona: { cuerpo: zonaSudadera('#ffd42a', '#ffb81a', '#3fd957', 1.42) } }), cara: { lid: [.25, .25], ceja: [[.1, 0], [.1, 0]] }, extra: N => {   // Brote en botarga de pollo
+  pollo: { dibujo: 1, molde: 'brote2', alto: 1, p: tono('#3fd957', { hojas: '#a6ee35', zapato: '#ff8a1a', suela: '#c85a10', ceja: '#0f4a24', cejaBaja: .010, linea: .0050, zona: { cuerpo: DIB.lisa ? zonaPollo('#ffd92e', '#ff9a1a', '#3fd957', 1.42) : zonaSudadera('#ffd42a', '#ffb81a', '#3fd957', 1.42) } }), cara: { lid: [.25, .25], ceja: [[.1, 0], [.1, 0]] }, extra: N => {   // Brote en botarga de pollo
+    if (DIB.lisa) { N.cola = new THREE.Group(); [['#ff3b4a', -.34, .20], ['#ff8a1a', 0, .25], ['#ffd42a', .34, .20]].forEach(([c, a, l]) => { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 16), toon(c)); o.scale.set(.050, l * .62, .030); o.position.set(Math.sin(a) * l * .55, Math.cos(a) * l * .55, 0); o.rotation.z = -a; o.castShadow = true; borde(o, .10); N.cola.add(o) }); N.pega(N.cola, 'cadera', V(0, .665, -.115)); N.cola.rotation.x = -.75; return }
     const y = toon('#ffd42a', { side: 2 }), r = toon('#ff3b4a', { lustre: .5 }), o = toon('#ff8a1a', { lustre: .5 }), G = new THREE.SphereGeometry(.335, 44, 30, 0, 6.2832, 0, 2.35), P = G.attributes.position, I = G.index.array, s = []; for (let i = 0; i < I.length; i += 3) { const z = (P.getZ(I[i]) + P.getZ(I[i + 1]) + P.getZ(I[i + 2])) / 3, v = (P.getY(I[i]) + P.getY(I[i + 1]) + P.getY(I[i + 2])) / 3; if (!(z > .06 && v < .205)) s.push(I[i], I[i + 1], I[i + 2]) } G.setIndex(s); pon(N, 'cabeza', G, y, [0, 1.325, -.012], .006)
     for (const [z, k] of [[.13, .055], [.03, .075], [-.08, .06]]) pon(N, 'cabeza', new THREE.SphereGeometry(k, 20, 14), r, [0, 1.655 + k * .4 - Math.abs(z) * .25, z], .005).scale.x = .55
     const b = pon(N, 'cabeza', new THREE.ConeGeometry(.062, .15, 20), o, [0, 1.565, .335], .005); b.rotation.x = 1.75; for (const q of [-1, 1]) { pon(N, 'cabeza', new THREE.SphereGeometry(.040, 18, 14), toon('#ffffff'), [q * .095, 1.600, .255], .004); pon(N, 'cabeza', new THREE.SphereGeometry(.018, 12, 10), toon('#170d26'), [q * .098, 1.606, .290], 0) } } },

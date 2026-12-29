@@ -14,6 +14,8 @@ import { tina } from '../millonarios/cosas.js'
 import { patito } from '../oceanos/cosas.js'
 import { urbe, humo, chancla } from '../sinhombres/cosas.js'
 import { mesaC, banca } from '../sinmentir/cosas.js'
+import { DIB, toon } from '../motor3d/motor3d.js'
+import { zonaCamisa } from '../motor3d/propios.js'
 import { cintura, abajo, arriba, dedo, pecho, saluda } from '../motor3d/poses.js'
 export { E, Q, cintura, abajo, arriba, dedo, pecho, saluda }
 export const { THREE, V, C, CI, RO, lim, mez, paso, li, cam, med, cara, pon, cosa, l0, l1, pal, titulo, placa, pan, Sn, N, X, mano, enMano } = E
@@ -72,6 +74,8 @@ export const fuente = (t, u) => { const { x, W, H, M } = E, k = paso(.25, .5, u)
 export const Z0 = { X }
 // luz de frente para que las caras no queden a contraluz
 const alFrente = (K, k) => { K.E.traverse(o => { if (o.isDirectionalLight) { o.position.set(-2.5, 5.5, 6); o.intensity *= k } if (o.isHemisphereLight) o.intensity *= k }); return K }
+// ropa de boda: viste('ana', 'memo') en la toma; limpia la quita
+export const viste = (...q) => { for (const k in X.ropa) { const r = X.ropa[k]; r.m.material = q.includes(k) ? r.b : r.a } }
 export const config = {
   dibujo: 1, voz: 'pena', elenco: ['brote', 'pollo', 'mama', 'bata', 'calzon', ...GENTE], cola: 1.45,
   lugares: {
@@ -87,8 +91,10 @@ export const config = {
     X.poste = Q.poste(); X.cob = Q.aire(cobija()); X.auto = convertible(); X.casa = casaV('#ffb0d0'); X.tina = tina(); X.pato = patito(.22, .085); X.cer = Q.aire(cerebro()); X.humo = Q.aire(humo()); X.chan = Q.aire(chancla()); X.mesa = Q.aire(mesaC('#8a5236', 1.7, .70, .60)); X.banca = Q.aire(banca(.46, .42)); X.banca2 = Q.aire(banca(.46, .42)); X.papasP = Q.aire(mesaC('#46c08a', 1.5, .42, .46))
     X.elo = Q.elote(N.brote); X.vel = Q.velo(N.ana); X.mon = Q.mono(N.memo); X.monL = Q.mono(N.lalo); X.cre = Q.cresta(N.memo); X.creA = Q.cresta(N.ana); X.bar = Q.barbaD(N.profe); X.gaf = gafas(N.mama); X.gafB = gafas(N.brote)
     X.oso = Q.estampa(N.lalo, (x, w, h) => { x.fillStyle = '#ff9ac8'; x.strokeStyle = TIN; x.lineWidth = 8; x.beginPath(); x.arc(128, 120, 92, 0, 7); x.fill(); x.stroke(); x.fillStyle = '#ffe0a8'; x.beginPath(); x.arc(128, 126, 52, 0, 7); x.fill(); x.stroke(); for (const q of [-1, 1]) { x.beginPath(); x.moveTo(128 + q * 46, 96); x.lineTo(128 + q * 40, 48); x.lineTo(128 + q * 14, 78); x.fill(); x.stroke() } x.fillStyle = TIN; for (const q of [-1, 1]) { x.beginPath(); x.arc(128 + q * 19, 116, 8, 0, 7); x.fill() } x.beginPath(); x.arc(128, 136, 14, 0, PI); x.stroke(); x.font = '900 46px Mont'; x.textAlign = 'center'; x.lineWidth = 12; x.strokeStyle = '#fff'; x.strokeText('MIAU', 128, 236); x.fillStyle = '#ff2b5a'; x.fillText('MIAU', 128, 236) }, .19)
-    X.fan = ['lalo', 'ana', 'memo', 'sofi'].map(n => Q.estampa(N[n], (x, w, h) => Q.caraB(x, w, h, { pollo: 1 }), .24)); X.pegs = [X.elo, X.vel, X.mon, X.monL, X.cre, X.creA, X.bar, X.gaf, X.gafB, X.oso, ...X.fan]
+    X.fan = ['lalo', 'ana', 'memo', 'sofi'].map(n => Q.estampa(N[n], (x, w, h) => Q.caraB(x, w, h, { pollo: 1 }), .24)); for (const k of ['vel', 'cre', 'creA', 'bar', 'gafB']) if (DIB.lisa) { X[k].removeFromParent(); X[k] = new THREE.Group() }   // nada en la cabeza
+    const vis = (n, z) => { const m = N[n].mallas.cuerpo; return { m, a: m.material, b: toon(REPARTO[n].p.cuerpo, { contra: .55, zona: z }) } }; X.ropa = { ana: vis('ana', zonaCamisa('#ffffff', '#ffffff', REPARTO.ana.p.cabeza, 1.42)), memo: vis('memo', zonaCamisa('#2b3a78', '#2b3a78', REPARTO.memo.p.cabeza, 1.42, { larga: 1 })), lalo: vis('lalo', zonaCamisa('#4a3a6a', '#4a3a6a', REPARTO.lalo.p.cabeza, 1.42, { larga: 1 })) }
+    X.pegs = [X.elo, X.vel, X.mon, X.monL, X.cre, X.creA, X.bar, X.gaf, X.gafB, X.oso, ...X.fan]
     X.esc = Object.fromEntries(Object.entries(N).map(([k, v]) => [k, v.G.scale.x]))
   },
-  limpia(X) { rojo(0); for (const n of ['sofi', 'mama', 'lalo', 'ana', 'memo']) pinta(n, 0); if (X.est) X.est.haz.visible = true; for (const o of X.pegs) o.visible = false; for (const n in N) N[n].G.scale.setScalar(X.esc[n]); X.cer.zo.visible = false }
+  limpia(X) { rojo(0); viste(); if (N.pollo?.cola) N.pollo.cola.visible = true; for (const n of ['sofi', 'mama', 'lalo', 'ana', 'memo']) pinta(n, 0); if (X.est) X.est.haz.visible = true; for (const o of X.pegs) o.visible = false; for (const n in N) N[n].G.scale.setScalar(X.esc[n]); X.cer.zo.visible = false }
 }
