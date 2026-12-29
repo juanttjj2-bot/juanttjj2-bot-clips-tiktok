@@ -27,8 +27,8 @@ jobs:
         env:
           ARA3D_TELEMETRY: "0"
         run: |
-          source <(grep -E '^(CARPETA|ESCALA|MUESTRAS|CUADROS)=[A-Za-z0-9._-]+$' absurdo/*/RENDER -h)
-          echo "DIR=absurdo/$CARPETA" >> "$GITHUB_ENV"; echo "ESCALA=$ESCALA" >> "$GITHUB_ENV"; echo "MUESTRAS=$MUESTRAS" >> "$GITHUB_ENV"; echo "CUADROS=$CUADROS" >> "$GITHUB_ENV"
+          source <(grep -E '^(CARPETA|ESCALA|MUESTRAS|CUADROS|INICIO)=[A-Za-z0-9._-]+$' absurdo/*/RENDER -h)
+          echo "DIR=absurdo/$CARPETA" >> "$GITHUB_ENV"; echo "ESCALA=$ESCALA" >> "$GITHUB_ENV"; echo "MUESTRAS=$MUESTRAS" >> "$GITHUB_ENV"; echo "CUADROS=$CUADROS" >> "$GITHUB_ENV"; echo "INICIO=${INICIO:-0}" >> "$GITHUB_ENV"
           sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1
           pip install -q bpy==5.3.1 numpy pillow fonttools brotli
           cd "absurdo/$CARPETA"
@@ -39,7 +39,7 @@ jobs:
           npx -y ara3d@0.34.0 export --params yo.json --animations idle --out out_yo
           npx -y ara3d@0.34.0 export --params am.json --animations idle,walk --out out_am
       - name: Render
-        run: cd "$DIR" && python escena.py range=${{ matrix.i }}-$CUADROS step=20 res=$ESCALA spp=$MUESTRAS out=fr
+        run: cd "$DIR" && python escena.py range=$((INICIO + ${{ matrix.i }}))-$CUADROS step=20 res=$ESCALA spp=$MUESTRAS out=fr
       - uses: actions/upload-artifact@v4
         with:
           name: cuadros-${{ matrix.i }}

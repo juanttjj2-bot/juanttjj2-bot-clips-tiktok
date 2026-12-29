@@ -405,13 +405,13 @@ def stage(fr):
     if n in("s7","s8","s9"):
         dh.rotation_euler.z=math.radians(-100*(ease(t/.3) if n=="s7" else 1))*-1; dh.rotation_euler.z=abs(dh.rotation_euler.z); HL.data.energy=150
     if n=="s7":
-        am.place((X+2.55-.35*ease(t/.5),-1.62,0),yaw((X+2.3,-1.62),(bcx,1.2))); am.pose("Walk",T);
+        am.place((X+3.05-.75*ease(t/.6),-1.62,0),yaw((X+2.3,-1.62),(bcx,1.2))); am.pose("Walk",T);
         if t>.35: am.pose("Idle",T)
         U,F=seated(0); cross_arms(U,F); am.look((bcx,1.3,.8)); am.face(browInnerUp=.9*ease(t/.3),eyeWide=ease((t-.2)/.2),jawOpen=.45*ease((t-.25)/.2))
         shoot(L((X+.25,.55,1.35),(X+.45,.3,1.42),ease(u)),(X+2.3,-1.6,1.42),35,fr,f=5)
     if n=="s8":
         k=ease((t-.05)/.75); U,F=seated(k); cross_arms(U,F); e=yo.P("head"); g_=ease((t-.45)/.3)
-        shoot(L((bcx+.30,-1.25,1.05),(bcx+.12,.12,1.28),ease((t-.15)/1.0)),L((bcx,1.2,.85),(bcx,yo.P("head").y,yo.P("head").z+.06),ease((t-.1)/.6)),L(34,42,ease(t)),fr,f=3)
+        shoot(L((bcx+.30,-1.25,1.75),(bcx+.12,.12,1.28),ease((t-.15)/1.0)),L((bcx,1.2,.85),(bcx,yo.P("head").y,yo.P("head").z+.06),ease((t-.1)/.6)),L(34,42,ease(t)),fr,f=3)
         yo.look(cam.location,maxh=55); yo.face(browDown=.5,mouthPress=.4)
     if n=="s9":
         U,F=seated(1); g_=1; ap=V((X+1.13,.42,0)); am.place(ap,yaw(ap,(bcx,1.0))); am.pose("Idle",T)
