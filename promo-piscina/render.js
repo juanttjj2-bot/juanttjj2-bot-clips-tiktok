@@ -1,0 +1,14 @@
+// node render.js            -> video completo (4 procesos)
+// node render.js inicio     -> rehace solo los primeros 7.5 s
+// node render.js foto 1 7.5 -> fotogramas de prueba
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const FPS=30,DUR=30,N=4,out=path.join(__dirname,'salida');fs.mkdirSync(out,{recursive:true});
+const mime={'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'};
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(r=>srv.listen(0,r));const url=`http://localhost:${srv.address().port}/index.html`;
+const abre=async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>{if(m.type()=='error')console.log(m.text().slice(0,900))});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(url);await p.waitForFunction('window.listo',null,{timeout:120000});return{b,f:async t=>Buffer.from((await p.evaluate(t=>window.dibuja(t),t)).split(',')[1],'base64')}};
+if(process.argv[2]=='foto'){const x=await abre();for(const t of process.argv.slice(3)){const a=Date.now();fs.writeFileSync(`${out}/f_${(+t).toFixed(2).padStart(5,'0')}.jpg`,await x.f(+t));console.log(t,Date.now()-a,'ms')}await x.b.close()}
+else{const tr=process.argv[2]=='inicio',T=tr?225:FPS*DUR,pre=tr?'q':'p';await Promise.all([...Array(N).keys()].map(async w=>{const x=await abre(),a=Math.round(T*w/N),b=Math.round(T*(w+1)/N);const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','16','-pix_fmt','yuv420p',`${out}/${pre}${w}.mp4`],{stdio:['pipe','inherit','inherit']});for(let i=a;i<b;i++){const d=await x.f(i/FPS);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r));if(i%45==0)console.log(w,i)}ff.stdin.end();await new Promise(r=>ff.on('close',r));await x.b.close()}));
+fs.writeFileSync(`${out}/l.txt`,[...[...Array(N).keys()].map(w=>`file ${pre}${w}.mp4`),...(tr?['file p1.mp4','file p2.mp4','file p3.mp4']:[])].join('\n'));
+execFileSync('ffmpeg',['-y','-loglevel','error','-f','concat','-i',`${out}/l.txt`,'-i',path.join(__dirname,process.env.AUDIO||'mezcla.wav'),'-map','0:v','-map','1:a','-c:v','libx264','-preset','slow','-crf','19','-maxrate','7M','-bufsize','14M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-ar','44100','-t',DUR,'-movflags','+faststart',`${out}/promo-piscina-voz.mp4`],{stdio:'inherit'})}
+srv.close()})();
