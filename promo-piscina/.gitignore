@@ -1,0 +1,4 @@
+node_modules/
+salida/
+*.wav
+__pycache__/
