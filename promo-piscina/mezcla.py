@@ -5,9 +5,11 @@ def lee(f,c,af='anull'):return np.frombuffer(subprocess.run(['ffmpeg','-v','erro
 v=lee(sys.argv[1],1,'highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=3,acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=2')[0]
 m=lee(sys.argv[2],2)[:,:N];m=np.pad(m,((0,0),(0,N-m.shape[1])))
 fx=lee('fx.wav',2)[:,:N]
+DESDE=float(sys.argv[3]) if len(sys.argv)>3 else 0  # omite las frases anteriores a ese segundo
 # (inicio, fin) en la voz -> segundo del video
 F=[(0,2.76,.12),(3.10,4.02,2.98),(4.36,7.68,4.06),(8.0,9.49,7.62),(9.84,13.54,9.98),(13.73,14.84,14.0),(15.17,16.13,17.98),(16.37,18.15,19.0),(18.37,20.1,20.88),(20.44,23.55,22.72),(23.88,26.38,25.93),(26.55,27.7,28.5)]
 V=np.zeros(N);fin=0
+F=[f for f in F if f[2]>=DESDE]
 for a,b,t in F:
     x=v[int(a*R):int(b*R)].copy();k=int(.012*R);x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k);i=int(t*R);assert t>=fin,(t,fin);fin=t+len(x)/R;V[i:i+len(x)]+=x[:N-i]
 print('fin de la voz',round(fin,2))
