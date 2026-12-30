@@ -250,8 +250,8 @@ function word(txt,x,y,size,t,o={}){const{font='Lilita',c='#fff',c2=null,st='#0b3
 function pill(txt,x,y,size,t,bg,fgc,out=1e9){if(t<0)return;const k=back(t/.35),a=1-ss(out,out+.2,t);if(a<=0)return;g.save();g.translate(x,y);g.scale(k,k);g.globalAlpha=a;g.font=`800 ${size}px Poppins`;const w=g.measureText(txt).width+size*1.5,h=size*1.75;g.shadowColor='rgba(0,20,50,.4)';g.shadowBlur=26;g.shadowOffsetY=8;g.fillStyle=bg;g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fill();g.shadowColor='transparent';g.fillStyle=fgc;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,0,size*.06);g.restore()}
 const Y='#ffe14a',Y2='#ff9d1f',C='#c9fbff',C2='#37cdf0';
 function textos(t){
- word('¿El 31 habrá',540,325,128,t-.15,{font:'Pacifico',st:'#1a1147',out:1.72});word('BULULÚ?',540,500,250,t-.6,{c:Y,c2:Y2,st:'#1a1147',out:1.27});
- word('¿NO TE VAN A',540,330,160,t-2.05,{st:'#1a1147',dir:-1,out:1.85});word('DEJAR DORMIR?',540,500,190,t-2.45,{c:Y,c2:Y2,st:'#1a1147',dir:1,out:1.45});
+ word('¿El 31 habrá',540,325,128,t-.42,{font:'Pacifico',st:'#1a1147',out:1.7});word('BULULÚ?',540,500,250,t-1.42,{c:Y,c2:Y2,st:'#1a1147',out:.7});
+ word('¿NO TE VAN A',540,330,160,t-2.3,{st:'#1a1147',dir:-1,out:1.6});word('DEJAR DORMIR?',540,500,190,t-2.85,{c:Y,c2:Y2,st:'#1a1147',dir:1,out:1.05});
  word('Este 1 de enero…',540,350,122,t-4.75,{font:'Pacifico',st:'#0a4f86',out:2.65});word('¡TE REFRESCAS!',540,520,180,t-6.35,{c:C,c2:C2,st:'#0a4f86',out:1.05});
  word('¡Vámonos pa’ la',540,350,120,t-7.62,{font:'Pacifico',st:'#0a4f86',out:2.08});word('PISCINA!',540,530,262,t-8.2,{c:Y,c2:Y2,st:'#0a4f86',out:1.5});
  word('BUEN',540,330,190,t-10.05,{st:'#c2185b',dir:-1,out:1.75});word('AMBIENTE',540,510,225,t-10.5,{c:Y,c2:Y2,st:'#c2185b',dir:1,out:1.3});
