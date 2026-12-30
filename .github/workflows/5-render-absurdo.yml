@@ -1,0 +1,48 @@
+name: 5 - Render absurdo 3D
+
+on:
+  push:
+    paths: ["absurdo/*/RENDER"]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Blender y crear personajes
+        env:
+          ARA3D_TELEMETRY: "0"
+        run: |
+          source <(grep -E '^(CARPETA|ESCALA|MUESTRAS|CUADROS|INICIO)=[A-Za-z0-9._-]+$' "$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'absurdo/*/RENDER' | head -1)")
+          echo "DIR=absurdo/$CARPETA" >> "$GITHUB_ENV"; echo "ESCALA=$ESCALA" >> "$GITHUB_ENV"; echo "MUESTRAS=$MUESTRAS" >> "$GITHUB_ENV"; echo "CUADROS=$CUADROS" >> "$GITHUB_ENV"; echo "INICIO=${INICIO:-0}" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1
+          pip install -q bpy==5.3.1 numpy pillow fonttools brotli
+          cd "absurdo/$CARPETA"
+          npm pack @fontsource/poppins@5 -s && tar xzf fontsource-poppins-*.tgz
+          python -c "from fontTools.ttLib import TTFont as T; f=T('package/files/poppins-latin-700-normal.woff2'); f.flavor=None; f.save('Poppins-Bold.ttf')"
+          python tex.py
+          cd ara3d
+          for j in *.json; do n=${j%.json}; npx -y ara3d@0.34.0 export --params $j --animations idle,walk --out out_$n; done
+      - name: Render
+        run: cd "$DIR" && python escena.py range=$((INICIO + ${{ matrix.i }}))-$CUADROS step=20 res=$ESCALA spp=$MUESTRAS out=fr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cuadros-${{ matrix.i }}
+          path: absurdo/*/fr/*.png
+          retention-days: 5
