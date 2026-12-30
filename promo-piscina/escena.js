@@ -250,19 +250,19 @@ function word(txt,x,y,size,t,o={}){const{font='Lilita',c='#fff',c2=null,st='#0b3
 function pill(txt,x,y,size,t,bg,fgc,out=1e9){if(t<0)return;const k=back(t/.35),a=1-ss(out,out+.2,t);if(a<=0)return;g.save();g.translate(x,y);g.scale(k,k);g.globalAlpha=a;g.font=`800 ${size}px Poppins`;const w=g.measureText(txt).width+size*1.5,h=size*1.75;g.shadowColor='rgba(0,20,50,.4)';g.shadowBlur=26;g.shadowOffsetY=8;g.fillStyle=bg;g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fill();g.shadowColor='transparent';g.fillStyle=fgc;g.textAlign='center';g.textBaseline='middle';g.fillText(txt,0,size*.06);g.restore()}
 const Y='#ffe14a',Y2='#ff9d1f',C='#c9fbff',C2='#37cdf0';
 function textos(t){
- word('¿MUCHO RUIDO',540,330,170,t-.2,{st:'#1a1147',out:1.65});word('ANOCHE?',540,505,225,t-.6,{c:Y,c2:Y2,st:'#1a1147',out:1.25});
- word('¿NO PEGASTE',540,330,160,t-2.05,{st:'#1a1147',dir:-1,out:1.8});word('UN OJO?',540,505,225,t-2.5,{c:Y,c2:Y2,st:'#1a1147',dir:1,out:1.35});
- word('Este 1 de enero…',540,350,122,t-4.15,{font:'Pacifico',st:'#0a4f86',out:1.6});word('¡REFRÉSCATE!',540,520,180,t-4.6,{c:C,c2:C2,st:'#0a4f86',out:1.15});
- word('¡Vámonos a la',540,350,120,t-6.3,{font:'Pacifico',st:'#0a4f86',out:3.4});word('PISCINA!',540,530,262,t-6.75,{c:Y,c2:Y2,st:'#0a4f86',out:2.95});
+ word('¿MUCHO BULULÚ',540,330,170,t-.75,{st:'#1a1147',out:2.12});word('ANOCHE?',540,505,225,t-1.75,{c:Y,c2:Y2,st:'#1a1147',out:1.12});
+ word('¿NO PEGASTE',540,330,160,t-2.98,{st:'#1a1147',dir:-1,out:.95});word('UN OJO?',540,505,225,t-3.3,{c:Y,c2:Y2,st:'#1a1147',dir:1,out:.63});
+ word('Este 1 de enero…',540,350,122,t-4.75,{font:'Pacifico',st:'#0a4f86',out:2.65});word('¡TE REFRESCAS!',540,520,180,t-6.35,{c:C,c2:C2,st:'#0a4f86',out:1.05});
+ word('¡Vámonos pa’ la',540,350,120,t-7.62,{font:'Pacifico',st:'#0a4f86',out:2.08});word('PISCINA!',540,530,262,t-8.2,{c:Y,c2:Y2,st:'#0a4f86',out:1.5});
  word('BUEN',540,330,190,t-10.05,{st:'#c2185b',dir:-1,out:1.75});word('AMBIENTE',540,510,225,t-10.5,{c:Y,c2:Y2,st:'#c2185b',dir:1,out:1.3});
- word('Un día para',540,1330,130,t-12.05,{font:'Pacifico',st:'#7a1f4b',out:1.75});word('COMPARTIR',540,1500,205,t-12.5,{c:Y,c2:Y2,st:'#7a1f4b',out:1.3});
+ word('Un día sabroso para',540,1330,112,t-12.05,{font:'Pacifico',st:'#7a1f4b',out:1.75});word('COMPARTIR',540,1500,205,t-12.85,{c:Y,c2:Y2,st:'#7a1f4b',out:.95});
  word('BUENA',540,275,165,t-14.05,{st:'#0a4f86',dir:1,out:3.7});word('COMPAÑÍA',540,435,205,t-14.5,{c:C,c2:C2,st:'#0a4f86',dir:-1,out:3.25});
  word('¿Y cuánto cuesta?',540,360,112,t-18.02,{font:'Pacifico',st:'#0a4f86',out:.6});
- word('¡SOLO',540,330,170,t-19.0,{st:'#0a4f86',out:3.75});word('1 DÓLAR!',540,510,240,t-19.5,{c:Y,c2:Y2,st:'#0a4f86',out:3.25});pill('POR PERSONA',540,1520,72,t-20.25,'#ff3d6e','#fff',2.5);
- word('Relájate y',540,360,126,t-23.1,{font:'Pacifico',st:'#6b1b4e',out:2.65});word('PÁSALA BIEN',540,530,180,t-23.75,{c:'#fff3b0',c2:'#ffb03a',st:'#6b1b4e',out:2});
+ word('¡SOLO',540,330,170,t-19.0,{st:'#0a4f86',out:3.75});word('1 DÓLAR!',540,510,240,t-19.5,{c:Y,c2:Y2,st:'#0a4f86',out:3.25});pill('POR PERSONA',540,1520,72,t-21.85,'#ff3d6e','#fff',.95);
+ word('Relájate y',540,360,126,t-22.98,{font:'Pacifico',st:'#6b1b4e',out:2.65});word('PÁSALA BIEN',540,530,180,t-23.75,{c:'#fff3b0',c2:'#ffb03a',st:'#6b1b4e',out:2});
  if(t>=26){const e=t-26;const a=ss(0,.4,e);const q=g.createRadialGradient(540,930,100,540,930,900);q.addColorStop(0,`rgba(0,60,110,${.5*a})`);q.addColorStop(1,'rgba(0,60,110,0)');g.fillStyle=q;g.fillRect(0,0,W,H);
   word('Te esperamos este',540,560,98,e-.15,{font:'Pacifico',st:'#0a4f86'});const p=1+.035*Math.exp(-((t%.5)/.5)*6);g.save();g.translate(540,760);g.scale(p,p);word('1 DE ENERO',0,0,225,e-.5,{c:Y,c2:Y2,st:'#0a4f86'});g.restore();
-  word('EN LA PISCINA',540,945,140,e-.95,{st:'#0a4f86'});pill('ENTRADA: $1 POR PERSONA',540,1120,58,e-1.4,'#ff3d6e','#fff');pill('¡TRAE A TU GENTE!',540,1255,46,e-1.85,'#ffffff','#0a4f86')}}
+  word('EN LA PISCINA',540,945,140,e-.95,{st:'#0a4f86'});pill('ENTRADA: $1 POR PERSONA',540,1120,58,e-1.4,'#ff3d6e','#fff');pill('¡TRAE A TU GENTE!',540,1255,46,e-2.5,'#ffffff','#0a4f86')}}
 /* ---------- transición de ola ---------- */
 function ola(t,tc,d=.42){const k=(t-tc)/d;if(k<-1||k>1)return;const y=k<0?mix(H+260,-260,ss(-1,0,k)):-260,yb=k<0?H+300:mix(H+300,-300,ss(0,1,k));
  for(let l=0;l<3;l++){const of=l*70*(k<0?1:-1);g.beginPath();g.moveTo(0,yb+(k>0?of:0));for(let x=0;x<=W;x+=20)g.lineTo(x,(y+(k<0?of:0))+55*Math.sin(x*.009+t*9+l)+22*Math.sin(x*.027-t*13));for(let x=W;x>=0;x-=20)g.lineTo(x,yb+(k>0?of:0)+55*Math.sin(x*.01+t*8+l)+20*Math.sin(x*.03+t*11));g.closePath();const q=g.createLinearGradient(0,0,0,H);[['#ffffff','#e6fbff'],['#8fe9fb','#4dd0ee'],['#25b7e3','#0a7fc4']][l].forEach((c,i)=>q.addColorStop(i,c));g.fillStyle=q;g.fill()}
@@ -275,7 +275,7 @@ window.dibuja=async t=>{const rc=REAL.find(c=>t>=c[0]&&t<c[1]);R.setClearColor(0
  const v=g.createRadialGradient(540,960,700,540,960,1250);v.addColorStop(0,'rgba(0,10,40,0)');v.addColorStop(1,'rgba(0,10,40,.38)');g.fillStyle=v;g.fillRect(0,0,W,H);
  if(t<2){} for(const c of[2,8,12,13,16])if(t>=c&&t<c+.2){g.fillStyle=`rgba(255,255,255,${.45*(1-(t-c)/.2)})`;g.fillRect(0,0,W,H)}
  if(t<4)ruido(t);textos(t);for(const c of[6,10,14,18,23,26])ola(t,c,c==6?.5:.38);
- if(t<.25){g.fillStyle=`rgba(0,0,0,${1-t/.25})`;g.fillRect(0,0,W,H)}if(t>29.6){g.fillStyle=`rgba(0,0,0,${cl((t-29.6)/.4)})`;g.fillRect(0,0,W,H)}
+ if(t<.25){g.fillStyle=`rgba(0,0,0,${1-t/.25})`;g.fillRect(0,0,W,H)}if(t>29.8){g.fillStyle=`rgba(0,0,0,${cl((t-29.8)/.2)})`;g.fillRect(0,0,W,H)}
  return cv.toDataURL('image/jpeg',.94)};
 await Promise.all(['100px Lilita','100px Pacifico','800 100px Poppins'].map(f=>document.fonts.load(f,'¡Ñ$1a')));
 // la moneda se dibuja antes de cargar la fuente: se repinta aquí

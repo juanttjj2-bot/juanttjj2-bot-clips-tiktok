@@ -85,6 +85,13 @@ for t in(8,12,13,16):put(whoosh(.5),t-.3,.35)
 for i,m in enumerate((88,95,100)):put(mar(m,1.3),18.95+i*.07,.20)
 for i,m in enumerate((91,96)):put(mar(m,.6),20.25+i*.08,.16);put(mar(m,.6),27.4+i*.08,.13)
 fx=L.copy()
+# pista solo de efectos, para mezclar con otra música
+L[:]*=1
+for t,p in((.1,-.5),(.5,.5),(1,-.3),(1.5,.4),(2.05,-.5),(2.5,.5),(3,-.2),(3.5,.4)):put(filt(boom(),30,1200),t,.8,p)
+for t in(1.25,1.42,3.2,3.37):put(filt(saw(65,.13)+saw(69,.13),300,1800)*np.minimum(1,(.13-T(.13))*80),t,.2,-.6)
+for t0 in(4.1,4.3,4.75,4.95,5.3):
+    t=T(.12);put(np.sin(2*np.pi*(2900*t+500*np.sin(2*np.pi*13*t)/13*2))*np.sin(np.pi*t/.12)**2,t0,.16,.5)
+y=np.tanh(L[:,:N]);w=wave.open('fx.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((y.T*32767).astype('<i2').tobytes())
 x=(drums*.62+mus*1.15+fx*.8)[:,:N]
 # eco corto
 r=np.zeros_like(x)
