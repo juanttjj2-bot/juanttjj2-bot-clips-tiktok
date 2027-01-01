@@ -58,6 +58,10 @@ export class Persona{constructor(p,o){this.o=o;const g=this.g=Gr(p);this.b=Gr(g)
   else if(e===1)this.brazos(-1.35+.9*s,.15,-1.35-.9*s,.15);
   else if(e===2){this.cad.rotation.y=.55*s;this.tor.rotation.y=-.75*s;this.brazos(-.9,1.15+.3*s,-.9,1.15-.3*s)}
   else if(e===3){const w=Math.sin(b*Math.PI*2);this.cad.rotation.z=.34*w;this.cad.rotation.x=.34;this.tor.rotation.z=-.4*w;this.tor.rotation.x=.12;this.brazos(-.5,.5,-.5,.5);this.hd.rotation.x=-.3}
+  // 4: meneo de cadera chistoso, de espaldas y volteando a ver por encima del hombro
+  else if(e===4){const w=Math.sin(b*Math.PI*4),d=Math.round(this.tag*7)%2?1:-1;this.b.position.y=-.03+.03*Math.abs(w);this.b.scale.y=.96+.05*Math.abs(w);this.g.rotation.y+=Math.PI-d*.85;
+   this.pi[0].rotation.set(0,0,-.2);this.pi[1].rotation.set(0,0,.2);this.cad.rotation.set(.36,.26*w,.4*w);this.cad.position.x=.24*w;this.tor.rotation.set(.1,-.2*w,-.4*w);
+   this.brazos(-.75,.38,-.75,.38);this.hd.rotation.set(-.16,-d*1.35,.08*w)}
   this.cara({boca:'abierta',ab:.45+.25*gol,alza:.5});return this}
  vuela(t,k=1){const a=t*2.2*k+this.tag;this.g.rotation.set(Math.sin(a*.7)*.9,a*.8,Math.sin(a)*.9);const w=Math.sin(t*17+this.tag);this.brazos(-2.2+w*.5,.7,-2.2-w*.5,.7);this.pi[0].rotation.x=.6*w;this.pi[1].rotation.x=-.6*w;this.cara({boca:'abierta',ab:1,alza:1.2,par:0});return this}
  enOnda(){return this}}

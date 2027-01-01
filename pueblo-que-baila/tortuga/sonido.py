@@ -91,6 +91,13 @@ pon(camp([587,659,880,988,1319],1.8,.11),T('Pero amanecimos')+.1,.10);pon(whoosh
 a=K['coroC'][0]+B*6
 for i in range(14):pon(whoosh(.8,400,4500),a+i*.07,.055)
 pon(whoosh(1.4,300,5000),a+.6,.14)
+# meneo de cadera: un «boing» por vaivén, alternando tono
+for a,b,t0 in((K['coroA'][0]+B,K['coroA'][0]+3*B,K['coroA'][0]),(T('si bailas te'),T('Si no bailas')-.1,T('si bailas te')),(T('Mi abuela en')+1.1,T('Ni una')-.1,T('Mi abuela en')),(K['coroC'][0]+2*B,K['coroC'][0]+3*B,K['coroC'][0])):
+    n=0
+    while t0+(n+.5)*B/4<b:
+        u=t0+(n+.5)*B/4
+        if u>=a:pon(boing(210 if n%2 else 290,.17),u,.15)
+        n+=1
 fx=fx[:N]
 # ---- canción: coro entero en los bailes, entrada instrumental muy bajita bajo la voz
 song=rd(SONG);C0=8.425;I0=.599;BAR=4*B;mus=np.zeros(N)
