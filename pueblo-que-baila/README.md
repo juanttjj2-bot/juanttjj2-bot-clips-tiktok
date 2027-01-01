@@ -17,7 +17,7 @@ python3 tortuga/linea.py CARPETA_VOCES tortuga     # n.wav, ab.wav, pa.wav, sa.w
 ./correr.sh 1.0,4.5,12.5                           # cuadros sueltos
 ./previo.sh                                        # todo el video en chico, 5 cuadros por segundo
 BUNDLE=$TMP3/b.js ./render-todo.sh                 # tramos finales
-python3 tortuga/sonido.py tortuga CANCION.wav $TMP3
+python3 tortuga/sonido.py tortuga CANCION.wav FONDO.wav $TMP3
 ```
 
 La canción, las voces y el video terminado no se guardan aquí.

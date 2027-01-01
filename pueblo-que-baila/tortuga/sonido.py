@@ -1,6 +1,6 @@
-"""Mezcla final. python3 sonido.py CARPETA_EP CANCION.wav(48k mono) SALIDA -> con-musica.wav y sin-musica.wav"""
+"""Mezcla final. python3 sonido.py CARPETA_EP CANCION.wav FONDO.wav SALIDA (48k mono) -> con-musica.wav y sin-work.wav"""
 import sys,json,wave,numpy as np
-EP,SONG,O=sys.argv[1:4];SR=48000;D=json.load(open(EP+'/tiempos.json'));N=int(D['dur']*SR)
+EP,SONG,FONDO,O=sys.argv[1:5];SR=48000;D=json.load(open(EP+'/tiempos.json'));N=int(D['dur']*SR)
 def rd(f):
     w=wave.open(f);x=np.frombuffer(w.readframes(-1),np.int16).astype(np.float64)/32768;return x.reshape(-1,w.getnchannels()).mean(1)
 voz=np.zeros(N);v=rd(EP+'/voz.wav');voz[:min(N,len(v))]=v[:N]
@@ -99,18 +99,32 @@ def tramo(a,b,src,g,f0=.02,f1=.12,loop=None):
     x=song[i:i+n] if loop is None else np.resize(song[i:i+int(loop*SR)],n)
     x=x.copy();p=int(f0*SR);q=int(f1*SR);x[:p]*=np.linspace(0,1,p);x[-q:]*=np.linspace(1,0,q);j=int(a*SR);x=x[:N-j];mus[j:j+len(x)]+=x*g
 for k in('coroA','coroB','coroC'):a,b=K[k];tramo(a-.01,b+.1 if k!='coroC' else b,C0-.01,.95,.01,.18 if k!='coroC' else .35)
-on=T('Ya le volvimos')+.76;bed=[(0,K['coroA'][0]),(K['coroA'][1],K['coroB'][0]),(K['coroB'][1],tb),(on,K['coroC'][0])]
-for a,b in bed:tramo(a,b,I0,.10,.15,.03,3*BAR)
+# fondo de piano cuando no suena el coro; calla solo en el silencio de la bocina apagada
+fon=filt(rd(FONDO)[:int(52.9*SR)],60,16000);h=SR//100
+ev=np.sqrt(np.convolve(fon**2,np.ones(SR*2)/(SR*2),'same'));fon=fon/np.maximum(ev,.008)   # nivel parejo
+vr=np.sqrt((voz[np.abs(voz)>.01]**2).mean());fo=np.zeros(N)
+def piano(a,b,src,f0,f1):
+    i,n=int(a*SR),int((b-a)*SR);j=int(src*SR);x=fon[j:j+n].copy();assert len(x)==n,(a,b,src);p,q=int(f0*SR),int(f1*SR)
+    x[:p]*=np.linspace(0,1,p);x[-q:]*=np.linspace(1,0,q);fo[i:i+n]+=x[:N-i]*vr*10**(-10/20)
+piano(0,K['coroA'][0]+.03,.42,.03,.06)
+piano(K['coroA'][1],K['coroB'][0]+.03,3.7,.12,.06)
+piano(K['coroB'][1],tb+.03,52.6-(tb+.03-K['coroB'][1]),.25,.03)
+piano(K['silencio'][1],K['coroC'][0]+.03,.42,.03,.06)
 # la voz siempre manda: baja música y efectos cuando alguien habla
 h=SR//100;e=np.sqrt(np.add.reduceat(voz**2,np.arange(0,N,h))/h);e=np.convolve(np.pad(e,12,'edge'),np.ones(25)/25,'valid')[:len(e)]
 duck=np.interp(np.arange(N),np.arange(len(e))*h,1-.45*np.clip(e/.05,0,1));fx*=duck
+gate=np.zeros(N)
+for a,b,*_ in W:gate[max(0,int((a-.05)*SR)):int((b+.03)*SR)]=1
+q=SR//20;c=np.cumsum(np.pad(gate,(q,0)));gate=(c[q:]-c[:-q])/q;fx*=1-.5*gate;fo*=1-.42*gate
 mus*=np.interp(np.arange(N),np.arange(len(e))*h,1-.25*np.clip(e/.05,0,1))
 def out(x,f):
     x=np.tanh(x*1.25)/1.25*1.15;x=np.clip(x,-.97,.97);w=wave.open(f,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype(np.int16).tobytes());w.close()
-out(voz*1.15+fx+mus,O+'/con-musica.wav');out(voz*1.15+fx,O+'/sin-musica.wav')
+mus*=1-.6*gate;out(voz*1.15+fx+mus+fo,O+'/con-musica.wav');out(voz*1.15+fx+fo,O+'/sin-work.wav')
 # comprobación: cuánto queda la voz por encima de lo demás, palabra por palabra
 r=[]
 for a,b,p,_ in W:
     i,j=int(a*SR),int(b*SR)
-    if j-i>SR*.08:r.append((20*np.log10(np.sqrt((voz[i:j]**2).mean()*1.3225+1e-9)/np.sqrt(((fx+mus)[i:j]**2).mean()+1e-9)),p,round(a,1)))
+    if j-i>SR*.08:r.append((20*np.log10(np.sqrt((voz[i:j]**2).mean()*1.3225+1e-9)/np.sqrt(((fx+mus+fo)[i:j]**2).mean()+1e-9)),p,round(a,1)))
 r.sort();print('voz sobre fondo, peores:',[(round(x[0],1),*x[1:]) for x in r[:9]])
+db=lambda v:round(float(20*np.log10(np.sqrt((v**2).mean())+1e-9)),1)
+for a,b in((0,3),(9,27),(30.3,62),(62.9,64.2),(65,91)):i,j=int(a*SR),int(b*SR);print(a,b,'voz',db(voz[i:j]*1.15),'piano',db(fo[i:j]),'work',db(mus[i:j]))
