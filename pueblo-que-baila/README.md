@@ -9,11 +9,12 @@ Videos verticales en 3D hechos con código (Three.js en Chromium sin tarjeta gr�
 
 - `bloque.js`: muñecos clásicos de bloques (cara plana, ropa impresa, pelo en 3D), torres de ladrillos en la cabeza y rótulos.
 - `ladrillo/`: episodio 2, «En este pueblo cada mentira te pone un ladrillo en la cabeza». `lugares.js` (avenida, casa de ladrillos y cuartos), más los mismos archivos que el episodio 1.
+- `globo/`: episodio 3, «En este pueblo el que se enoja se infla y sale volando». Usa los lugares de `ladrillo/` y agrega la casa sin techo, el salón y la nube del abuelo.
 - `prueba.js`: imágenes de prueba del estilo de bloques.
 
 ## Uso
 
-Los guiones `correr.sh`, `previo.sh` y `render-todo.sh` usan el episodio de la variable `EP` (`tortuga` si no se indica; `EP=ladrillo` para el segundo).
+Los guiones `correr.sh`, `previo.sh` y `render-todo.sh` usan el episodio de la variable `EP` (`tortuga` si no se indica; `EP=ladrillo` para el segundo, `EP=globo` para el tercero).
 
 Dependencias: `npm i three esbuild @fontsource/open-sans`, Playwright con Chromium, ffmpeg y numpy.
 
