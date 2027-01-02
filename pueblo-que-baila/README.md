@@ -7,7 +7,13 @@ Videos verticales en 3D hechos con código (Three.js en Chromium sin tarjeta gr�
 - `mundo.js`: plaza, alberca, cuarto, sótano, la tortuga Tomasa, río, frontera, mar y Japón.
 - `tortuga/`: episodio 1. `linea.py` (voz y tiempos), `escenas.js` (tomas), `pagina.js` (subtítulos y color), `sonido.py` (efectos y mezcla).
 
+- `bloque.js`: muñecos clásicos de bloques (cara plana, ropa impresa, pelo en 3D), torres de ladrillos en la cabeza y rótulos.
+- `ladrillo/`: episodio 2, «En este pueblo cada mentira te pone un ladrillo en la cabeza». `lugares.js` (avenida, casa de ladrillos y cuartos), más los mismos archivos que el episodio 1.
+- `prueba.js`: imágenes de prueba del estilo de bloques.
+
 ## Uso
+
+Los guiones `correr.sh`, `previo.sh` y `render-todo.sh` usan el episodio de la variable `EP` (`tortuga` si no se indica; `EP=ladrillo` para el segundo).
 
 Dependencias: `npm i three esbuild @fontsource/open-sans`, Playwright con Chromium, ffmpeg y numpy.
 
